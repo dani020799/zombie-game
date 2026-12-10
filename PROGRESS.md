@@ -4,7 +4,7 @@
 > The design and stage definitions are in [PLAN.md](PLAN.md). QA reports go in `docs/qa/reports/`.
 > **Who edits**: Claude updates this file (the user's rule: only Claude writes plan files). Codex reports results in the room, and Claude records them here.
 
-**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; next: S1 combat gym (M01–M03) · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
+**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; M01–M03 ✅; next: M04 firearms + ammo + noise · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
 
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
@@ -31,7 +31,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
-| S1 | Core combat | 🧪 Feel locked by the user (PT-01 "Yes, want more"); Codex QA: Fail → 4 fixes, retest | (see log) | pending | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
+| S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | (see log) | pending | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
@@ -65,13 +65,14 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | ID | Stage | Severity | Summary | Status |
 |---|---|---|---|---|
 | S0-01 | S0 | P2 | README said Node 20+, but the toolchain needs 22.13+/24 | fixed in f96fbd0 — ✅ closed by Codex retest |
-| M02-01 | S1 | P1 | hit-stop aged the combo buffer and dropped presses during the freeze | fixed: buffer on a gameplay clock (simTick), presses during hit-stop buffered — retest |
-| M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll — retest |
-| M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved — retest |
-| M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation — retest |
+| M02-01 | S1 | P1 | hit-stop aged the combo buffer and dropped presses during the freeze | fixed: buffer on a gameplay clock (simTick), presses during hit-stop buffered in 66b3753 — ✅ closed by Codex retest |
+| M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll in 66b3753 — ✅ closed by Codex retest |
+| M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved in 66b3753 — ✅ closed by Codex retest |
+| M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation in 66b3753 — ✅ closed by Codex retest |
 | S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed in f96fbd0 — ✅ closed by Codex retest |
 
 ## Deferred items (noted for later stages)
+- Roll presses during hit-stop are ignored (approved). If playtests show missed dodges, test roll buffering as a separate feel change, consumed only if the roll is legal when the freeze ends (Codex).
 - S3: the clock's new-day event fires at 00:00, but daily missions roll over at **dawn**. The mission engine must use a dawn boundary, including time jumps across it (from Codex's S0 report).
 - S4: tune `prologueRealMinutes` (12) and `firstNightRealMinutes` (10) after playtest.
 - S3/S5: test the 3+ failure tier with no lockable ability; check the stat floor and infected cap.
@@ -87,3 +88,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — The user chose combat design D1 "Flow combo". Combat core (deterministic 60 Hz, src/systems/combat) + combat gym (`?scene=combat_gym`, tuning panel on Tab, overlay on O, QA hooks window.__tlc.gym). 29 unit + 6 e2e tests green. Waiting for the user's playtest and Codex QA.
 - 2026-12-10 — PT-01: the user played the combat gym, "Yes, want more". M01–M03 locked (tags mech/M01..M03). Codex QA in progress.
 - 2026-12-10 — Codex combat QA at c4db723: Fail with 4 findings (M02-01 P1, M01-01, M03-01, M03-02 P2), report docs/qa/reports/M01-M03.md. All fixed with regression tests (34 unit); feel numbers unchanged.
+- 2026-12-10 — Codex retest **Pass** at 66b3753: M02-01, M01-01, M03-01, M03-02 closed. M01–M03 done. Next: M04.
