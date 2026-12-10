@@ -1,7 +1,7 @@
 # studioigor — The Last Cure
 
 PROJECT: The Last Cure
-PHASE: 2 — Style
+PHASE: 5 — Assets and look-dev
 UPDATED: 2026-12-10 13:52
 
 ## Now

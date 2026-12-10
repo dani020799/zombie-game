@@ -10,6 +10,10 @@ export interface LaunchOptions {
   debug: boolean;
   startDay: number;
   startHour: number;
+  /** Start scene key (?scene=lookdev). Default: Test. */
+  scene: string;
+  /** Look-dev only: start at night (?night=1). */
+  night: boolean;
 }
 
 export function readLaunchOptions(search: string, isDev: boolean): LaunchOptions {
@@ -23,6 +27,8 @@ export function readLaunchOptions(search: string, isDev: boolean): LaunchOptions
     debug: isDev || q.get('debug') === '1',
     startDay: Number.isInteger(day) && day >= 1 ? day : 1,
     startHour: Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : 18,
+    scene: q.get('scene') === 'lookdev' ? 'LookDev' : 'Test',
+    night: q.get('night') === '1',
   };
 }
 

@@ -11,3 +11,7 @@ decision is not deleted: a new line says "replaces #N".
 | 3 | 2026-12-10 | 1 | signature hook: H2 'abandoned neighbours return as named zombies' → M18; H1, H3, H4 rejected | H1 infection as power; H2 abandoned neighbours; H3 glitching System; H4 noise as a weapon | user | game-designer hooks multiSelect |
 | 4 | 2026-12-10 | 1 | pitch card and pillars approved | — | user | pitch question: Approve |
 | 5 | 2026-12-10 | 1 | S0 approved; merge S0 into main; user saw the game running at localhost:5173 | — | user | S0 sign-off question: Approve |
+| 6 | 2026-12-10 | 2 | style locked: 'Bloody 16-bit moshav' — blood-16bit base + dense hand-made moshav detail by day + warm lamp pools at night; CRT and generated concepts rejected | — | agent | user liked blood-16bit, lit rooms, moshav refs; answered 'chose yourself' on locking the mix |
+| 7 | 2026-12-10 | 2 | camera: 3/4 top-down (oblique) | 3/4 top-down; straight overhead | user | camera question |
+| 8 | 2026-12-10 | 5 | asset strategy: own script-drawn pixel art (tools/pixelart, ART_BIBLE palette) for all visuals; procedural SFX (ZzFX); packs only after a style test; no AI-generated sprites | — | user | assets question: Approve |
+| 9 | 2026-12-10 | 5 | music: free CC0/CC-BY tracks (OpenGameArt, incompetech), credits in the license registry | — | user | music question |

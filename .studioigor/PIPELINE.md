@@ -26,8 +26,8 @@ files: CONCEPT.md
 ## Phase 2 — Style
 files: ART_BIBLE.md
 - [x] ≥3 directions with real references shown on the board — check: manual
-- [ ] user locked the style — check: user
-- [ ] art bible: hex palette, lighting, form, ≥3 signature techniques, "forbidden" — check: manual
+- [x] user locked the style — check: user
+- [x] art bible: hex palette, lighting, form, ≥3 signature techniques, "forbidden" — check: manual
 
 ## Phase 3 — Platform and engine
 files: TECH.md
@@ -38,7 +38,7 @@ files: TECH.md
 ## Phase 4 — Environment
 files: ENV.md
 - [x] research of the best engine setup done — check: test -s .studioigor/research/environment.md
-- [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine}
+- [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine} SKIP: all required web tools present (Phaser, Vite, TS, Vitest, Playwright+Chromium 1255, ESLint, Playwright MCP). envcheck still flags: brew (macOS-only, not needed on Linux), git-lfs (2D pixel PNGs are small; not needed now), ImageMagick and gh (optional; need sudo — user can run: sudo apt install imagemagick gh git-lfs)
 - [ ] editor MCP connected: `claude mcp list` ✔ and a real tool call succeeded — check: manual SKIP: Phaser has no editor; the browser is the editor. Playwright MCP added at user scope (active next session)
 - [x] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
 - [x] user saw the project running on their machine — check: user
@@ -46,8 +46,8 @@ files: ENV.md
 ## Phase 5 — Assets and look-dev
 files: ASSETS.md
 - [ ] asset and pipeline research done — check: test -s .studioigor/research/assets.md
-- [ ] strategy by category agreed — check: user
-- [ ] look-dev scene built per the art bible and captured — check: ls .studioigor/captures/lookdev/*.png
+- [x] strategy by category agreed — check: user
+- [x] look-dev scene built per the art bible and captured — check: ls .studioigor/captures/lookdev/*.png
 - [ ] user approved the look-dev: "this is how the game will look" — check: user
 - [ ] everything third-party is in the license registry — check: manual
 
