@@ -12,7 +12,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | locked | combat_gym (guns) | S2 |
 | M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | locked | survival_gym | S2 |
-| M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
+| M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | spec | system_gym | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
 | M08 | prologue: kitchen, 90-min countdown, prep choices | mvp | Preparation decides the night | idea | prologue | S4 |
 | M09 | first-night defense (barricades, 3 waves) | mvp | Preparation decides the night | idea | prologue | S4 |
@@ -43,6 +43,9 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 | D7 | Survival design A "Light pressure": slow hunger/thirst, <30% penalties, infection from hits, quick searches, 12 slots, rarity colours | preparation without chores | M | 6 | approved → M05 |
 | D8 | Survival design B "Harsh survival": fast drain, spoilage, loud searches, 8 slots | every trip a gamble | M | 6 | rejected (user chose D7) |
 | D9 | Survival design C "Loot-first": strong rarity perks, System comments on finds | the jackpot feeling | M | 6 | deferred — rarity perks return with M06 (System) |
+| D10 | System design A "Classic System": small kill XP, level-up freeze + blue window, 5 points per level, abilities unlocked at levels 2–5 | earned strength, the System fantasy | M | 6 | approved → M06 |
+| D11 | System design B "Pick your power": choose 1 of 3 random abilities per level | build variety | L | 6 | rejected (user chose D10) — candidate for later levels |
+| D12 | System design C "Stats only for now" | a smaller step | S | 6 | rejected (user chose D10) |
 | H4 | Noise as a weapon: visible sound waves, lure hordes with bottles and car alarms | smart play instead of fighting everything | M | 1 | rejected (user, 2026-12-10) |
 
 ## Content
@@ -106,7 +109,7 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 ### M05 — Survival needs + loot + inventory + rarity (design D7 "Light pressure")
 - hypothesis: if needs drain slowly with clear thresholds and every container is a quick, readable pick-up, the player plans short loot runs and feels "prepared" rather than nagged; visible as the user choosing which house to search and keeping bars above 30% without being told.
 - pillar: Preparation decides the night · anti-pillar: not a deep crafting sim.
-- controls: hold E near a container (≤14 px) to search; I opens the inventory (pauses the game clock), click an item to use or equip; the HUD shows HP, stamina, hunger, thirst and infection %.
+- controls: hold G near a container (≤14 px) to search (moved from E on 2026-12-10, the user's key choice for M06); I opens the inventory (pauses the game clock), click an item to use or equip; the HUD shows HP, stamina, hunger, thirst and infection %.
 - needs (rates per in-game hour; 1 h = 7200 gameplay ticks; the gym has a needs-time multiplier for QA): hunger −4.17/h (100→0 in 24 h), thirst −8.33/h (12 h); either <30 → walk speed ×0.9 and stamina regen ×0.5 (not stacking); a need at 0 → −1 HP per in-game minute (120 ticks) per need.
 - infection %: each walker damage event infects with chance 0.5 (seeded fork 'infection') → +12; while 0 < infection < 100, +0.5/h; antibiotics −40 (min 0); ≥100 → death (playerDead, cause "turned").
 - search: hold E for 40 ticks; it emits noise 60 px once on the first tick; interrupted (progress reset) by releasing E, moving out of range, a roll, an attack, a shot or taking damage; on completion the container rolls its loot once (seeded by container id) and items go into the inventory while there is space; leftovers stay in the container.
@@ -115,6 +118,23 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 - acceptance: from full, hunger hits 30 after about 16.8 in-game h and thirst after 8.4 h; a search completes in exactly 40 held ticks; each container's loot is the same for the same seed; the inventory never exceeds 12 slots; the user: "is it fun?" yes.
 - edge rules (agreed with QA): the inventory pauses the whole simulation (use/equip allowed; resume at the same tick, no replayed input); search fills partial stacks, then free slots, the exact remainder stays; ammo goes to reserve even with a full bag; loot rolls once on first completion, a reopen takes leftovers; an interruption on tick 40 cancels before commit; E must be released and re-held after an interruption or completion; nearest container, ties → lower id; same-tick order combat → infection → needs damage; one terminal playerDead {cause combat|starve|turned}; an item is consumed only if it changes a stat (else itemUseDenied 'full'); the breaking swing keeps its multiplier, durability −1 per landed melee hit, one weaponBroke, fists next swing; misses and gun hits cost no durability.
 - research: research/mech-M05.md
+
+### M06 — The System: XP, levels, stats, abilities (design D10 "Classic System")
+- hypothesis: if each level-up is a visible moment (freeze, the blue window, choosing points) and each ability changes how a fight plays, the player chases the next level and uses abilities on purpose; visible as the user spending points without a hint and opening fights with an ability.
+- pillar: Earned strength · keys (the user's choice): abilities **Q E R F**; search moves to **G**; gym restart moves to **Backspace**; **K** opens the System window.
+- XP: walker kill 5 XP (quests give most XP, M07); next level needs floor(100 × L^1.5) (L1→2 100, →3 282, →4 519, →5 800).
+- level-up: a 36-tick freeze, then the System window opens (pauses like the inventory) with +5 points; it can be closed with points unspent (K reopens). Points are spent one at a time; there is no undo once the window closes.
+- stats (start 5 each; effects per point above 5): STR melee damage +4%; AGI walk speed +2%; VIT max HP +6; STA max stamina +5 and regen +4%; PER crit chance +3% (crit ×1.5, melee and guns, seeded 'crit'); INT ability cooldowns −3% (floor ×0.5).
+- System Energy: max 100, regen 1.5/s (0.025/tick), +4 per kill, starts full.
+- abilities (unlocked at levels 2/3/4/5 into Q/E/R/F; cooldowns are gameplay ticks from activation, × the INT factor):
+  - Q Shadow Dash: 96 px over 10 ticks, i-frames on all 10, 25 energy, cd 360; allowed when free or in attack recovery like a roll.
+  - E Rage: 480 ticks, melee ×1.4 and damage taken ×1.2, 40 energy, cd 1500.
+  - R Blood Harvest: 300 ticks, each kill heals 8 HP, 30 energy, cd 1200.
+  - F Ground Slam: 12-tick wind-up (Adam can't act), then 8 damage + a 60-tick stun to walkers within 60 px, 45 energy, cd 1080.
+- HUD: 4 slots bottom-left with a radial cooldown sweep and a lock icon before unlock; an energy bar; an XP bar and the level.
+- parameters: src/data/tuning/system.json.
+- acceptance: 20 walker kills reach level 2; points visibly change Adam (e.g. +VIT raises the HP bar max); each ability works and shows its cooldown; the user: "is it fun?" yes.
+- research: research/mech-M06.md
 
 ## Changelog
 | date | what | why |

@@ -21,3 +21,5 @@ decision is not deleted: a new line says "replaces #N".
 | 13 | 2026-12-10 | 6 | combat animation pass (Adam walk/roll/swings/heavy/hurt/death; walker walk/wind-up/lunge/stagger/death; dust, blood spray) deferred to phase 9 polish; go straight to M04 guns | now before M04 (Claude + Codex recommended); at polish | user | user: 'lets do animations at the polish stage now go straight to guns' |
 | 14 | 2026-12-10 | 6 | guns design: D4 'Panic button' (strong, very scarce, loud; noise pulls walkers); D5 rejected, D6 deferred as a twist | — | user | M04 design question |
 | 15 | 2026-12-10 | 6 | survival design: D7 'Light pressure'; D8 rejected; D9 rarity perks deferred to M06 | — | user | M05 design question |
+| 16 | 2026-12-10 | 6 | System design: D10 'Classic System'; D11 rejected (later candidate), D12 rejected | — | user | M06 design question |
+| 17 | 2026-12-10 | 6 | ability keys Q/E/R/F; search moves E→G; gym restart R→Backspace; K opens the System window | 1234; QFGT; QERF (move search) | user | M06 key question |
