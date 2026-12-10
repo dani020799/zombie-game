@@ -7,9 +7,9 @@ A living document. Changes after playtests — with a line in "Changelog".
 for the vertical slice; full — later. Before a mechanic — research research/mech-<id>.md. -->
 | id | mechanic | tier | pillar | status | scene | notes |
 |---|---|---|---|---|---|---|
-| M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | idea | gym/combat | S1 |
-| M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | idea | gym/combat | S1 |
-| M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | idea | gym/combat | S1 |
+| M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | spec | combat_gym | S1 |
+| M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | spec | combat_gym | S1 |
+| M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | spec | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | idea | gym/guns | S2 |
 | M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | idea | gym/loot | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
@@ -34,6 +34,9 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 | H1 | Infection as power: high Infection % gives half-zombie powers but brings Adam closer to turning | a risky power-vs-survival bargain | M | 1 | rejected (user, 2026-12-10) |
 | H2 | Abandoned neighbours return as named zombies with their traits and items | prologue choices haunt you, stories to retell | S | 1 | approved → M18 |
 | H3 | Glitching System: corrupted quests with big rewards, clues to the mystery | risky gambles, a living mystery | M | 1 | rejected (user, 2026-12-10) |
+| D1 | Combat design A "Flow combo": 3-hit light chain + heavy, roll cancels recovery, dodge-attack | fast, fluid, readable | M | 6 | approved → M01–M03 |
+| D2 | Combat design B "Commit & punish": stamina swings, perfect-dodge slow-mo | tense, deliberate | M | 6 | rejected (user chose D1) — keep perfect-dodge as a possible twist |
+| D3 | Combat design C "Blood momentum": clean hits build a speed meter and a finisher | a snowballing frenzy | M | 6 | deferred — candidate twist after the playtest |
 | H4 | Noise as a weapon: visible sound waves, lure hordes with bottles and car alarms | smart play instead of fighting everything | M | 1 | rejected (user, 2026-12-10) |
 
 ## Content
@@ -57,6 +60,33 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 what · why (pillar) · controls · rules · parameters (in data files) ·
 acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 
+### M01 — Movement + dodge-roll (design D1 "Flow combo")
+- hypothesis: if rolling through an attack at the last moment is reliable and cheap, the player plays aggressively and rolls through walker lunges on purpose; visible as rolling toward an enemy rather than away.
+- pillar: Fast and lethal combat · controls: WASD move (8-way, diagonals normalised), mouse aim, Space roll (physical key codes).
+- rules (60 Hz ticks): roll 19 ticks / 56 px in the move direction (toward the aim if standing still); i-frames ticks 3–15; cooldown 9; 20 stamina paid on tick 0; a denied roll costs nothing (event rollDenied).
+- parameters: src/data/tuning/combat.json → player, roll.
+- feel: input → movement ≤2 ticks; reaches full speed in 7 ticks, stops in 5; roll entry: squash + dust on tick 0; anti-reference: "ice".
+- acceptance: rolling through a walker lunge on ticks 3–15 takes no damage; ticks 0–2 or 16–18 take it; 3 rolls in a row drain to 40 stamina; the user to "is it fun?": yes.
+- research: research/mech-M01.md
+
+### M02 — Melee combo + heavy + blood
+- hypothesis: if every hit has hit-stop, a flash, knockback and blood that stays, clearing a wave feels powerful; visible as the user re-spawning waves without being asked.
+- pillar: Fast and lethal combat · controls: left mouse = light (chain 1-2-3), right mouse = heavy; roll + attack within the dodge-cancel window = dodge-attack (light 1 with +20 px lunge).
+- rules: light 1–2 5/3/10 ticks, light 3 7/4/16, heavy 16/5/24 (15 stamina); an attack press in any phase is buffered for 18 ticks and consumed on the first tick after recovery; roll-cancel from recovery tick 4; each target is hit at most once per swing; simultaneous hits → hit-stop = max (3/5/7 ticks), freezing everything including the buffer.
+- parameters: combat.json → attacks, combo.
+- feel: hit-stop as above; a 2-tick white flash; knockback 40/40/120/160 px/s; camera shake only on light 3 and heavy (100 ms, decaying); a blood decal on every hit, a big splat and a corpse on a kill.
+- acceptance: a light chain kills a walker (30 HP) in 3 hits; a heavy plus one light kills; never a double hit per swing; the user: "is it fun?" yes.
+- research: research/mech-M02.md
+
+### M03 — Walker AI
+- hypothesis: if walkers telegraph clearly and punish greed, one walker is easy, three need rolling, and eight force retreat and positioning; visible as the user rolling during telegraphs.
+- pillar: Fast and lethal combat · rank F.
+- rules: wander 34 px/s → notice (≤110 px, 18-tick pause) → chase 48 px/s → within 18 px: telegraph 27 ticks (red flash, hop back) → heading locks on the last telegraph tick → lunge 7 ticks at 120 px/s, at most 1 damage event (12) → recover 36 ticks (the punish window) → chase; a hit interrupts with a 15-tick stagger; HP 30; soft separation between walkers.
+- parameters: combat.json → walker.
+- acceptance: a lateral roll during the telegraph always avoids the lunge; 8 walkers don't stack into one blob; the user: "is it fun?" yes.
+- research: research/mech-M03.md
+
 ## Changelog
 | date | what | why |
 |---|---|---|
+| 2026-12-10 | M01–M03 spec'd on design D1 "Flow combo" | the user chose D1 out of 3 designs |
