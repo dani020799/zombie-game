@@ -1,0 +1,7 @@
+# M01 Movement + dodge-roll — research (2026-12-10)
+Sources: enterthegungeon.wiki.gg/wiki/Dodge_Roll_(Move) (the roll; upgrades double the immunity time); steamcommunity.com/app/311690/discussions/0/368542585858479737 (players: i-frames cover about 3/4 of the roll and not the first frames; unverified); itch.io/post/14670194 (an unverified "0.3 s" i-frame claim); studioigor mechanics.md (response ≤100 ms; weight: 0.1–0.3 s to max speed).
+How the references do it: Gungeon has a fixed-direction roll with i-frames for most of its length and a short vulnerable tail; Hades has a dash with near-instant start and i-frames from the start; Death Road has no roll (it is weaker, a crowd brawler).
+Numbers we take (starting values, tunable): walk 90 px/s, sprint 130; accel to max 0.12 s, stop 0.08 s; roll 0.32 s, distance 56 px (3.5 tiles), i-frames 0.04–0.26 s (first and last frames vulnerable), cooldown 0.15 s after the roll, stamina 20 of 100; input response ≤2 frames.
+On Phaser 3.90: Arcade Physics velocity with manual accel/decel, a fixed 60 Hz logic step; 8-way keyboard (WASD) with a normalised diagonal; aim with the mouse; the roll goes in the move direction (or toward the aim if standing still).
+Decision: data in src/data/tuning/combat.json; logic in src/systems/combat (no Phaser imports in pure rules).
+Risk: the roll feeling "floaty" at 2× zoom, so it needs dust puffs and a squash on entry; buffering a roll input during attack recovery.
