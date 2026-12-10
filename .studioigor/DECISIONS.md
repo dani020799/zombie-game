@@ -17,3 +17,4 @@ decision is not deleted: a new line says "replaces #N".
 | 9 | 2026-12-10 | 5 | music: free CC0/CC-BY tracks (OpenGameArt, incompetech), credits in the license registry | — | user | music question |
 | 10 | 2026-12-10 | 5 | look-dev approved: day v2 (2x zoom, moshav street/yard, ground detail, shadows) + night v3 (purple-blue ambient, small warm glows) | — | user | look-dev question: Approve, after the 'too empty/flat' gauntlet (6 rounds) |
 | 11 | 2026-12-10 | 6 | core combat design: D1 'Flow combo' (3-hit chain + heavy, roll-cancel, dodge-attack); D2 rejected, D3 deferred as a twist | — | user | combat design question |
+| 12 | 2026-12-10 | 6 | M01-M03 locked: combat feel approved in PT-01 | — | user | playtest: Yes, want more |
