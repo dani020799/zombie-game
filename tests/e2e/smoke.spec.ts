@@ -100,3 +100,32 @@ test.describe('combat gym', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('survival gym', () => {
+  test('inventory blocks world shortcuts and keeps its buttons (M05-05, M05-06)', async ({ page }) => {
+    await page.goto('/?debug=1&scene=survival_gym&seed=2026');
+    await page.waitForFunction(() => window.__tlc?.ready() === true && !!window.__tlc?.gym);
+    const g = () => window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+    await page.evaluate(() => {
+      const gym = window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+      gym.giveItem!('water', 2);
+      gym.openInventory!();
+    });
+    void g;
+    const before = await page.evaluate(
+      () => (window.__tlc!.gym! as unknown as { snapshot: () => { walkers: unknown[] } }).snapshot().walkers.length,
+    );
+    await page.keyboard.press('Digit5');
+    await page.keyboard.press('KeyR');
+    const after = await page.evaluate(
+      () => (window.__tlc!.gym! as unknown as { snapshot: () => { walkers: unknown[] } }).snapshot().walkers.length,
+    );
+    expect(after).toBe(before);
+    await expect(page.getByTestId('inventory-panel')).toBeVisible();
+    const btn = page.locator('#inventory-panel button[data-slot="0"]');
+    await btn.focus();
+    const handle = await btn.elementHandle();
+    await page.waitForTimeout(300);
+    expect(await handle!.evaluate((el) => el.isConnected && document.activeElement === el)).toBe(true);
+  });
+});

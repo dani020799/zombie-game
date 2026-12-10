@@ -103,6 +103,7 @@ export class CombatWorld {
       ticksSinceRoll: 999,
       attack: null,
       attackDir: { x: 1, y: 0 },
+      attackMul: 1,
       comboIndex: 0,
       buffer: null,
       hitIds: new Set(),
@@ -201,6 +202,7 @@ export class CombatWorld {
     p.attack = kind;
     const dir = norm(sub(aim, p.pos));
     p.attackDir = dir.x === 0 && dir.y === 0 ? p.facing : dir;
+    p.attackMul = this.mods.meleeDamage; // the whole swing keeps this multiplier
     p.facing = p.attackDir;
     p.hitIds = new Set();
     p.vel = { x: 0, y: 0 };
@@ -608,7 +610,7 @@ export class CombatWorld {
       const dot = dir.x * p.attackDir.x + dir.y * p.attackDir.y;
       if (d > 4 && Math.acos(Math.max(-1, Math.min(1, dot))) > half) continue;
       p.hitIds.add(w.id);
-      const dmg = a.damage * this.mods.meleeDamage;
+      const dmg = a.damage * p.attackMul;
       w.hp -= dmg;
       const kbDir = d > 1e-6 ? dir : p.attackDir;
       w.kb = { x: kbDir.x * a.knockback, y: kbDir.y * a.knockback };

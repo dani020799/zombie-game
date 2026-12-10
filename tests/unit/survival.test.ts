@@ -157,3 +157,84 @@ describe('M05 search and inventory', () => {
     expect(w.mods.meleeDamage).toBe(0.5);
   });
 });
+
+describe('M05 QA regressions (Codex report, ecf3ea2)', () => {
+  it('M05-01: one released tick rearms search', () => {
+    const { w, s } = make();
+    s.spawnContainer('cupboard', 336, 190);
+    for (let i = 0; i < 39; i++) s.step(inp([], [SEARCH_KEY]));
+    s.step(inp()); // release cancels
+    for (let i = 0; i < 40; i++) s.step(inp([], [SEARCH_KEY]));
+    expect(count(w, 'searchDone')).toBe(1);
+  });
+
+  it('M05-02: an emptied container does not mask a nearby unsearched one', () => {
+    const { w, s } = make();
+    s.spawnContainer('cupboard', 335, 190);
+    const tb = s.spawnContainer('toolbox', 338, 190);
+    for (let i = 0; i < 40; i++) s.step(inp([], [SEARCH_KEY]));
+    s.containers[0]!.remaining = []; // fully looted
+    s.step(inp());
+    for (let i = 0; i < 40; i++) s.step(inp([], [SEARCH_KEY]));
+    const done = w.events.filter((e) => e.type === 'searchDone') as { container: number }[];
+    expect(done.map((d) => d.container)).toEqual([1, tb]);
+  });
+
+  it('M05-03: no search start on a firing tick or during hit-stop', () => {
+    const { w, s } = make();
+    s.spawnContainer('cupboard', 336, 190);
+    s.step(inp([KEYS.holster]));
+    for (let i = 0; i < 10; i++) s.step(inp());
+    s.step(inp([KEYS.fire], [SEARCH_KEY]));
+    expect(count(w, 'shot')).toBe(1);
+    expect(count(w, 'searchStart')).toBe(0);
+    // during hit-stop
+    const b = make();
+    b.s.spawnContainer('cupboard', 336, 190);
+    b.w.hitStop = 3;
+    b.s.step(inp([], [SEARCH_KEY]));
+    expect(count(b.w, 'searchStart')).toBe(0);
+  });
+
+  it('M05-04: hits after the break inside the same swing keep the swing multiplier', () => {
+    const { w, s } = make();
+    s.equipped!.durability = 1;
+    w.tuning.walker.hp = 1000;
+    w.spawnWalker(345, 190);
+    s.step(inp([KEYS.light]));
+    while (count(w, 'hit') === 0) s.step(inp());
+    while (w.hitStop > 0) s.step(inp());
+    expect(count(w, 'weaponBroke')).toBe(1);
+    // the swing is still active: a second target 12 px ahead
+    const sp = w.attackSubphase();
+    if (sp && sp.sub === 'active') {
+      w.spawnWalker(w.player.pos.x + 12, 190);
+      s.step(inp());
+    }
+    const dmg = (w.events.filter((e) => e.type === 'hit') as { damage: number }[]).map((h) => h.damage);
+    expect(dmg.every((d) => d === 10)).toBe(true);
+    expect(w.mods.meleeDamage).toBe(0.5); // fists from the next swing
+  });
+
+  it('M05-07: equal elapsed needs time gives equal starvation damage at ×1 and ×600', () => {
+    const run = (scale: number, steps: number) => {
+      const { w, s } = make();
+      s.setNeeds(100, 0.69, 0);
+      s.needsScale = scale;
+      for (let i = 0; i < steps; i++) s.step(inp());
+      return w.player.hp;
+    };
+    expect(run(600, 1)).toBe(run(1, 600));
+  });
+
+  it('M05-08: survival loot uses the seed given to the world', () => {
+    const loot = (seed: number) => {
+      const { w, s } = make(seed);
+      s.spawnContainer('car', 336, 190);
+      for (let i = 0; i < 40; i++) s.step(inp([], [SEARCH_KEY]));
+      return JSON.stringify(w.events.find((e) => e.type === 'searchDone'));
+    };
+    const results = new Set([2026, 2027, 2028, 2029, 2030].map(loot));
+    expect(results.size).toBeGreaterThan(1);
+  });
+});

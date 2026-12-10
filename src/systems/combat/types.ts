@@ -47,6 +47,8 @@ export interface PlayerState {
   ticksSinceRoll: number;
   attack: AttackKind | null;
   attackDir: Vec;
+  /** melee damage multiplier captured at swing start (QA M05-04) */
+  attackMul: number;
   comboIndex: number; // 0..2 within the light chain
   buffer: { kind: 'light' | 'heavy'; tick: number } | null;
   hitIds: Set<number>;

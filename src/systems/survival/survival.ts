@@ -118,7 +118,7 @@ export class Survival {
     if (p.phase !== 'dead' && this.infection >= 100) w.killPlayer('turned');
 
     if (gameplayTick && p.phase !== 'dead') this.tickNeeds();
-    this.tickSearch(input, damaged, attacked);
+    this.tickSearch(input, damaged, attacked, gameplayTick);
     this.eventCursor = w.eventCount;
   }
 
@@ -147,9 +147,14 @@ export class Survival {
     const S = this.data.survival;
     const w = this.world;
     const hours = this.needsScale / S.ticksPerHour;
+    const zeroShare = { hunger: 0, thirst: 0 };
     for (const need of ['hunger', 'thirst'] as const) {
       const rate = need === 'hunger' ? S.hungerPerHour : S.thirstPerHour;
-      this[need] = Math.max(0, this[need] - rate * hours);
+      const before = this[need];
+      const drain = rate * hours;
+      this[need] = Math.max(0, before - drain);
+      // share of this tick's needs-time spent at zero (QA M05-07): equal elapsed time → equal damage at any scale
+      zeroShare[need] = this[need] > 0 ? 0 : drain > 0 ? Math.min(1, Math.max(0, (drain - before) / drain)) : 1;
       const isBelow = this[need] < S.penaltyBelow;
       if (isBelow !== this.below[need]) {
         this.below[need] = isBelow;
@@ -166,7 +171,7 @@ export class Survival {
         this.zeroTimer[need] = 0;
         continue;
       }
-      this.zeroTimer[need] += this.needsScale;
+      this.zeroTimer[need] += this.needsScale * zeroShare[need];
       while (this.zeroTimer[need] >= S.starveEveryTicks && w.player.phase !== 'dead') {
         this.zeroTimer[need] -= S.starveEveryTicks;
         w.player.hp = Math.max(0, w.player.hp - 1);
@@ -202,6 +207,7 @@ export class Survival {
     let best: Container | null = null;
     let bestD = Infinity;
     for (const c of this.containers) {
+      if (c.rolled && c.remaining.length === 0) continue; // exhausted: never masks another (QA M05-02)
       const d = dist(c.pos, p);
       if (d > R) continue;
       if (d < bestD || (d === bestD && best && c.id < best.id)) {
@@ -216,10 +222,10 @@ export class Survival {
     if (!this.search) return;
     this.world.emitExternal({ tick: this.world.tick, type: 'searchCancel', container: this.search.container, reason });
     this.search = null;
-    this.needRelease = true;
+    this.needRelease = reason !== 'released'; // the releasing tick itself rearms (QA M05-01)
   }
 
-  private tickSearch(input: TickInput, damaged: boolean, attacked: boolean): void {
+  private tickSearch(input: TickInput, damaged: boolean, attacked: boolean, gameplayTick: boolean): void {
     const w = this.world;
     const held = input.held.has(SEARCH_KEY);
     if (!held) this.needRelease = false;
@@ -245,7 +251,8 @@ export class Survival {
       if (this.search.progress >= this.data.survival.searchTicks) this.completeSearch(c);
       return;
     }
-    if (held && !this.needRelease && w.player.phase === 'free') {
+    // a search can only start on a gameplay tick (not in hit-stop) with no conflicting action (QA M05-03)
+    if (held && !this.needRelease && w.player.phase === 'free' && gameplayTick && !attacked && !damaged) {
       const c = this.nearestContainer();
       if (!c) return;
       this.search = { container: c.id, progress: 1 };

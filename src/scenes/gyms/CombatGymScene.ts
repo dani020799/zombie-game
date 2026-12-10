@@ -231,13 +231,23 @@ export class CombatGymScene extends Phaser.Scene {
     });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
       sfx.unlock();
+      if (this.inputBlocked()) return;
       this.pressedQueue.add(p.button === 2 ? KEYS.heavy : KEYS.light);
     });
+  }
+
+  /** True while a modal UI (e.g. the inventory) owns input: world and gym shortcuts are ignored. */
+  protected inputBlocked(): boolean {
+    return false;
   }
 
   protected onKeyDown = (e: KeyboardEvent): void => {
     if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
     sfx.unlock();
+    if (this.inputBlocked()) {
+      this.extraKeys(e); // only the modal's own keys (e.g. I to close)
+      return;
+    }
     if (!e.repeat) {
       this.pressedQueue.add(e.code);
       this.held.add(e.code);
@@ -284,7 +294,11 @@ export class CombatGymScene extends Phaser.Scene {
 
   // --- world control ------------------------------------------------------------
 
+  /** Seed of the current world (reset(seed) or the launch seed). */
+  protected currentSeed = 0;
+
   reset(seed: number): void {
+    this.currentSeed = seed;
     this.world = new CombatWorld(this.tuning, ARENA, OBSTACLES, seed);
     this.world.placePlayer(ARENA.x + ARENA.w / 2, ARENA.y + ARENA.h / 2);
     for (const { sprite, shadow } of this.walkerSprites.values()) {

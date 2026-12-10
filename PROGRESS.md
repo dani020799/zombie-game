@@ -43,7 +43,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
-| S2 | Survival + loot (+ M04 guns) | 🧪 M04 ✅; M05 feel locked (PT-03 "Yes, want more"); Codex QA pending | M04: `23cee07` (tag `stage/M04-guns`) | [M04.md](docs/qa/reports/M04.md): Fail at 8b480d6 → **Pass** at 23cee07 | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
+| S2 | Survival + loot (+ M04 guns) | 🧪 M04 ✅; M05 feel locked (PT-03); Codex QA Fail → 8 fixes, retest | M04: `23cee07` (tag `stage/M04-guns`) | [M04.md](docs/qa/reports/M04.md): Fail at 8b480d6 → **Pass** at 23cee07 | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
 | 🎯 | Milestone 1 (S0–S4) | ⬜ | | | user playtest |
@@ -80,6 +80,14 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll in 66b3753 — ✅ closed by Codex retest |
 | M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved in 66b3753 — ✅ closed by Codex retest |
 | M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation in 66b3753 — ✅ closed by Codex retest |
+| M05-01 | S2 | P2 | one E release didn't rearm search | fixed: a release that cancels also rearms — retest |
+| M05-02 | S2 | P2 | an emptied container masked a nearby one | fixed: exhausted containers aren't searchable — retest |
+| M05-03 | S2 | P2 | search could start while firing or in hit-stop | fixed: starts only on a gameplay tick with no action/damage — retest |
+| M05-04 | S2 | P2 | breaking a weapon changed damage mid-swing | fixed: the multiplier is captured at swing start — retest |
+| M05-05 | S2 | P2 | gym shortcuts worked with the inventory open | fixed: input blocked while the inventory is open (I still closes) — retest |
+| M05-06 | S2 | P2 | the inventory rebuilt buttons and lost focus | fixed: rebuild only when contents change — retest |
+| M05-07 | S2 | P3 | ×600 overcounted starvation at the zero crossing | fixed: only time at zero counts — retest |
+| M05-08 | S2 | P3 | reset(seed) didn't reach survival loot | fixed: survival uses the reset seed — retest |
 | M04-01 | S2 | P2 | X + LMB on one tick holstered and started a melee swing | fixed: a transition consumes the tick's attack/fire presses in 23cee07 — ✅ closed by Codex retest |
 | M04-02 | S2 | P2 | an investigating walker could stay stuck on a crate forever | fixed: 45-tick stuck fallback → wander; a later shot redirects in 23cee07 — ✅ closed by Codex retest |
 | M04-03 | S2 | P3 | a zero-length blocked shot damaged an overlapping walker | fixed: hit only strictly closer than the block in 23cee07 — ✅ closed by Codex retest |
@@ -110,3 +118,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Codex M04 retest **Pass** at 23cee07: M04-01..03 closed. Restore tag stage/M04-guns. Next: M05.
 - 2026-12-10 — M05 (design D7 "Light pressure"): survival module (needs, infection, search, inventory, rarity, durability) + survival gym (`?scene=survival_gym`, E search, I inventory, 6/7/8 needs time). Edge rules agreed with Codex. 60 unit + 6 e2e green.
 - 2026-12-10 — PT-03: the user played the survival gym, "Yes, want more" → M05 locked (tag mech/M05). Waiting for Codex QA.
+- 2026-12-10 — Codex M05 QA Fail at ecf3ea2 (6× P2, 2× P3; docs/qa/reports/M05.md). All 8 fixed with regression tests (66 unit + 7 e2e); feel numbers unchanged.

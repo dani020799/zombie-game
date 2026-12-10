@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import itemsJson from '../../data/items.json';
 import { GAME_HEIGHT, GAME_WIDTH } from '../../core/config';
-import { session } from '../../core/session';
 import { sfx } from '../../audio/sfx';
 import type { CombatEvent, TickInput } from '../../systems/combat/types';
 import { Survival, type ItemsData } from '../../systems/survival/survival';
@@ -51,7 +50,7 @@ export class SurvivalGymScene extends CombatGymScene {
 
   protected override onReset(): void {
     const data = structuredClone(itemsJson) as ItemsData;
-    this.survival = new Survival(this.world, data, session().options.seed);
+    this.survival = new Survival(this.world, data, this.currentSeed); // QA M05-08
     for (const s of this.containerSprites.values()) s.destroy();
     this.containerSprites.clear();
     const S = this.survival;
@@ -100,6 +99,10 @@ export class SurvivalGymScene extends CombatGymScene {
       .setDepth(10_002);
     this.needsHud = { hunger, thirst, infection, equipped, banner };
     for (const o of this.children.list) if (!before.has(o)) this.uiObjects.add(o);
+  }
+
+  protected override inputBlocked(): boolean {
+    return this.invPanel !== null;
   }
 
   protected override extraKeys(e: KeyboardEvent): void {
@@ -174,7 +177,8 @@ export class SurvivalGymScene extends CombatGymScene {
     panel.dir = 'rtl';
     document.body.appendChild(panel);
     this.invPanel = panel;
-    this.renderInventory();
+    this.invSignature = '';
+    this.renderInventory(true);
   }
 
   private closeInventory(): void {
@@ -184,10 +188,16 @@ export class SurvivalGymScene extends CombatGymScene {
     this.pressedQueue.clear(); // no replay of keys/clicks from the menu
   }
 
-  private renderInventory(): void {
+  private invSignature = '';
+
+  private renderInventory(force = false): void {
     const panel = this.invPanel;
     if (!panel) return;
     const S = this.survival;
+    // keep existing DOM nodes (and focus) unless the contents changed (QA M05-06)
+    const sig = JSON.stringify(S.slots);
+    if (!force && sig === this.invSignature) return;
+    this.invSignature = sig;
     const cells = S.slots
       .map((s, i) => {
         if (!s) return `<button class="slot empty" data-slot="${i}" disabled>${t('survival.empty')}</button>`;
@@ -267,6 +277,6 @@ export class SurvivalGymScene extends CombatGymScene {
     this.needsHud.banner.setText(
       p.phase === 'dead' && dead && dead.type === 'playerDead' ? t(`survival.dead.${dead.cause}` as StringKey) : '',
     );
-    if (this.invPanel && this.world.tick % 15 === 0) this.renderInventory();
+    if (this.invPanel) this.renderInventory();
   }
 }
