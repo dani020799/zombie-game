@@ -4,7 +4,7 @@
 > The design and stage definitions are in [PLAN.md](PLAN.md). QA reports go in `docs/qa/reports/`.
 > **Who edits**: Claude updates this file (the user's rule: only Claude writes plan files). Codex reports results in the room, and Claude records them here.
 
-**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; M01–M04 ✅; M05 in playtest/QA · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
+**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; M01–M05 ✅ (S1, S2 done); next: M06 the System · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
 
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
@@ -17,6 +17,7 @@ Every finished stage gets a commit and an annotated tag, so we can always go bac
 | `stage/phase5-lookdev` (+ `lookdev-v1`) | style locked + look-dev approved | `git switch -c restore-lookdev stage/phase5-lookdev` |
 | `stage/S1-combat` (+ `mech/M01..M03`) | combat gym: feel approved, QA pass | `git switch -c restore-S1 stage/S1-combat` |
 | `stage/M04-guns` (+ `mech/M04`) | guns + noise: feel approved, QA pass | `git switch -c restore-M04 stage/M04-guns` |
+| `stage/S2-survival` (+ `mech/M05`) | S2 done: guns + survival/loot, QA pass | `git switch -c restore-S2 stage/S2-survival` |
 
 List all: `git tag -n`. Going back creates a new branch from the tag; nothing is deleted.
 
@@ -43,7 +44,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
-| S2 | Survival + loot (+ M04 guns) | 🧪 M04 ✅; M05 feel locked (PT-03); Codex QA Fail → 8 fixes, retest | M04: `23cee07` (tag `stage/M04-guns`) | [M04.md](docs/qa/reports/M04.md): Fail at 8b480d6 → **Pass** at 23cee07 | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
+| S2 | Survival + loot (+ M04 guns) | ✅ M04 + M05: feel approved (PT-02, PT-03), Codex QA Pass | M04 `23cee07`, M05 `916fc04` (tag `stage/S2-survival`) | [M04.md](docs/qa/reports/M04.md) Pass at 23cee07 · [M05.md](docs/qa/reports/M05.md): Fail at ecf3ea2 → **Pass** at 916fc04 | `?scene=combat_gym` (guns), `?scene=survival_gym` |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
 | 🎯 | Milestone 1 (S0–S4) | ⬜ | | | user playtest |
@@ -80,14 +81,14 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll in 66b3753 — ✅ closed by Codex retest |
 | M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved in 66b3753 — ✅ closed by Codex retest |
 | M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation in 66b3753 — ✅ closed by Codex retest |
-| M05-01 | S2 | P2 | one E release didn't rearm search | fixed: a release that cancels also rearms — retest |
-| M05-02 | S2 | P2 | an emptied container masked a nearby one | fixed: exhausted containers aren't searchable — retest |
-| M05-03 | S2 | P2 | search could start while firing or in hit-stop | fixed: starts only on a gameplay tick with no action/damage — retest |
-| M05-04 | S2 | P2 | breaking a weapon changed damage mid-swing | fixed: the multiplier is captured at swing start — retest |
-| M05-05 | S2 | P2 | gym shortcuts worked with the inventory open | fixed: input blocked while the inventory is open (I still closes), incl. 6/7/8 — retest |
-| M05-06 | S2 | P2 | the inventory rebuilt buttons and lost focus | fixed: rebuild only when contents change — retest |
-| M05-07 | S2 | P3 | ×600 overcounted starvation at the zero crossing | fixed: only time at zero counts — retest |
-| M05-08 | S2 | P3 | reset(seed) didn't reach survival loot | fixed: survival uses the reset seed — retest |
+| M05-01 | S2 | P2 | one E release didn't rearm search | fixed: a release that cancels also rearms in 238e18f — ✅ closed by Codex retest |
+| M05-02 | S2 | P2 | an emptied container masked a nearby one | fixed: exhausted containers aren't searchable in 238e18f — ✅ closed by Codex retest |
+| M05-03 | S2 | P2 | search could start while firing or in hit-stop | fixed: starts only on a gameplay tick with no action/damage in 238e18f — ✅ closed by Codex retest |
+| M05-04 | S2 | P2 | breaking a weapon changed damage mid-swing | fixed: the multiplier is captured at swing start in 238e18f — ✅ closed by Codex retest |
+| M05-05 | S2 | P2 | gym shortcuts worked with the inventory open | fixed: input blocked while the inventory is open (I still closes), incl. 6/7/8 in 916fc04 — ✅ closed by Codex retest |
+| M05-06 | S2 | P2 | the inventory rebuilt buttons and lost focus | fixed: rebuild only when contents change in 238e18f — ✅ closed by Codex retest |
+| M05-07 | S2 | P3 | ×600 overcounted starvation at the zero crossing | fixed: only time at zero counts in 238e18f — ✅ closed by Codex retest |
+| M05-08 | S2 | P3 | reset(seed) didn't reach survival loot | fixed: survival uses the reset seed in 238e18f — ✅ closed by Codex retest |
 | M04-01 | S2 | P2 | X + LMB on one tick holstered and started a melee swing | fixed: a transition consumes the tick's attack/fire presses in 23cee07 — ✅ closed by Codex retest |
 | M04-02 | S2 | P2 | an investigating walker could stay stuck on a crate forever | fixed: 45-tick stuck fallback → wander; a later shot redirects in 23cee07 — ✅ closed by Codex retest |
 | M04-03 | S2 | P3 | a zero-length blocked shot damaged an overlapping walker | fixed: hit only strictly closer than the block in 23cee07 — ✅ closed by Codex retest |
@@ -119,3 +120,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — M05 (design D7 "Light pressure"): survival module (needs, infection, search, inventory, rarity, durability) + survival gym (`?scene=survival_gym`, E search, I inventory, 6/7/8 needs time). Edge rules agreed with Codex. 60 unit + 6 e2e green.
 - 2026-12-10 — PT-03: the user played the survival gym, "Yes, want more" → M05 locked (tag mech/M05). Waiting for Codex QA.
 - 2026-12-10 — Codex M05 QA Fail at ecf3ea2 (6× P2, 2× P3; docs/qa/reports/M05.md). All 8 fixed with regression tests (66 unit + 7 e2e); feel numbers unchanged.
+- 2026-12-10 — Codex M05 final retest **Pass** at 916fc04; M05-01..08 closed. S2 done → tag stage/S2-survival. Next: M06 the System.
