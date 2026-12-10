@@ -4,7 +4,7 @@
 > The design and stage definitions are in [PLAN.md](PLAN.md). QA reports go in `docs/qa/reports/`.
 > **Who edits**: Claude updates this file (the user's rule: only Claude writes plan files). Codex reports results in the room, and Claude records them here.
 
-**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; M01–M03 ✅; next: M04 firearms + ammo + noise · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
+**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; M01–M03 ✅; now: M04 firearms + ammo + noise · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
 
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
@@ -82,6 +82,7 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed in f96fbd0 — ✅ closed by Codex retest |
 
 ## Deferred items (noted for later stages)
+- S9 polish: the combat animation pass (Adam and walker poses, FX); the user's decision is to do it at polish, not before guns. Spec and QA criteria in .studioigor/BACKLOG.md.
 - Roll presses during hit-stop are ignored (approved). If playtests show missed dodges, test roll buffering as a separate feel change, consumed only if the roll is legal when the freeze ends (Codex).
 - S3: the clock's new-day event fires at 00:00, but daily missions roll over at **dawn**. The mission engine must use a dawn boundary, including time jumps across it (from Codex's S0 report).
 - S4: tune `prologueRealMinutes` (12) and `firstNightRealMinutes` (10) after playtest.
