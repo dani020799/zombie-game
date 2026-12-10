@@ -32,6 +32,8 @@ export const KEYS = {
  */
 export class CombatWorld {
   tick = 0;
+  /** Gameplay ticks only (does not advance during hit-stop). The combo buffer ages on this clock. */
+  simTick = 0;
   hitStop = 0;
   player: PlayerState;
   walkers: WalkerState[] = [];
@@ -91,6 +93,7 @@ export class CombatWorld {
       heading: { x: 0, y: 1 },
       wanderTicks: 0,
       lungeHit: false,
+      lungeMoving: false,
       attackCooldown: 0,
     });
     return id;
@@ -111,8 +114,10 @@ export class CombatWorld {
     this.tick++;
     if (this.hitStop > 0) {
       this.hitStop--;
+      this.bufferPresses(input); // a press during the freeze survives it (QA M02-01)
       return;
     }
+    this.simTick++;
     let stop = 0;
     this.updatePlayer(input);
     stop = Math.max(stop, this.resolvePlayerHits());
@@ -207,13 +212,11 @@ export class CombatWorld {
     const my = (h.has(KEYS.down) ? 1 : 0) - (h.has(KEYS.up) ? 1 : 0);
     const moveDir = norm({ x: mx, y: my });
     const pressed = input.pressed;
+    let rollEndedThisTick = false;
 
     // buffer attack presses made during a swing (M02: expires bufferTicks after the press)
-    if (p.phase === 'attack' || p.phase === 'roll') {
-      if (pressed.has(KEYS.light)) p.buffer = { kind: 'light', tick: this.tick };
-      if (pressed.has(KEYS.heavy)) p.buffer = { kind: 'heavy', tick: this.tick };
-    }
-    if (p.buffer && this.tick - p.buffer.tick > T.combo.bufferTicks) p.buffer = null;
+    this.bufferPresses(input);
+    if (p.buffer && this.simTick - p.buffer.tick > T.combo.bufferTicks) p.buffer = null;
 
     if (pressed.has(KEYS.roll)) this.tryRoll(moveDir, input.aim);
 
@@ -249,6 +252,7 @@ export class CombatWorld {
           p.phaseTick = 0;
           p.rollCooldown = r.cooldownTicks;
           p.ticksSinceRoll = 0;
+          rollEndedThisTick = true;
           if (p.buffer) this.consumeBufferFromFree(input.aim);
         }
         break;
@@ -268,7 +272,7 @@ export class CombatWorld {
       }
     }
 
-    if (p.phase !== 'roll') {
+    if (p.phase !== 'roll' && !rollEndedThisTick) {
       if (p.rollCooldown > 0) p.rollCooldown--;
       p.ticksSinceRoll++;
     }
@@ -289,6 +293,14 @@ export class CombatWorld {
     }
     p.phaseTick++;
     if (p.phaseTick >= this.attackTotal(p.attack!)) this.finishAttack(aim);
+  }
+
+  /** Store attack presses made during a swing or roll; `tick` is on the gameplay clock (simTick). */
+  private bufferPresses(input: TickInput): void {
+    const p = this.player;
+    if (p.phase !== 'attack' && p.phase !== 'roll') return;
+    if (input.pressed.has(KEYS.light)) p.buffer = { kind: 'light', tick: this.simTick };
+    if (input.pressed.has(KEYS.heavy)) p.buffer = { kind: 'heavy', tick: this.simTick };
   }
 
   private consumeBufferFromFree(aim: Vec): void {
@@ -428,6 +440,7 @@ export class CombatWorld {
     const dirP = norm(toP);
     let v: Vec = { x: 0, y: 0 };
     const stateBefore = w.state;
+    w.lungeMoving = false;
     if (w.attackCooldown > 0) w.attackCooldown--;
 
     switch (w.state) {
@@ -467,6 +480,7 @@ export class CombatWorld {
         break;
       case 'lunge':
         v = scale(w.heading, T.lungeSpeed);
+        w.lungeMoving = true;
         if (w.stateTick >= T.lungeTicks - 1) {
           this.setWalkerState(w, 'recover');
           w.attackCooldown = T.recoveryTicks;
@@ -492,7 +506,8 @@ export class CombatWorld {
     if (p.phase === 'dead') return 0;
     let stop = 0;
     for (const w of this.walkers) {
-      if (w.state !== 'lunge' || w.lungeHit) continue;
+      // only on ticks where the lunge actually moved (QA M03-01: not on entry, yes on the last move)
+      if (!w.lungeMoving || w.lungeHit) continue;
       if (dist(w.pos, p.pos) > T.walker.hitRadius + T.player.radius) continue;
       if (this.isInvulnerable()) {
         this.emit({ tick: this.tick, type: 'iframeBlock', walker: w.id });
@@ -568,6 +583,8 @@ export class CombatWorld {
         w.pos = { x: p.pos.x + n.x * minD, y: p.pos.y + n.y * minD };
       }
     }
+    // separation must never push a body through the arena wall or an obstacle (QA M03-02)
+    for (const w of live) w.pos = this.collide(w.pos, this.tuning.walker.radius);
   }
 
   snapshot() {
@@ -575,6 +592,7 @@ export class CombatWorld {
     const sp = this.attackSubphase();
     return {
       tick: this.tick,
+      simTick: this.simTick,
       hitStop: this.hitStop,
       adam: {
         pos: { ...p.pos },

@@ -31,7 +31,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
-| S1 | Core combat | 🧪 Feel locked by the user (PT-01 "Yes, want more"); Codex QA pending | (see log) | pending | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
+| S1 | Core combat | 🧪 Feel locked by the user (PT-01 "Yes, want more"); Codex QA: Fail → 4 fixes, retest | (see log) | pending | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
@@ -65,6 +65,10 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | ID | Stage | Severity | Summary | Status |
 |---|---|---|---|---|
 | S0-01 | S0 | P2 | README said Node 20+, but the toolchain needs 22.13+/24 | fixed in f96fbd0 — ✅ closed by Codex retest |
+| M02-01 | S1 | P1 | hit-stop aged the combo buffer and dropped presses during the freeze | fixed: buffer on a gameplay clock (simTick), presses during hit-stop buffered — retest |
+| M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll — retest |
+| M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved — retest |
+| M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation — retest |
 | S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed in f96fbd0 — ✅ closed by Codex retest |
 
 ## Deferred items (noted for later stages)
@@ -82,3 +86,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Style locked ("Bloody 16-bit moshav", 3/4 camera). Asset strategy: own script-drawn pixel art, procedural SFX, CC0/CC-BY music. Look-dev v1 rejected as "too empty / flat" → 6 gauntlet rounds (detail and shadows, 2× zoom, moshav yard, side fences, purple night) → approved by the user. Next: the S1 combat gym.
 - 2026-12-10 — The user chose combat design D1 "Flow combo". Combat core (deterministic 60 Hz, src/systems/combat) + combat gym (`?scene=combat_gym`, tuning panel on Tab, overlay on O, QA hooks window.__tlc.gym). 29 unit + 6 e2e tests green. Waiting for the user's playtest and Codex QA.
 - 2026-12-10 — PT-01: the user played the combat gym, "Yes, want more". M01–M03 locked (tags mech/M01..M03). Codex QA in progress.
+- 2026-12-10 — Codex combat QA at c4db723: Fail with 4 findings (M02-01 P1, M01-01, M03-01, M03-02 P2), report docs/qa/reports/M01-M03.md. All fixed with regression tests (34 unit); feel numbers unchanged.

@@ -49,6 +49,7 @@ export interface WalkerState {
   heading: Vec;
   wanderTicks: number;
   lungeHit: boolean;
+  lungeMoving: boolean; // true on ticks where the lunge moved (damage window)
   attackCooldown: number;
 }
 

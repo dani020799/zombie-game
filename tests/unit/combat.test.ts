@@ -178,3 +178,87 @@ describe('M03 walker', () => {
     expect(run()).toBe(run());
   });
 });
+
+describe('QA regressions (Codex M01-M03 report, c4db723)', () => {
+  const GYM = { x: 96, y: 64, w: 448, h: 256 };
+  const gym = () => {
+    const w = new CombatWorld(tuning(), GYM, [], 2026);
+    w.placePlayer(330, 190);
+    return w;
+  };
+  const aim = { x: 480, y: 190 };
+
+  it('M01-01: nine ticks after the roll deny a roll; the tenth starts one', () => {
+    const w = gym();
+    w.step(input([KEYS.roll], [KEYS.right]));
+    for (let i = 0; i < 18; i++) w.step(input([], [KEYS.right]));
+    expect(w.player.phase).toBe('free');
+    let denied = 0;
+    for (let i = 0; i < 12 && w.player.phase !== 'roll'; i++) {
+      w.step(input([KEYS.roll]));
+      if ((w.player.phase as string) !== 'roll') denied++;
+    }
+    expect(denied).toBe(9);
+    expect(w.player.phase).toBe('roll');
+  });
+
+  it('M02-01: an early buffered press chains even when the first swing hits (hit-stop does not age it)', () => {
+    const w = gym();
+    w.spawnWalker(345, 190);
+    w.step(input([KEYS.light], [], aim));
+    w.step(input([KEYS.light], [], aim));
+    for (let i = 0; i < 30; i++) w.step(input([], [], aim));
+    expect(w.events.some((e) => e.type === 'comboAdvance')).toBe(true);
+  });
+
+  it('M02-01: a press made during hit-stop survives the freeze and chains', () => {
+    const w = gym();
+    w.spawnWalker(345, 190);
+    w.step(input([KEYS.light], [], aim));
+    while (w.hitStop === 0) w.step(input([], [], aim));
+    w.step(input([KEYS.light], [], aim)); // pressed during the freeze
+    expect(w.player.buffer).not.toBeNull();
+    for (let i = 0; i < 30; i++) w.step(input([], [], aim));
+    expect(w.events.some((e) => e.type === 'comboAdvance')).toBe(true);
+  });
+
+  it('M03-01: no damage on the lunge-entry tick; damage on the last lunge movement tick', () => {
+    // entry tick: Adam 10 px to the right when the telegraph ends
+    const a = gym();
+    a.tuning.player.hurtHitStop = 0;
+    const id = a.spawnWalker(310, 190);
+    a.placePlayer(490, 190);
+    a.walkers[0]!.state = 'telegraph';
+    a.walkers[0]!.stateTick = 26;
+    a.placePlayer(320, 190);
+    a.step(input());
+    expect(a.walkers[0]!.state).toBe('lunge');
+    expect(a.events.some((e) => e.type === 'damage' && e.walker === id)).toBe(false);
+
+    // last movement tick: Adam placed 9 px ahead at lunge tick 6
+    const b = gym();
+    b.spawnWalker(310, 190);
+    b.placePlayer(490, 190);
+    const wk = b.walkers[0]!;
+    wk.state = 'lunge';
+    wk.stateTick = 6;
+    wk.heading = { x: 1, y: 0 };
+    b.placePlayer(wk.pos.x + 9, wk.pos.y);
+    b.step(input());
+    expect(wk.state).toBe('recover');
+    expect(b.events.filter((e) => e.type === 'damage')).toHaveLength(1);
+  });
+
+  it('M03-02: separation never pushes walkers through the arena wall', () => {
+    for (const n of [1, 3, 8]) {
+      const w = gym();
+      w.placePlayer(500, 290);
+      for (let i = 0; i < n; i++) w.spawnWalker(105, 175 + 0.5 * i);
+      for (let s = 0; s < 60; s++) {
+        w.step(input());
+        const minX = Math.min(...w.walkers.map((k) => k.pos.x));
+        expect(minX).toBeGreaterThanOrEqual(GYM.x + tuning().walker.radius - 1e-9);
+      }
+    }
+  });
+});
