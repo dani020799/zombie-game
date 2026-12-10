@@ -1,0 +1,16 @@
+{
+  "game.title": "The Last Cure",
+  "game.subtitle": "Stage 0 · test scene",
+  "boot.loading": "Loading…",
+  "hud.day": "Day {day}",
+  "hud.dayTime": "Day {day} · {time}",
+  "hud.paused": "PAUSED",
+  "hud.speed": "Speed ×{speed}",
+  "test.mixed1": "Press [E] to collect 3 items",
+  "test.mixed2": "Adam, 16, Moshav Ein Hadas · 90 minutes left",
+  "test.mixed3": "Level 5 · STR 12 · AGI 8 · XP 450/1000",
+  "test.mixed4": "[Q] Shadow Dash (cooldown 8s) · [R] Rage",
+  "test.seed": "Seed: {seed} · numbers: {values}",
+  "test.hint": "Press ` (backtick) to open the debug panel",
+  "system.title": "[THE SYSTEM]"
+}

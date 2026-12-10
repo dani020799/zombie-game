@@ -1,0 +1,53 @@
+@font-face {
+  font-family: 'Unifont';
+  src: url('/assets/fonts/unifont-he.woff2') format('woff2');
+  font-display: block;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+}
+
+#debug-panel {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 10px;
+  background: rgba(10, 14, 20, 0.92);
+  border: 1px solid #4fc3f7;
+  color: #e8e8e8;
+  font:
+    14px/1.6 'Unifont',
+    monospace;
+  min-width: 320px;
+}
+
+#debug-panel[hidden] {
+  display: none;
+}
+
+#debug-panel h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #4fc3f7;
+}
+
+#debug-panel input {
+  width: 64px;
+  font: inherit;
+}
+
+#debug-panel button {
+  font: inherit;
+  margin-right: 4px;
+}

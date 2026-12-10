@@ -1,0 +1,12 @@
+unifont-he.woff2 is a subset (Basic Latin, Latin-1, Hebrew, punctuation, arrows,
+box drawing, symbols) of GNU Unifont 18.0.02 (https://unifoundry.com/unifont/).
+
+GNU Unifont is dual-licensed under the GNU General Public License v2 or later
+with the GNU Font Embedding Exception, and the SIL Open Font License 1.1.
+This subset is used under GPLv2+ with the GNU Font Embedding Exception, which
+allows embedding the font in a document (here, a web game) without the
+document itself becoming GPL.
+
+Copyright (C) 1998-2026 Roman Czyborra, Paul Hardy, Qianqian Fang,
+Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt,
+et al. See the Unifont distribution for full copyright notices.
