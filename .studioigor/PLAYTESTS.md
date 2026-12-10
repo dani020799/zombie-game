@@ -21,3 +21,9 @@ One session — one section. The user's feedback — verbatim. The first questio
 - is it fun? **"Yes, want more"** (the user, verbatim choice)
 - tuning changes: none
 - next: lock M04; fix Codex QA findings M04-01..03 without changing the feel numbers
+
+## PT-03 — 2026-12-10 — M05 survival gym, design D7 "Light pressure", revision ecf3ea2
+- things to try: hold E to search a cupboard/fridge/car; I bag (pauses) and use food/water; ×600 time to watch needs drop below 30%; get hit for infection, use antibiotics; equip a found machete/axe (rarity colour)
+- is it fun? **"Yes, want more"** (the user, verbatim choice)
+- tuning changes: none
+- next: lock M05; Codex QA in parallel

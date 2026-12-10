@@ -43,7 +43,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
-| S2 | Survival + loot (+ M04 guns) | 🧪 M04 ✅; M05 survival gym ready (`?scene=survival_gym`): user playtest + Codex QA | M04: `23cee07` (tag `stage/M04-guns`) | [M04.md](docs/qa/reports/M04.md): Fail at 8b480d6 → **Pass** at 23cee07 | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
+| S2 | Survival + loot (+ M04 guns) | 🧪 M04 ✅; M05 feel locked (PT-03 "Yes, want more"); Codex QA pending | M04: `23cee07` (tag `stage/M04-guns`) | [M04.md](docs/qa/reports/M04.md): Fail at 8b480d6 → **Pass** at 23cee07 | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
 | 🎯 | Milestone 1 (S0–S4) | ⬜ | | | user playtest |
@@ -109,3 +109,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — PT-02: the user played the guns, "Yes, want more" → M04 locked. Codex M04 QA Fail at 8b480d6 (M04-01, -02 P2; -03 P3), all fixed with regression tests (48 unit).
 - 2026-12-10 — Codex M04 retest **Pass** at 23cee07: M04-01..03 closed. Restore tag stage/M04-guns. Next: M05.
 - 2026-12-10 — M05 (design D7 "Light pressure"): survival module (needs, infection, search, inventory, rarity, durability) + survival gym (`?scene=survival_gym`, E search, I inventory, 6/7/8 needs time). Edge rules agreed with Codex. 60 unit + 6 e2e green.
+- 2026-12-10 — PT-03: the user played the survival gym, "Yes, want more" → M05 locked (tag mech/M05). Waiting for Codex QA.

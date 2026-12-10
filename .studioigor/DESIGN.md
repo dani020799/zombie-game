@@ -11,7 +11,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | locked | combat_gym (guns) | S2 |
-| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | gym | survival_gym | S2 |
+| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | locked | survival_gym | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
 | M08 | prologue: kitchen, 90-min countdown, prep choices | mvp | Preparation decides the night | idea | prologue | S4 |
@@ -119,6 +119,7 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 ## Changelog
 | date | what | why |
 |---|---|---|
+| 2026-12-10 | M05 locked after PT-03 | the user: "Yes, want more" |
 | 2026-12-10 | M04 locked after PT-02 | the user: "Yes, want more" |
 | 2026-12-10 | M01–M03 locked after PT-01 | the user: "Yes, want more" |
 | 2026-12-10 | M01–M03 spec'd on design D1 "Flow combo" | the user chose D1 out of 3 designs |
