@@ -14,5 +14,7 @@
   "test.hint": "Press ` (backtick) to open the debug panel",
   "system.title": "[THE SYSTEM]",
   "lookdev.daily": "Daily quest: kill 50 infected · 12/50",
-  "lookdev.hint": "Press N to toggle day/night"
+  "lookdev.hint": "Press N to toggle day/night",
+  "gym.combat.title": "Gym · combat",
+  "gym.combat.kills": "Kills: {n} · alive: {alive}"
 }

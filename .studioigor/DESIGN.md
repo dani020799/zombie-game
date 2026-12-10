@@ -7,9 +7,9 @@ A living document. Changes after playtests — with a line in "Changelog".
 for the vertical slice; full — later. Before a mechanic — research research/mech-<id>.md. -->
 | id | mechanic | tier | pillar | status | scene | notes |
 |---|---|---|---|---|---|---|
-| M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | spec | combat_gym | S1 |
-| M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | spec | combat_gym | S1 |
-| M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | spec | combat_gym | S1 |
+| M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | gym | combat_gym | S1 |
+| M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | gym | combat_gym | S1 |
+| M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | gym | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | idea | gym/guns | S2 |
 | M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | idea | gym/loot | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |

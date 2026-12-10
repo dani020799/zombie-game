@@ -5,6 +5,7 @@ import { readLaunchOptions, startSession } from './core/session';
 import { BootScene } from './scenes/BootScene';
 import { TestScene } from './scenes/TestScene';
 import { LookDevScene } from './scenes/LookDevScene';
+import { CombatGymScene } from './scenes/gyms/CombatGymScene';
 import { installDebugOverlay } from './debug/overlay';
 import { installDebugApi } from './debug/api';
 import { isRtl } from './i18n';
@@ -26,7 +27,7 @@ async function main(): Promise<void> {
     pixelArt: true,
     backgroundColor: '#000000',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    scene: [BootScene, TestScene, LookDevScene],
+    scene: [BootScene, TestScene, LookDevScene, CombatGymScene],
   });
 
   if (options.debug) {

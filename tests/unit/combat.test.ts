@@ -157,7 +157,7 @@ describe('M03 walker', () => {
     w.walkers[0]!.state = 'chase';
     let rolled = false;
     for (let i = 0; i < 80; i++) {
-      const tele = w.walkers[0]!.state === 'telegraph' && w.walkers[0]!.stateTick === 20;
+      const tele = (w.walkers[0]!.state as string) === 'telegraph' && w.walkers[0]!.stateTick === 20;
       if (tele && !rolled) {
         w.step(input([KEYS.roll], [KEYS.down]));
         rolled = true;

@@ -77,3 +77,26 @@ test.describe('S0 smoke', () => {
     await page.screenshot({ path: 'test-results/s0-production-scene.png' });
   });
 });
+
+test.describe('combat gym', () => {
+  test('boots and exposes the QA hooks; a roll through a lunge on an i-frame tick is blocked', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/?debug=1&scene=combat_gym&seed=5');
+    await page.waitForFunction(() => window.__tlc?.ready() === true && !!window.__tlc?.gym);
+    const res = await page.evaluate(() => {
+      const g = window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+      g.pause!();
+      g.reset!(5);
+      g.placeAdam!(300, 200);
+      const id = g.spawnWalker!(330, 200) as number;
+      g.step!(1, { pressed: ['Space'], held: ['KeyD'] });
+      g.step!(3, { held: ['KeyD'] }); // roll tick 3 has run → i-frames
+      const blocked = g.forceContact!(id);
+      return { blocked, snap: g.snapshot!() as { adam: { phase: string } } };
+    });
+    expect(res.blocked).toBe('iframeBlock');
+    expect(res.snap.adam.phase).toBe('roll');
+    expect(errors).toEqual([]);
+  });
+});

@@ -3,6 +3,9 @@ import { TIME } from './config';
 import { Rng, parseSeed, randomSeed } from './rng';
 import { setLocale, type Locale } from '../i18n';
 
+/** ?scene= values → Phaser scene keys. */
+const SCENES: Record<string, string> = { lookdev: 'LookDev', combat_gym: 'CombatGym' };
+
 /** Launch options, read from the URL so QA can reproduce any run. */
 export interface LaunchOptions {
   seed: number;
@@ -27,7 +30,7 @@ export function readLaunchOptions(search: string, isDev: boolean): LaunchOptions
     debug: isDev || q.get('debug') === '1',
     startDay: Number.isInteger(day) && day >= 1 ? day : 1,
     startHour: Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : 18,
-    scene: q.get('scene') === 'lookdev' ? 'LookDev' : 'Test',
+    scene: SCENES[q.get('scene') ?? ''] ?? 'Test',
     night: q.get('night') === '1',
   };
 }

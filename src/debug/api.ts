@@ -14,6 +14,8 @@ export interface DebugApi {
   jumpTo: (t: Partial<ClockTime>) => void;
   advanceMinutes: (m: number) => void;
   rngSample: (label: string, count: number) => number[];
+  /** Set by gym scenes (e.g. CombatGymScene): reset/step/spawn/snapshot/events hooks for QA. */
+  gym?: Record<string, (...args: never[]) => unknown>;
 }
 
 declare global {

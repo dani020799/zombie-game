@@ -14,5 +14,7 @@
   "test.hint": "לחץ ` (גרש הפוך) לפתיחת לוח הדיבאג",
   "system.title": "[המערכת]",
   "lookdev.daily": "משימה יומית: הרוג 50 נגועים · 12/50",
-  "lookdev.hint": "לחץ N למעבר יום/לילה"
+  "lookdev.hint": "לחץ N למעבר יום/לילה",
+  "gym.combat.title": "זירת אימון · קרב",
+  "gym.combat.kills": "הריגות: {n} · חיים: {alive}"
 }

@@ -36,6 +36,8 @@ export class CombatWorld {
   player: PlayerState;
   walkers: WalkerState[] = [];
   events: CombatEvent[] = [];
+  /** Total events ever emitted (the events array is trimmed; consumers track this). */
+  eventCount = 0;
   private nextId = 1;
   private rng: Rng;
 
@@ -100,6 +102,7 @@ export class CombatWorld {
 
   private emit(e: CombatEvent): void {
     this.events.push(e);
+    this.eventCount++;
     if (this.events.length > 2000) this.events.splice(0, this.events.length - 2000);
   }
 
