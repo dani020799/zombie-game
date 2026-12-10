@@ -90,7 +90,7 @@ export type CombatEvent =
   | { tick: number; type: 'rollDenied'; reason: 'cooldown' | 'stamina' | 'busy' }
   | { tick: number; type: 'comboAdvance'; from: AttackKind; to: AttackKind }
   | { tick: number; type: 'stateChange'; walker: number; from: WalkerStateName; to: WalkerStateName }
-  | { tick: number; type: 'playerDead' }
+  | { tick: number; type: 'playerDead'; cause: 'combat' | 'starve' | 'turned' }
   | { tick: number; type: 'shot'; weapon: WeaponKind; hits: number[]; from: Vec; ends: Vec[] }
   | { tick: number; type: 'noise'; pos: Vec; radius: number }
   | { tick: number; type: 'reloadStart'; weapon: WeaponKind }
@@ -98,7 +98,25 @@ export type CombatEvent =
   | { tick: number; type: 'reloadCancel'; weapon: WeaponKind; reason: 'roll' | 'holster' | 'swap' | 'fire' }
   | { tick: number; type: 'dryFire'; weapon: WeaponKind }
   | { tick: number; type: 'weaponSwap'; weapon: WeaponKind }
-  | { tick: number; type: 'draw'; mode: 'melee' | 'gun' };
+  | { tick: number; type: 'draw'; mode: 'melee' | 'gun' }
+  // M05 survival
+  | { tick: number; type: 'searchStart'; container: number }
+  | { tick: number; type: 'searchCancel'; container: number; reason: string }
+  | { tick: number; type: 'searchDone'; container: number; taken: ItemQty[]; left: ItemQty[] }
+  | { tick: number; type: 'itemUsed'; slot: number; item: string }
+  | { tick: number; type: 'itemUseDenied'; slot: number; reason: string }
+  | { tick: number; type: 'equip'; item: string; rarity: Rarity }
+  | { tick: number; type: 'weaponBroke'; item: string }
+  | { tick: number; type: 'infected'; amount: number; total: number }
+  | { tick: number; type: 'needThreshold'; need: 'hunger' | 'thirst'; below: boolean }
+  | { tick: number; type: 'starve'; need: 'hunger' | 'thirst'; hp: number };
+
+export type Rarity = 'white' | 'green' | 'blue' | 'purple' | 'gold';
+export interface ItemQty {
+  id: string;
+  qty: number;
+  rarity?: Rarity;
+}
 
 export const len = (v: Vec) => Math.hypot(v.x, v.y);
 export const norm = (v: Vec): Vec => {

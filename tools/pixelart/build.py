@@ -362,6 +362,49 @@ def fence_side() -> Image.Image:
     return c.img
 
 
+def fridge() -> Image.Image:
+    c = Canvas(14, 22)
+    c.rect(1, 1, 12, 20, "w")
+    c.rect(1, 1, 12, 2, "i")
+    c.hline(1, 8, 12, "W")
+    c.vline(10, 3, 4, "M")
+    c.vline(10, 10, 6, "M")
+    c.rect(1, 19, 12, 2, "W")
+    c.outline(0, 0, 14, 22)
+    return c.img
+
+
+def cupboard() -> Image.Image:
+    c = Canvas(18, 20)
+    c.rect(1, 1, 16, 18, "u")
+    c.rect(1, 1, 16, 2, "d")
+    c.vline(9, 3, 16, "U")
+    c.px(7, 10, "a")
+    c.px(11, 10, "a")
+    c.hline(1, 17, 16, "U")
+    c.outline(0, 0, 18, 20)
+    return c.img
+
+
+def car() -> Image.Image:
+    c = Canvas(46, 26)
+    c.rect(2, 9, 42, 12, "N")
+    c.rect(8, 2, 28, 9, "N")
+    c.rect(10, 3, 11, 6, "n")
+    c.rect(23, 3, 11, 6, "n")
+    c.hline(10, 3, 11, "m")
+    c.hline(23, 3, 11, "m")
+    c.hline(2, 9, 42, "m")
+    c.rect(2, 16, 42, 2, "B")
+    c.px(3, 12, "a")
+    c.px(42, 12, "r")
+    for x in (9, 35):
+        c.disc(x, 21, 3.5, "K")
+        c.disc(x, 21, 1.5, "M")
+    c.outline_alpha()
+    return c.img
+
+
 def fence() -> Image.Image:
     c = Canvas(16, 16)
     for x in (1, 13):
@@ -585,6 +628,9 @@ def props() -> None:
     lamp_post().save(os.path.join(OUT, "lamp_post.png"))
     fence().save(os.path.join(OUT, "fence.png"))
     fence_side().save(os.path.join(OUT, "fence_side.png"))
+    fridge().save(os.path.join(OUT, "fridge.png"))
+    cupboard().save(os.path.join(OUT, "cupboard.png"))
+    car().save(os.path.join(OUT, "car.png"))
     laundry_line().save(os.path.join(OUT, "laundry_line.png"))
     crate().save(os.path.join(OUT, "crate.png"))
     gas_tank().save(os.path.join(OUT, "gas_tank.png"))

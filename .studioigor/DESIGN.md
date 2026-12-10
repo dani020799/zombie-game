@@ -11,7 +11,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | locked | combat_gym (guns) | S2 |
-| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | spec | survival_gym | S2 |
+| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | gym | survival_gym | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
 | M08 | prologue: kitchen, 90-min countdown, prep choices | mvp | Preparation decides the night | idea | prologue | S4 |
@@ -113,6 +113,7 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 - inventory: 12 slots; food and water stack to 5, medicine to 3; ammo goes straight into that gun's reserve; melee weapons have a rarity (white 60 / green 25 / blue 10 / purple 4 / gold 1 weights), a damage ×1/1.1/1.2/1.35/1.5 and durability 60/75/90/110/150 (−1 per melee hit, at 0 it breaks → fists ×0.5 damage); rarity perks are deferred to M06.
 - items (src/data/items.json): bread +30 hunger, canned food +45, orange +15 hunger +10 thirst, water bottle +40 thirst, bandage +25 HP, antibiotics −40 infection, pistol ammo 6, shells 2, hoe / machete / axe.
 - acceptance: from full, hunger hits 30 after about 16.8 in-game h and thirst after 8.4 h; a search completes in exactly 40 held ticks; each container's loot is the same for the same seed; the inventory never exceeds 12 slots; the user: "is it fun?" yes.
+- edge rules (agreed with QA): the inventory pauses the whole simulation (use/equip allowed; resume at the same tick, no replayed input); search fills partial stacks, then free slots, the exact remainder stays; ammo goes to reserve even with a full bag; loot rolls once on first completion, a reopen takes leftovers; an interruption on tick 40 cancels before commit; E must be released and re-held after an interruption or completion; nearest container, ties → lower id; same-tick order combat → infection → needs damage; one terminal playerDead {cause combat|starve|turned}; an item is consumed only if it changes a stat (else itemUseDenied 'full'); the breaking swing keeps its multiplier, durability −1 per landed melee hit, one weaponBroke, fists next swing; misses and gun hits cost no durability.
 - research: research/mech-M05.md
 
 ## Changelog

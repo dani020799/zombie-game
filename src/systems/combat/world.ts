@@ -50,6 +50,8 @@ export class CombatWorld {
   /** Total events ever emitted (the events array is trimmed; consumers track this). */
   eventCount = 0;
   gun: GunState;
+  /** external modifiers set by other systems (M05 survival): walk speed, stamina regen, melee damage */
+  mods = { speed: 1, regen: 1, meleeDamage: 1 };
   private nextId = 1;
   private rng: Rng;
   private gunRng: Rng;
@@ -312,14 +314,14 @@ export class CombatWorld {
     // stamina regen after a short delay
     p.staminaIdleTicks++;
     if (p.staminaIdleTicks > T.player.staminaRegenDelayTicks) {
-      p.stamina = Math.min(T.player.staminaMax, p.stamina + T.player.staminaRegenPerTick);
+      p.stamina = Math.min(T.player.staminaMax, p.stamina + T.player.staminaRegenPerTick * this.mods.regen);
     }
   }
 
   private freeMove(moveDir: Vec, aim: Vec, mul: number): void {
     const p = this.player;
     const T = this.tuning;
-    const speed = T.player.walkSpeed * mul;
+    const speed = T.player.walkSpeed * mul * this.mods.speed;
     const target = { x: moveDir.x * speed, y: moveDir.y * speed };
     const moving = moveDir.x !== 0 || moveDir.y !== 0;
     const stepV = speed / (moving ? T.player.accelTicks : T.player.decelTicks);
@@ -606,7 +608,8 @@ export class CombatWorld {
       const dot = dir.x * p.attackDir.x + dir.y * p.attackDir.y;
       if (d > 4 && Math.acos(Math.max(-1, Math.min(1, dot))) > half) continue;
       p.hitIds.add(w.id);
-      w.hp -= a.damage;
+      const dmg = a.damage * this.mods.meleeDamage;
+      w.hp -= dmg;
       const kbDir = d > 1e-6 ? dir : p.attackDir;
       w.kb = { x: kbDir.x * a.knockback, y: kbDir.y * a.knockback };
       this.emit({
@@ -614,7 +617,7 @@ export class CombatWorld {
         type: 'hit',
         walker: w.id,
         kind: p.attack,
-        damage: a.damage,
+        damage: dmg,
         dir: kbDir,
         pos: { ...w.pos },
       });
@@ -770,13 +773,30 @@ export class CombatWorld {
     if (p.hp <= 0) {
       p.phase = 'dead';
       p.phaseTick = 0;
-      this.emit({ tick: this.tick, type: 'playerDead' });
+      this.emit({ tick: this.tick, type: 'playerDead', cause: 'combat' });
       return 'dead';
     }
     p.phase = 'hurt';
     p.phaseTick = 0;
     p.vel = scale(norm(dir), this.tuning.player.hurtKnockback);
     return 'damage';
+  }
+
+  /** Terminal death from a non-combat cause (M05: starvation, turning). Emits exactly one playerDead. */
+  killPlayer(cause: 'starve' | 'turned'): void {
+    const p = this.player;
+    if (p.phase === 'dead') return;
+    p.hp = 0;
+    p.phase = 'dead';
+    p.phaseTick = 0;
+    p.attack = null;
+    p.buffer = null;
+    this.emit({ tick: this.tick, type: 'playerDead', cause });
+  }
+
+  /** Emit an event from another system on the world's event stream (keeps one ordered log). */
+  emitExternal(e: CombatEvent): void {
+    this.emit(e);
   }
 
   /** QA hook: a walker touches the player now, through the normal resolver. */

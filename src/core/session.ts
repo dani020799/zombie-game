@@ -4,7 +4,7 @@ import { Rng, parseSeed, randomSeed } from './rng';
 import { setLocale, type Locale } from '../i18n';
 
 /** ?scene= values → Phaser scene keys. */
-const SCENES: Record<string, string> = { lookdev: 'LookDev', combat_gym: 'CombatGym' };
+const SCENES: Record<string, string> = { lookdev: 'LookDev', combat_gym: 'CombatGym', survival_gym: 'SurvivalGym' };
 
 /** Launch options, read from the URL so QA can reproduce any run. */
 export interface LaunchOptions {

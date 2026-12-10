@@ -10,8 +10,8 @@ import { makeText } from '../../ui/text';
 import { t } from '../../i18n';
 
 const TICK_MS = 1000 / 60;
-const ARENA = { x: 96, y: 64, w: 448, h: 256 };
-const OBSTACLES = [
+export const ARENA = { x: 96, y: 64, w: 448, h: 256 };
+export const OBSTACLES = [
   { x: 200, y: 120, w: 16, h: 14 },
   { x: 420, y: 230, w: 16, h: 14 },
   { x: 300, y: 250, w: 10, h: 16 },
@@ -26,22 +26,25 @@ const STORAGE_KEY = 'tlc.tuning.combat';
  */
 export class CombatGymScene extends Phaser.Scene {
   world!: CombatWorld;
-  private tuning!: Tuning;
-  private acc = 0;
-  private slowmo = false;
-  private paused = false;
-  private overlay = false;
-  private held = new Set<string>();
-  private pressedQueue = new Set<string>();
-  private aim = { x: 0, y: 0 };
-  private adam!: Phaser.GameObjects.Sprite;
-  private adamShadow!: Phaser.GameObjects.Ellipse;
-  private walkerSprites = new Map<number, { sprite: Phaser.GameObjects.Sprite; shadow: Phaser.GameObjects.Ellipse }>();
-  private slash!: Phaser.GameObjects.Graphics;
-  private gunGfx!: Phaser.GameObjects.Graphics;
-  private fxGfx!: Phaser.GameObjects.Graphics;
+  protected tuning!: Tuning;
+  protected acc = 0;
+  protected slowmo = false;
+  protected paused = false;
+  protected overlay = false;
+  protected held = new Set<string>();
+  protected pressedQueue = new Set<string>();
+  protected aim = { x: 0, y: 0 };
+  protected adam!: Phaser.GameObjects.Sprite;
+  protected adamShadow!: Phaser.GameObjects.Ellipse;
+  protected walkerSprites = new Map<
+    number,
+    { sprite: Phaser.GameObjects.Sprite; shadow: Phaser.GameObjects.Ellipse }
+  >();
+  protected slash!: Phaser.GameObjects.Graphics;
+  protected gunGfx!: Phaser.GameObjects.Graphics;
+  protected fxGfx!: Phaser.GameObjects.Graphics;
   /** short-lived visual effects: tracers, muzzle flashes, noise rings (real-time ms) */
-  private fx: {
+  protected fx: {
     kind: 'tracer' | 'flash' | 'ring';
     a: { x: number; y: number };
     b?: { x: number; y: number };
@@ -49,26 +52,41 @@ export class CombatGymScene extends Phaser.Scene {
     t0: number;
     dur: number;
   }[] = [];
-  private debugGfx!: Phaser.GameObjects.Graphics;
-  private blood!: Phaser.GameObjects.RenderTexture;
-  private hud!: {
+  protected debugGfx!: Phaser.GameObjects.Graphics;
+  protected blood!: Phaser.GameObjects.RenderTexture;
+  protected hud!: {
     hp: Phaser.GameObjects.Rectangle;
     st: Phaser.GameObjects.Rectangle;
     info: Phaser.GameObjects.Text;
     kills: Phaser.GameObjects.Text;
     ammo: Phaser.GameObjects.Text;
   };
-  private uiObjects = new Set<Phaser.GameObjects.GameObject>();
-  private worldCam!: Phaser.Cameras.Scene2D.Camera;
-  private kills = 0;
-  private eventCursor = 0;
-  private flashUntil = new Map<number, number>();
-  private adamFlashUntil = 0;
-  private overlayText!: Phaser.GameObjects.Text;
+  protected uiObjects = new Set<Phaser.GameObjects.GameObject>();
+  protected worldCam!: Phaser.Cameras.Scene2D.Camera;
+  protected kills = 0;
+  protected eventCursor = 0;
+  protected flashUntil = new Map<number, number>();
+  protected adamFlashUntil = 0;
+  protected overlayText!: Phaser.GameObjects.Text;
 
-  constructor() {
-    super('CombatGym');
+  constructor(key = 'CombatGym') {
+    super(key);
   }
+
+  // --- extension hooks (SurvivalGymScene) ---
+  /** Advance the simulation one tick (subclasses wrap the combat world). */
+  protected stepSim(input: TickInput): void {
+    this.world.step(input);
+  }
+  protected onReset(): void {
+    this.spawnWave(3);
+  }
+  protected extraHud(): void {}
+  protected renderExtra(): void {}
+  protected extraHooks(): Record<string, unknown> {
+    return {};
+  }
+  protected extraKeys(_e: KeyboardEvent): void {}
 
   create(): void {
     this.tuning = loadTuning();
@@ -111,17 +129,17 @@ export class CombatGymScene extends Phaser.Scene {
     this.registry.set('ready', true);
   }
 
-  private uiCam!: Phaser.Cameras.Scene2D.Camera;
+  protected uiCam!: Phaser.Cameras.Scene2D.Camera;
 
   /** Everything added after the UI camera exists must be hidden from it. */
-  private worldAdd<T extends Phaser.GameObjects.GameObject>(o: T): T {
+  protected worldAdd<T extends Phaser.GameObjects.GameObject>(o: T): T {
     this.uiCam?.ignore(o);
     return o;
   }
 
   // --- setup ---------------------------------------------------------------------
 
-  private buildArena(): void {
+  protected buildArena(): void {
     const rng = session().rng.fork('gym-ground');
     for (let y = 0; y < GAME_HEIGHT; y += 16)
       for (let x = 0; x < GAME_WIDTH; x += 16)
@@ -165,7 +183,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private buildHud(): void {
+  protected buildHud(): void {
     const before = new Set(this.children.list);
     const right = GAME_WIDTH - 10;
     const bar = (y: number, color: number) => {
@@ -197,10 +215,11 @@ export class CombatGymScene extends Phaser.Scene {
       .setDepth(10_000)
       .setVisible(false);
     this.hud = { hp, st, info, kills, ammo };
+    this.extraHud();
     for (const o of this.children.list) if (!before.has(o)) this.uiObjects.add(o);
   }
 
-  private bindInput(): void {
+  protected bindInput(): void {
     const kb = this.input.keyboard!;
     kb.addCapture(['SPACE', 'TAB']);
     this.input.mouse?.disableContextMenu();
@@ -216,7 +235,7 @@ export class CombatGymScene extends Phaser.Scene {
     });
   }
 
-  private onKeyDown = (e: KeyboardEvent): void => {
+  protected onKeyDown = (e: KeyboardEvent): void => {
     if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
     sfx.unlock();
     if (!e.repeat) {
@@ -255,10 +274,11 @@ export class CombatGymScene extends Phaser.Scene {
         }
       }
     }
+    this.extraKeys(e);
     if (e.code === 'Space' || e.code === 'Tab') e.preventDefault();
   };
 
-  private onKeyUp = (e: KeyboardEvent): void => {
+  protected onKeyUp = (e: KeyboardEvent): void => {
     this.held.delete(e.code);
   };
 
@@ -275,7 +295,7 @@ export class CombatGymScene extends Phaser.Scene {
     this.blood.clear();
     this.kills = 0;
     this.eventCursor = 0;
-    this.spawnWave(3);
+    this.onReset();
   }
 
   spawnWave(n: number): void {
@@ -291,7 +311,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private currentInput(): TickInput {
+  protected currentInput(): TickInput {
     const ptr = this.input.activePointer;
     const wp = this.worldCam.getWorldPoint(ptr.x, ptr.y);
     this.aim = { x: wp.x, y: wp.y };
@@ -307,14 +327,14 @@ export class CombatGymScene extends Phaser.Scene {
       this.acc += Math.min(delta, 100) * (this.slowmo ? 0.25 : 1);
       while (this.acc >= TICK_MS) {
         this.acc -= TICK_MS;
-        this.world.step(this.currentInput());
+        this.stepSim(this.currentInput());
       }
     }
     this.consumeEvents();
     this.render();
   }
 
-  private consumeEvents(): void {
+  protected consumeEvents(): void {
     const w = this.world;
     const newCount = Math.min(w.eventCount - this.eventCursor, w.events.length);
     this.eventCursor = w.eventCount;
@@ -322,7 +342,7 @@ export class CombatGymScene extends Phaser.Scene {
     for (const e of w.events.slice(w.events.length - newCount)) this.react(e);
   }
 
-  private react(e: CombatEvent): void {
+  protected react(e: CombatEvent): void {
     const now = this.time.now;
     switch (e.type) {
       case 'swing':
@@ -406,7 +426,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private stampBlood(x: number, y: number, scale: number): void {
+  protected stampBlood(x: number, y: number, scale: number): void {
     const frame = Math.floor(Math.random() * 4);
     const img = this.make
       .image({ x, y, key: 'blood', frame, add: false })
@@ -416,7 +436,7 @@ export class CombatGymScene extends Phaser.Scene {
     img.destroy();
   }
 
-  private bloodParticles(x: number, y: number, dir: { x: number; y: number }, n: number): void {
+  protected bloodParticles(x: number, y: number, dir: { x: number; y: number }, n: number): void {
     for (let i = 0; i < n; i++) {
       const p = this.worldAdd(this.add.rectangle(x, y, 2, 2, i % 3 === 0 ? 0x620f27 : 0xc0182c).setDepth(4000));
       const spread = (Math.random() - 0.5) * 1.4;
@@ -436,7 +456,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private dust(x: number, y: number, n: number): void {
+  protected dust(x: number, y: number, n: number): void {
     for (let i = 0; i < n; i++) {
       const p = this.worldAdd(this.add.rectangle(x, y - 1, 2, 2, 0xd9bb85, 0.9).setDepth(3000));
       this.tweens.add({
@@ -450,7 +470,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private render(): void {
+  protected render(): void {
     const w = this.world;
     const p = w.player;
     const now = this.time.now;
@@ -585,6 +605,8 @@ export class CombatGymScene extends Phaser.Scene {
         (p.phase === 'dead' ? '  — DEAD: press R' : ''),
     );
 
+    this.renderExtra();
+
     // overlay: hitboxes, states, tick
     this.debugGfx.clear();
     if (this.overlay) {
@@ -617,7 +639,7 @@ export class CombatGymScene extends Phaser.Scene {
     }
   }
 
-  private saveTuning(): void {
+  protected saveTuning(): void {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.tuning));
     } catch {
@@ -628,7 +650,7 @@ export class CombatGymScene extends Phaser.Scene {
 
   // --- QA hooks (window.__tlc.gym), debug builds only -----------------------------
 
-  private installDebugHooks(): void {
+  protected installDebugHooks(): void {
     const tlc = window.__tlc;
     if (!tlc) return;
     const codes = (a?: string[]) => new Set(a ?? []);
@@ -645,7 +667,7 @@ export class CombatGymScene extends Phaser.Scene {
       },
       step: (n = 1, inp: { held?: string[]; pressed?: string[]; aim?: { x: number; y: number } } = {}) => {
         for (let i = 0; i < n; i++) {
-          this.world.step({
+          this.stepSim({
             held: codes(inp.held),
             pressed: i === 0 ? codes(inp.pressed) : new Set(),
             aim: inp.aim ?? { x: this.world.player.pos.x + 10, y: this.world.player.pos.y },
@@ -661,6 +683,7 @@ export class CombatGymScene extends Phaser.Scene {
       events: (sinceTick = 0) => this.world.events.filter((e) => e.tick >= sinceTick).map((e) => ({ ...e })),
       tuning: () => structuredClone(this.tuning),
       setAmmo: (weapon: 'pistol' | 'shotgun', mag: number, reserve: number) => this.world.setAmmo(weapon, mag, reserve),
+      ...this.extraHooks(),
     };
   }
 }

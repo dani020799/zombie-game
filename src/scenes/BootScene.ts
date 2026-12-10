@@ -20,6 +20,9 @@ const IMAGES = [
   'gas_tank',
   'laundry_line',
   'fence_side',
+  'fridge',
+  'cupboard',
+  'car',
 ];
 
 /** Boot: loads shared assets, then starts the requested scene (?scene=lookdev) or the S0 test scene. */
