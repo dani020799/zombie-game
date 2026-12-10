@@ -7,7 +7,7 @@
 - QA reports: `docs/qa/reports/`
 
 ## Requirements
-Node.js 20+ (developed on Node 24), npm.
+Node.js **24 LTS** (recommended; see `.nvmrc`) or 22.13+. Node 20 and odd-numbered releases are not supported by the toolchain (Vite 8, Vitest 5, ESLint 10). npm 10+.
 
 ## Commands
 | Command | What it does |

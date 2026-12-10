@@ -72,5 +72,8 @@ test.describe('S0 smoke', () => {
     await page.goto('/');
     await expect(page.locator('#game canvas').first()).toBeVisible();
     expect(await page.evaluate(() => typeof window.__tlc)).toBe('undefined');
+    await page.keyboard.press('Backquote');
+    await expect(page.getByTestId('debug-panel')).toHaveCount(0);
+    await page.screenshot({ path: 'test-results/s0-production-scene.png' });
   });
 });

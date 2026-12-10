@@ -45,7 +45,10 @@ export class TestScene extends Phaser.Scene {
     // HUD: day counter + clock (always visible in the real game too).
     this.hudText = makeText(this, edge, GAME_HEIGHT - 60, '', { color: '#ffd54f' });
     this.statusText = makeText(this, edge, GAME_HEIGHT - 40, '', { color: '#8a93a6' });
-    makeText(this, GAME_WIDTH / 2, GAME_HEIGHT - 20, t('test.hint'), { color: '#5c6370', align: 'center' });
+    // The debug shortcut only exists when debug tools are enabled (dev or ?debug=1).
+    if (s.options.debug) {
+      makeText(this, GAME_WIDTH / 2, GAME_HEIGHT - 20, t('test.hint'), { color: '#5c6370', align: 'center' });
+    }
 
     // A marker that sweeps across the screen with the in-game hour, so clock changes are visible.
     this.marker = this.add.rectangle(0, 280, 6, 6, 0xd32f2f);

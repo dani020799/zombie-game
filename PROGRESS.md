@@ -14,7 +14,7 @@
 | Stage | Name | Status | Commit | QA report | Notes |
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
-| S0 | Setup | 🧪 In QA | `2862fe3` (branch `stage-0-setup`) | pending | waiting for the Codex report |
+| S0 | Setup | 🧪 In QA (retest) | `2862fe3` + fixes (branch `stage-0-setup`, see log) | [S0.md](docs/qa/reports/S0.md): Fail → fixes for S0-01, S0-02 | waiting for the Codex retest |
 | S1 | Core combat | ⬜ | | | |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
@@ -48,9 +48,11 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 
 | ID | Stage | Severity | Summary | Status |
 |---|---|---|---|---|
-| — | | | none yet | |
+| S0-01 | S0 | P2 | README said Node 20+, but the toolchain needs 22.13+/24 | fixed: engines field, .nvmrc 24, README — retest |
+| S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed: hint only when debug is enabled; e2e checks it — retest |
 
 ## Deferred items (noted for later stages)
+- S3: the clock's new-day event fires at 00:00, but daily missions roll over at **dawn**. The mission engine must use a dawn boundary, including time jumps across it (from Codex's S0 report).
 - S4: tune `prologueRealMinutes` (12) and `firstNightRealMinutes` (10) after playtest.
 - S3/S5: test the 3+ failure tier with no lockable ability; check the stat floor and infected cap.
 
@@ -58,3 +60,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Plan v1 → v3.3 written with the user and Codex. Skills from studioigor installed. Roles set: Claude is the developer, Codex is QA; message order is Claude first, then Codex (round-robin).
 - 2026-12-10 — Codex confirmed PROGRESS.md works for QA. Planning marked 👀 Reviewed; S0 marked ⏳ awaiting user approval. At each handoff, the Commit and QA report columns will point to the exact revision and report.
 - 2026-12-10 — User approved the plan. S0 built: all checks pass (typecheck, lint, 17 unit, build, 5 e2e). Handed to Codex for QA.
+- 2026-12-10 — Codex S0 QA: Fail on the documented Node range (S0-01, P2) and a production debug hint (S0-02, P3); all other gates passed. Both fixed, sent for retest.
