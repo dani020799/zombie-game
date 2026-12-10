@@ -51,7 +51,20 @@ export class CombatWorld {
   eventCount = 0;
   gun: GunState;
   /** external modifiers set by other systems (M05 survival): walk speed, stamina regen, melee damage */
-  mods = { speed: 1, regen: 1, meleeDamage: 1 };
+  mods = {
+    speed: 1, // survival penalty
+    regen: 1, // survival penalty
+    meleeDamage: 1, // weapon rarity / fists
+    // M06 System
+    speedExtra: 1,
+    regenExtra: 1,
+    meleeExtra: 1,
+    damageTaken: 1,
+    critChance: 0,
+    hpMax: 100,
+    staminaMax: 100,
+  };
+  private critRng: Rng;
   private nextId = 1;
   private rng: Rng;
   private gunRng: Rng;
@@ -68,6 +81,9 @@ export class CombatWorld {
   ) {
     this.rng = new Rng(seed);
     this.gunRng = this.rng.fork('guns');
+    this.critRng = this.rng.fork('crit');
+    this.mods.hpMax = tuning.player.hpMax;
+    this.mods.staminaMax = tuning.player.staminaMax;
     this.player = this.makePlayer({ x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 });
     const G = tuning.guns;
     this.gun = {
@@ -132,6 +148,7 @@ export class CombatWorld {
       target: null,
       lastPos: null,
       stuckTicks: 0,
+      staggerOverride: null,
       attackCooldown: 0,
     });
     return id;
@@ -173,6 +190,7 @@ export class CombatWorld {
     const r = this.tuning.roll;
     // phaseTick counts executed roll ticks; the roll tick that just ran is phaseTick - 1
     const t = p.phaseTick - 1;
+    if (p.phase === 'dash') return true; // M06 Shadow Dash: i-frames on all its ticks
     return p.phase === 'roll' && t >= r.iframeStart && t <= r.iframeEnd;
   }
 
@@ -202,7 +220,7 @@ export class CombatWorld {
     p.attack = kind;
     const dir = norm(sub(aim, p.pos));
     p.attackDir = dir.x === 0 && dir.y === 0 ? p.facing : dir;
-    p.attackMul = this.mods.meleeDamage; // the whole swing keeps this multiplier
+    p.attackMul = this.mods.meleeDamage * this.mods.meleeExtra; // the whole swing keeps this multiplier
     p.facing = p.attackDir;
     p.hitIds = new Set();
     p.vel = { x: 0, y: 0 };
@@ -297,6 +315,32 @@ export class CombatWorld {
       case 'attack':
         this.runAttackTick(input.aim);
         break;
+      case 'dash': {
+        const D = this.tuning.dash;
+        if (p.phaseTick >= D.ticks) {
+          // the dash ended after its last movement tick (protected); free from this tick
+          p.phase = 'free';
+          p.phaseTick = 0;
+          this.freeMove(moveDir, input.aim, this.gun.mode === 'gun' ? T.guns.moveMultiplier : 1);
+          break;
+        }
+        const speed = D.distance / (D.ticks * DT);
+        this.movePlayer({ x: p.rollDir.x * speed, y: p.rollDir.y * speed });
+        p.phaseTick++;
+        break;
+      }
+      case 'slam': {
+        const S = this.tuning.slam;
+        if (p.phaseTick >= S.windup) {
+          this.slamImpact();
+          p.phase = 'free';
+          p.phaseTick = 0;
+          break;
+        }
+        p.vel = { x: 0, y: 0 };
+        p.phaseTick++;
+        break;
+      }
       case 'hurt': {
         p.vel = scale(p.vel, 0.85);
         this.movePlayer(p.vel);
@@ -316,14 +360,17 @@ export class CombatWorld {
     // stamina regen after a short delay
     p.staminaIdleTicks++;
     if (p.staminaIdleTicks > T.player.staminaRegenDelayTicks) {
-      p.stamina = Math.min(T.player.staminaMax, p.stamina + T.player.staminaRegenPerTick * this.mods.regen);
+      p.stamina = Math.min(
+        this.mods.staminaMax,
+        p.stamina + T.player.staminaRegenPerTick * this.mods.regen * this.mods.regenExtra,
+      );
     }
   }
 
   private freeMove(moveDir: Vec, aim: Vec, mul: number): void {
     const p = this.player;
     const T = this.tuning;
-    const speed = T.player.walkSpeed * mul * this.mods.speed;
+    const speed = T.player.walkSpeed * mul * this.mods.speed * this.mods.speedExtra;
     const target = { x: moveDir.x * speed, y: moveDir.y * speed };
     const moving = moveDir.x !== 0 || moveDir.y !== 0;
     const stepV = speed / (moving ? T.player.accelTicks : T.player.decelTicks);
@@ -335,6 +382,78 @@ export class CombatWorld {
   }
 
   // --- M04 guns -------------------------------------------------------------------
+
+  /** Crit roll on a landed hit only (never on misses/denied inputs). Returns the final damage. */
+  private applyCrit(walkerId: number, dmg: number): number {
+    const c = Math.min(1, this.mods.critChance);
+    if (c <= 0) return dmg;
+    if (this.critRng.next() >= c) return dmg;
+    const out = dmg * this.tuning.crit.multiplier;
+    this.emit({ tick: this.tick, type: 'crit', walker: walkerId, damage: out });
+    return out;
+  }
+
+  /** Legal like a roll: free, or melee attack recovery from the roll-cancel tick. */
+  canEvade(): boolean {
+    const p = this.player;
+    if (p.phase === 'free') return true;
+    if (p.phase !== 'attack') return false;
+    const sp = this.attackSubphase();
+    return !!sp && sp.sub === 'recovery' && sp.t >= this.tuning.combo.rollCancelFromRecoveryTick;
+  }
+
+  /** M06 Shadow Dash (the System layer checks energy/cooldown/unlock). */
+  startDash(moveDir: Vec, aim: Vec): boolean {
+    if (!this.canEvade()) return false;
+    const p = this.player;
+    this.cancelReload('roll');
+    p.phase = 'dash';
+    p.phaseTick = 0;
+    p.attack = null;
+    p.buffer = null;
+    let dir = moveDir.x === 0 && moveDir.y === 0 ? norm(sub(aim, p.pos)) : moveDir;
+    if (dir.x === 0 && dir.y === 0) dir = p.facing;
+    p.rollDir = dir;
+    return true;
+  }
+
+  /** M06 Ground Slam wind-up (Adam can't act until impact). */
+  startSlam(): boolean {
+    const p = this.player;
+    if (p.phase !== 'free') return false;
+    this.cancelReload('roll');
+    p.phase = 'slam';
+    p.phaseTick = 0;
+    p.vel = { x: 0, y: 0 };
+    return true;
+  }
+
+  private slamImpact(): void {
+    const S = this.tuning.slam;
+    const p = this.player;
+    const hits: number[] = [];
+    for (const w of this.walkers) {
+      if (w.state === 'dead' || dist(w.pos, p.pos) > S.radius) continue;
+      hits.push(w.id);
+      w.hp -= S.damage;
+      const dir = norm(sub(w.pos, p.pos));
+      this.emit({ tick: this.tick, type: 'hit', walker: w.id, kind: 'slam', damage: S.damage, dir, pos: { ...w.pos } });
+      if (w.hp <= 0) {
+        this.setWalkerState(w, 'dead');
+        this.emit({ tick: this.tick, type: 'kill', walker: w.id, pos: { ...w.pos }, dir });
+      } else {
+        w.lungeHit = true; // an interrupted lunge can no longer deal damage
+        w.staggerOverride = S.stunTicks;
+        this.setWalkerState(w, 'stagger');
+      }
+    }
+    this.emit({ tick: this.tick, type: 'slamImpact', hits });
+  }
+
+  /** Public reload cancel for ability activations. */
+  cancelReloadFor(reason: 'roll'): void {
+    this.cancelReload(reason);
+  }
 
   private cancelReload(reason: 'roll' | 'holster' | 'swap' | 'fire'): void {
     if (this.gun.reloadTick < 0) return;
@@ -460,10 +579,11 @@ export class CombatWorld {
     for (const [id, dmg] of damageBy) {
       const w = this.walkers.find((x) => x.id === id)!;
       const dir = norm(sub(w.pos, origin));
-      w.hp -= dmg;
+      const finalDmg = this.applyCrit(id, dmg);
+      w.hp -= finalDmg;
       w.kb = { x: dir.x * W.knockback, y: dir.y * W.knockback };
       const kind: HitKind = g.weapon;
-      this.emit({ tick: this.tick, type: 'hit', walker: id, kind, damage: dmg, dir, pos: { ...w.pos } });
+      this.emit({ tick: this.tick, type: 'hit', walker: id, kind, damage: finalDmg, dir, pos: { ...w.pos } });
       if (w.hp <= 0) {
         this.setWalkerState(w, 'dead');
         this.emit({ tick: this.tick, type: 'kill', walker: id, pos: { ...w.pos }, dir });
@@ -610,7 +730,7 @@ export class CombatWorld {
       const dot = dir.x * p.attackDir.x + dir.y * p.attackDir.y;
       if (d > 4 && Math.acos(Math.max(-1, Math.min(1, dot))) > half) continue;
       p.hitIds.add(w.id);
-      const dmg = a.damage * p.attackMul;
+      const dmg = this.applyCrit(w.id, a.damage * p.attackMul);
       w.hp -= dmg;
       const kbDir = d > 1e-6 ? dir : p.attackDir;
       w.kb = { x: kbDir.x * a.knockback, y: kbDir.y * a.knockback };
@@ -730,7 +850,10 @@ export class CombatWorld {
         if (w.stateTick >= T.recoveryTicks - 1) this.setWalkerState(w, 'chase');
         break;
       case 'stagger':
-        if (w.stateTick >= T.staggerTicks - 1) this.setWalkerState(w, 'chase');
+        if (w.stateTick >= (w.staggerOverride ?? T.staggerTicks) - 1) {
+          w.staggerOverride = null;
+          this.setWalkerState(w, 'chase');
+        }
         break;
     }
     if (w.state === stateBefore) w.stateTick++;
@@ -768,6 +891,8 @@ export class CombatWorld {
       this.emit({ tick: this.tick, type: 'iframeBlock', walker: walkerId });
       return 'iframeBlock';
     }
+    damage = Math.round(damage * this.mods.damageTaken);
+    if (p.phase === 'slam') this.emit({ tick: this.tick, type: 'abilityInterrupt', id: 'slam' });
     p.hp = Math.max(0, p.hp - damage);
     this.emit({ tick: this.tick, type: 'damage', walker: walkerId, damage, hp: p.hp, dir });
     p.buffer = null;

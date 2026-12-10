@@ -3,7 +3,7 @@ import type tuningJson from '../../data/tuning/combat.json';
 export type Tuning = typeof tuningJson;
 export type AttackKind = 'light1' | 'light2' | 'light3' | 'heavy' | 'dodgeAttack';
 export type WeaponKind = 'pistol' | 'shotgun';
-export type HitKind = AttackKind | WeaponKind;
+export type HitKind = AttackKind | WeaponKind | 'slam';
 
 export interface WeaponAmmo {
   mag: number;
@@ -31,7 +31,7 @@ export interface TickInput {
   aim: Vec; // world position of the cursor
 }
 
-export type PlayerPhase = 'free' | 'roll' | 'attack' | 'hurt' | 'dead';
+export type PlayerPhase = 'free' | 'roll' | 'attack' | 'hurt' | 'dead' | 'dash' | 'slam';
 
 export interface PlayerState {
   pos: Vec;
@@ -72,6 +72,7 @@ export interface WalkerState {
   target: Vec | null; // investigate destination (latest qualifying noise)
   lastPos: Vec | null; // investigate progress check
   stuckTicks: number;
+  staggerOverride: number | null; // stun length from Ground Slam (M06)
   attackCooldown: number;
 }
 
@@ -111,7 +112,18 @@ export type CombatEvent =
   | { tick: number; type: 'weaponBroke'; item: string }
   | { tick: number; type: 'infected'; amount: number; total: number }
   | { tick: number; type: 'needThreshold'; need: 'hunger' | 'thirst'; below: boolean }
-  | { tick: number; type: 'starve'; need: 'hunger' | 'thirst'; hp: number };
+  | { tick: number; type: 'starve'; need: 'hunger' | 'thirst'; hp: number }
+  // M06 the System
+  | { tick: number; type: 'crit'; walker: number; damage: number }
+  | { tick: number; type: 'abilityInterrupt'; id: string }
+  | { tick: number; type: 'slamImpact'; hits: number[] }
+  | { tick: number; type: 'xp'; amount: number; total: number }
+  | { tick: number; type: 'levelUp'; level: number; points: number }
+  | { tick: number; type: 'pointSpent'; stat: string; value: number }
+  | { tick: number; type: 'abilityUsed'; slot: string; id: string }
+  | { tick: number; type: 'abilityDenied'; slot: string; reason: string }
+  | { tick: number; type: 'abilityEnd'; id: string }
+  | { tick: number; type: 'unlock'; slot: string; id: string };
 
 export type Rarity = 'white' | 'green' | 'blue' | 'purple' | 'gold';
 export interface ItemQty {

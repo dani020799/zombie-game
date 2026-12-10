@@ -252,7 +252,7 @@ export class CombatGymScene extends Phaser.Scene {
       this.pressedQueue.add(e.code);
       this.held.add(e.code);
       switch (e.code) {
-        case 'KeyR':
+        case 'Backspace': // moved from R (M06: R is Blood Harvest)
           this.reset(session().options.seed);
           break;
         case 'KeyO':
@@ -598,8 +598,8 @@ export class CombatGymScene extends Phaser.Scene {
 
     // HUD
     const T = this.tuning;
-    this.hud.hp.width = Math.max(0, 118 * (p.hp / T.player.hpMax));
-    this.hud.st.width = Math.max(0, 118 * (p.stamina / T.player.staminaMax));
+    this.hud.hp.width = Math.max(0, 118 * (p.hp / w.mods.hpMax));
+    this.hud.st.width = Math.max(0, 118 * (p.stamina / w.mods.staminaMax));
     this.hud.kills.setText(
       t('gym.combat.kills', { n: this.kills, alive: w.walkers.filter((x) => x.state !== 'dead').length }),
     );
@@ -614,7 +614,7 @@ export class CombatGymScene extends Phaser.Scene {
       (g.mode === 'gun'
         ? 'WASD move  LMB fire  RMB reload  C swap  X holster  SPACE roll'
         : 'WASD move  LMB light  RMB heavy  X draw gun  SPACE roll') +
-        '\nR restart  3/4/5 spawn 1/3/8  Tab tune  O overlay  T slow-mo' +
+        '\nBackspace restart  3/4/5 spawn 1/3/8  Tab tune  O overlay  T slow-mo' +
         (this.slowmo ? '  [SLOW ×0.25]' : '') +
         (p.phase === 'dead' ? '  — DEAD: press R' : ''),
     );

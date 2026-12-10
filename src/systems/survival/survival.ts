@@ -27,7 +27,7 @@ export interface Container {
   remaining: Slot[];
 }
 
-export const SEARCH_KEY = 'KeyE';
+export const SEARCH_KEY = 'KeyG'; // moved from E (M06: abilities on Q/E/R/F)
 const MELEE_KINDS = new Set(['light1', 'light2', 'light3', 'heavy', 'dodgeAttack']);
 
 /**
@@ -112,7 +112,7 @@ export class Survival {
           });
         }
       }
-      if (e.type === 'swing' || e.type === 'shot' || e.type === 'roll') attacked = true;
+      if (e.type === 'swing' || e.type === 'shot' || e.type === 'roll' || e.type === 'abilityUsed') attacked = true;
       if (e.type === 'hit' && MELEE_KINDS.has(e.kind)) this.wearWeapon();
     }
     if (p.phase !== 'dead' && this.infection >= 100) w.killPlayer('turned');
@@ -363,7 +363,7 @@ export class Survival {
     const e = d.effects;
     if (e.hunger) after.hunger = clamp(before.hunger + e.hunger, 0, 100);
     if (e.thirst) after.thirst = clamp(before.thirst + e.thirst, 0, 100);
-    if (e.hp) after.hp = clamp(before.hp + e.hp, 0, w.tuning.player.hpMax);
+    if (e.hp) after.hp = clamp(before.hp + e.hp, 0, w.mods.hpMax);
     if (e.infection) after.infection = clamp(before.infection + e.infection, 0, 100);
     const changed = (Object.keys(after) as (keyof typeof after)[]).some((k) => after[k] !== before[k]);
     if (!changed) {

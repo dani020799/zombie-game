@@ -143,5 +143,18 @@
     "arriveRadius": 6,
     "stuckTicks": 45,
     "stuckMinMove": 0.2
+  },
+  "dash": {
+    "ticks": 10,
+    "distance": 96
+  },
+  "slam": {
+    "windup": 12,
+    "radius": 60,
+    "damage": 8,
+    "stunTicks": 60
+  },
+  "crit": {
+    "multiplier": 1.5
   }
 }

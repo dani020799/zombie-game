@@ -1,0 +1,29 @@
+{
+  "xp": { "base": 100, "exponent": 1.5, "walkerKill": 5 },
+  "pointsPerLevel": 5,
+  "levelUpFreezeTicks": 36,
+  "startStat": 5,
+  "stats": {
+    "str": { "meleePct": 4 },
+    "agi": { "speedPct": 2 },
+    "vit": { "hp": 6 },
+    "sta": { "stamina": 5, "regenPct": 4 },
+    "per": { "critPct": 3 },
+    "int": { "cooldownPct": 3, "cooldownFloor": 0.5 }
+  },
+  "energy": { "max": 100, "regenPerTick": 0.025, "perKill": 4 },
+  "abilities": {
+    "Q": { "id": "shadowDash", "unlockLevel": 2, "energy": 25, "cooldown": 360 },
+    "E": {
+      "id": "rage",
+      "unlockLevel": 3,
+      "energy": 40,
+      "cooldown": 1500,
+      "duration": 480,
+      "melee": 1.4,
+      "damageTaken": 1.2
+    },
+    "R": { "id": "bloodHarvest", "unlockLevel": 4, "energy": 30, "cooldown": 1200, "duration": 300, "healPerKill": 8 },
+    "F": { "id": "groundSlam", "unlockLevel": 5, "energy": 45, "cooldown": 1080 }
+  }
+}

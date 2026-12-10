@@ -3,7 +3,7 @@ import itemsJson from '../../data/items.json';
 import { GAME_HEIGHT, GAME_WIDTH } from '../../core/config';
 import { sfx } from '../../audio/sfx';
 import type { CombatEvent, TickInput } from '../../systems/combat/types';
-import { Survival, type ItemsData } from '../../systems/survival/survival';
+import { SEARCH_KEY, Survival, type ItemsData } from '../../systems/survival/survival';
 import { makeText } from '../../ui/text';
 import { t, type StringKey } from '../../i18n';
 import { CombatGymScene } from './CombatGymScene';
@@ -38,10 +38,10 @@ export class SurvivalGymScene extends CombatGymScene {
   private prompt!: Phaser.GameObjects.Text;
   private searchGfx!: Phaser.GameObjects.Graphics;
   private containerSprites = new Map<number, Phaser.GameObjects.Image>();
-  private invPanel: HTMLDivElement | null = null;
+  protected invPanel: HTMLDivElement | null = null;
 
-  constructor() {
-    super('SurvivalGym');
+  constructor(key = 'SurvivalGym') {
+    super(key);
   }
 
   protected override stepSim(input: TickInput): void {
@@ -137,7 +137,7 @@ export class SurvivalGymScene extends CombatGymScene {
       searchHold: (n: number) => {
         for (let i = 0; i < n; i++) {
           this.stepSim({
-            held: new Set(['KeyE']),
+            held: new Set([SEARCH_KEY]),
             pressed: new Set(),
             aim: { x: this.world.player.pos.x + 10, y: this.world.player.pos.y },
           });
@@ -170,7 +170,7 @@ export class SurvivalGymScene extends CombatGymScene {
 
   // --- inventory (DOM, RTL Hebrew) ----------------------------------------------------
 
-  private openInventory(): void {
+  protected openInventory(): void {
     if (this.invPanel) return;
     this.survival.paused = true;
     const panel = document.createElement('div');
@@ -183,7 +183,7 @@ export class SurvivalGymScene extends CombatGymScene {
     this.renderInventory(true);
   }
 
-  private closeInventory(): void {
+  protected closeInventory(): void {
     this.invPanel?.remove();
     this.invPanel = null;
     if (this.survival) this.survival.paused = false;

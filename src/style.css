@@ -130,3 +130,57 @@ body {
   color: #5c6370;
   cursor: default;
 }
+
+#system-panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 13;
+  padding: 14px 16px;
+  background: rgba(11, 42, 74, 0.97);
+  border: 1px solid #4fc3f7;
+  box-shadow: 0 0 18px rgba(79, 195, 247, 0.45);
+  color: #e8e8e8;
+  font:
+    16px/1.5 'Unifont',
+    monospace;
+  width: min(440px, calc(100vw - 32px));
+}
+
+#system-panel h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #4fc3f7;
+}
+
+#system-panel .row {
+  display: grid;
+  grid-template-columns: 70px 36px 1fr 36px;
+  gap: 6px;
+  align-items: center;
+}
+
+#system-panel .desc {
+  color: #8a93a6;
+}
+
+#system-panel button {
+  font: inherit;
+  min-height: 28px;
+  background: #0b1013;
+  color: #4fc3f7;
+  border: 1px solid #4fc3f7;
+  cursor: pointer;
+}
+
+#system-panel button:disabled {
+  color: #5c6370;
+  border-color: #293636;
+  cursor: default;
+}
+
+#system-panel .hint {
+  color: #8a93a6;
+  margin: 8px 0 0;
+}
