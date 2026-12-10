@@ -4,7 +4,7 @@
 > The design and stage definitions are in [PLAN.md](PLAN.md). QA reports go in `docs/qa/reports/`.
 > **Who edits**: Claude updates this file (the user's rule: only Claude writes plan files). Codex reports results in the room, and Claude records them here.
 
-**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 2 — Style (S0 ✅) · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
+**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 6 — Mechanics; next: S1 combat gym (M01–M03) · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
 
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
@@ -15,10 +15,10 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | studioigor phase | Our stages | Status |
 |---|---|---|
 | 1 Idea | Planning | ✅ pitch approved; hook H2 "abandoned neighbours return" → M18 |
-| 2 Style | — (new) | next: style board, the user locks the retro look |
+| 2 Style | — (new) | ✅ "Bloody 16-bit moshav", 3/4 camera (.studioigor/ART_BIBLE.md) |
 | 3 Platform/engine | Planning | decided by the user (browser, Phaser 3.90) |
 | 4 Environment | S0 | ✅ verified, S0 approved |
-| 5 Assets & look-dev | — (new) | after style |
+| 5 Assets & look-dev | — (new) | ✅ script-drawn pixel art (`npm run art`), look-dev approved (`?scene=lookdev`, N = night) |
 | 6 Mechanics (gyms) | S1–S3, S5–S7 | M01–M17 in .studioigor/DESIGN.md |
 | 7 Vertical slice | S4 (Milestone 1) | |
 | 8 Content | S8 | |
@@ -79,3 +79,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Codex S0 QA: Fail on the documented Node range (S0-01, P2) and a production debug hint (S0-02, P3); all other gates passed. Both fixed, sent for retest.
 - 2026-12-10 — Codex S0 retest: **Pass** at f96fbd0 (S0-01, S0-02 closed). The user chose the full studioigor pipeline; `.studioigor/` initialised on branch `studioigor`, filled from PLAN.md, environment verified.
 - 2026-12-10 — The user approved S0 (merged into main), the pitch card, and signature hook H2 "abandoned neighbours return as named zombies" (new mechanic M18, part of the first night). H1, H3, H4 rejected. Next: phase 2, style board.
+- 2026-12-10 — Style locked ("Bloody 16-bit moshav", 3/4 camera). Asset strategy: own script-drawn pixel art, procedural SFX, CC0/CC-BY music. Look-dev v1 rejected as "too empty / flat" → 6 gauntlet rounds (detail and shadows, 2× zoom, moshav yard, side fences, purple night) → approved by the user. Next: the S1 combat gym.

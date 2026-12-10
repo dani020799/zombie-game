@@ -30,3 +30,4 @@
 ## License registry
 | asset / pack | source (URL) | license | author | path | attribution |
 |---|---|---|---|---|---|
+| GNU Unifont 18.0.02 (Latin + Hebrew subset) | https://unifoundry.com/unifont/ | GPLv2+ with Font Embedding Exception (dual OFL 1.1) | Roman Czyborra, Paul Hardy et al. | public/assets/fonts/unifont-he.woff2 | required: public/assets/fonts/LICENSE-unifont.txt, credits |

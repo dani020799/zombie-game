@@ -22,7 +22,7 @@ Measured from the liked images, then pushed for readability:
 
 ## Lighting
 - Day: a high sun from the top-left, short hard 1-tile shadows at noon that grow long and orange at dusk.
-- Night: darkness over the whole map plus round **pools of warm light** (lamps, fires, windows, Adam's lantern). The pools are wide halos, not a narrow cone. Outside them, enemies show as dim silhouettes.
+- Night (look-dev v3, approved): a **dim purple-blue ambient** (multiply `#5a4c86`) where everything stays readable, plus **small warm glows** (lamps, windows, Adam's lantern, about 3 tiles across, 3 subtle steps). No big light rings and no near-black darkness (both rejected).
 - Post-processing (Phaser postFX): a subtle vignette always; bloom only on muzzle flash, ability effects and the System window; a palette shift toward blue at night.
 
 ## Form and materials
@@ -32,7 +32,7 @@ Measured from the liked images, then pushed for readability:
 
 ## Camera and composition
 - 3/4 top-down (oblique): building fronts and characters are seen from the front-top.
-- Internal resolution 640×360, integer scaled. The camera follows Adam with slight look-ahead toward the aim; shake on heavy hits.
+- Internal resolution 640×360, integer scaled; **the world camera is zoomed 2× (a 320×180 world view)**, and the HUD sits on its own 1× camera (look-dev v2). The camera follows Adam with slight look-ahead toward the aim; shake on heavy hits.
 - The boss duel arena is a separate side view in the same palette.
 
 ## UI
@@ -43,11 +43,13 @@ Measured from the liked images, then pushed for readability:
 ## Signature techniques
 - **Permanent blood**: splatter decals stay on the ground (pooled into a render texture); a fight's history is readable. This is the dominant technique.
 - **Hit juice**: 2–3 frames of hit-stop, a white flash on the struck sprite, and knockback on every melee hit.
-- **Lamp pools at night**: light circles cut out of a dark overlay with a multiply blend; enemies outside the light are silhouettes.
+- **Night ambient + small warm glows**: a purple-blue multiply overlay with small warm light stamps (approved v3).
 - **System glow**: the cyan bloom is reserved for the System window and abilities, so the "magic" is unmistakable.
 - **Lived-in moshav**: dense props (laundry lines, gas tanks, irrigation pipes, crates) so the village feels real.
 
 ## Forbidden
+- Big stepped light rings and near-black nights (rejected in look-dev v1/v2).
+- Empty, flat ground: every frame needs structure (buildings, fences, clutter) around the action (look-dev v1 rejected as "too empty / flat").
 - A CRT/scanline filter or a 1-bit/4-colour look (rejected on the board).
 - A generic "AI art" look: soft painted pixels, inconsistent pixel sizes, mixed resolutions (both generated concepts were rejected).
 - Neon Miami floors, cartoon pastel zombies, a narrow flashlight cone as the only light.
