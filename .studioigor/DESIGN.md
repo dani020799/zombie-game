@@ -11,7 +11,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | locked | combat_gym (guns) | S2 |
-| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | idea | gym/loot | S2 |
+| M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | spec | survival_gym | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
 | M08 | prologue: kitchen, 90-min countdown, prep choices | mvp | Preparation decides the night | idea | prologue | S4 |
@@ -40,6 +40,9 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 | D4 | Guns design A "Panic button": strong but very scarce guns; every shot pulls walkers from far away | the tension of "I fired... now they're all coming" | M | 6 | approved → M04 |
 | D5 | Guns design B "Loud & tactical": thrown bottles, aim steadying | crowd control | M | 6 | rejected (user chose D4) |
 | D6 | Guns design C "Gun-melee hybrid": a point-blank execution at the end of the combo | brutal style | M | 6 | deferred — candidate twist |
+| D7 | Survival design A "Light pressure": slow hunger/thirst, <30% penalties, infection from hits, quick searches, 12 slots, rarity colours | preparation without chores | M | 6 | approved → M05 |
+| D8 | Survival design B "Harsh survival": fast drain, spoilage, loud searches, 8 slots | every trip a gamble | M | 6 | rejected (user chose D7) |
+| D9 | Survival design C "Loot-first": strong rarity perks, System comments on finds | the jackpot feeling | M | 6 | deferred — rarity perks return with M06 (System) |
 | H4 | Noise as a weapon: visible sound waves, lure hordes with bottles and car alarms | smart play instead of fighting everything | M | 1 | rejected (user, 2026-12-10) |
 
 ## Content
@@ -99,6 +102,18 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 - acceptance: the pistol kills a walker in 2 hits; 1 shotgun blast at ≤40 px kills; a shot draws walkers from outside their notice range; the user: "is it fun?" yes.
 - edge rules (agreed with QA): tick order 1 transitions (roll > X > C, cancel reload) → 2 timers (draw, both cooldowns, reload; completion transfers rounds) → 3 reload press → 4 fire; a cancel on the completion tick wins; the first ready tick accepts a shot; per-weapon mag/reserve/cooldown, cooldowns count while holstered; presses during draw/swap discarded; rays from the collision centre, stopped by range/obstacles/walls; a blocked shot still uses ammo and makes noise; shotgun pellets on the pre-shot state, damage summed, one knockback and one hit event per walker; noise audible at dist ≤ radius, the target is the latest shot, investigate → chase when Adam is within notice; an investigating walker with <0.2 px progress for 45 ticks gives up → wander (QA M04-02); an X/C transition consumes the tick's attack/fire presses (M04-01); a ray hits only targets strictly closer than the block (M04-03); dryFire/reload clicks make no noise.
 - research: research/mech-M04.md
+
+### M05 — Survival needs + loot + inventory + rarity (design D7 "Light pressure")
+- hypothesis: if needs drain slowly with clear thresholds and every container is a quick, readable pick-up, the player plans short loot runs and feels "prepared" rather than nagged; visible as the user choosing which house to search and keeping bars above 30% without being told.
+- pillar: Preparation decides the night · anti-pillar: not a deep crafting sim.
+- controls: hold E near a container (≤14 px) to search; I opens the inventory (pauses the game clock), click an item to use or equip; the HUD shows HP, stamina, hunger, thirst and infection %.
+- needs (rates per in-game hour; 1 h = 7200 gameplay ticks; the gym has a needs-time multiplier for QA): hunger −4.17/h (100→0 in 24 h), thirst −8.33/h (12 h); either <30 → walk speed ×0.9 and stamina regen ×0.5 (not stacking); a need at 0 → −1 HP per in-game minute (120 ticks) per need.
+- infection %: each walker damage event infects with chance 0.5 (seeded fork 'infection') → +12; while 0 < infection < 100, +0.5/h; antibiotics −40 (min 0); ≥100 → death (playerDead, cause "turned").
+- search: hold E for 40 ticks; it emits noise 60 px once on the first tick; interrupted (progress reset) by releasing E, moving out of range, a roll, an attack, a shot or taking damage; on completion the container rolls its loot once (seeded by container id) and items go into the inventory while there is space; leftovers stay in the container.
+- inventory: 12 slots; food and water stack to 5, medicine to 3; ammo goes straight into that gun's reserve; melee weapons have a rarity (white 60 / green 25 / blue 10 / purple 4 / gold 1 weights), a damage ×1/1.1/1.2/1.35/1.5 and durability 60/75/90/110/150 (−1 per melee hit, at 0 it breaks → fists ×0.5 damage); rarity perks are deferred to M06.
+- items (src/data/items.json): bread +30 hunger, canned food +45, orange +15 hunger +10 thirst, water bottle +40 thirst, bandage +25 HP, antibiotics −40 infection, pistol ammo 6, shells 2, hoe / machete / axe.
+- acceptance: from full, hunger hits 30 after about 16.8 in-game h and thirst after 8.4 h; a search completes in exactly 40 held ticks; each container's loot is the same for the same seed; the inventory never exceeds 12 slots; the user: "is it fun?" yes.
+- research: research/mech-M05.md
 
 ## Changelog
 | date | what | why |
