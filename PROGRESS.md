@@ -41,7 +41,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
-| S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | (see log) | pending | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
+| S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
