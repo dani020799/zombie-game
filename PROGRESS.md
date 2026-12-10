@@ -14,7 +14,7 @@
 | Stage | Name | Status | Commit | QA report | Notes |
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
-| S0 | Setup | 🧪 In QA | branch `stage-0-setup` (see log) | pending | waiting for the Codex report |
+| S0 | Setup | 🧪 In QA | `2862fe3` (branch `stage-0-setup`) | pending | waiting for the Codex report |
 | S1 | Core combat | ⬜ | | | |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
