@@ -215,14 +215,18 @@ export class LookDevScene extends Phaser.Scene {
   private buildNight(): void {
     const light = this.makeLightTexture();
     const rt = this.add.renderTexture(0, 0, GAME_WIDTH, GAME_HEIGHT).setOrigin(0).setDepth(5000);
-    rt.fill(0x1c2236);
+    // Night v3 (user: "after — night" not it; liked the Death Road night street):
+    // a dim purple-blue ambient where everything stays readable, plus small warm lights.
+    rt.fill(0x5a4c86);
     const lights: [number, number, number][] = [
-      [90, 186, 0.8],
-      [330, 186, 0.8],
-      [560, 186, 0.8],
-      [330, 244, 0.6], // Adam's lantern
-      [64, 130, 0.35], // window glow
-      [124, 130, 0.3],
+      [180, 176, 0.45],
+      [330, 176, 0.45],
+      [480, 176, 0.45],
+      [205, 128, 0.22], // window glows
+      [280, 128, 0.22],
+      [410, 128, 0.22],
+      [470, 296, 0.22],
+      [330, 240, 0.3], // Adam's lantern
     ];
     for (const [x, y, s] of lights) {
       const img = this.make.image({ x, y, key: light, add: false }).setScale(s).setBlendMode(Phaser.BlendModes.ADD);
@@ -239,10 +243,9 @@ export class LookDevScene extends Phaser.Scene {
     const size = 160;
     const g = this.make.graphics({}, false);
     const rings: [number, number][] = [
-      [80, 0x1a1410],
-      [64, 0x3c2c1e],
-      [46, 0x7a5a34],
-      [28, 0xc49a5c],
+      [80, 0x140c08],
+      [56, 0x3a2614],
+      [32, 0x8a6430],
     ];
     for (const [r, c] of rings) {
       g.fillStyle(c, 1);

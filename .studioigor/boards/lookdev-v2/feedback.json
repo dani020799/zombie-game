@@ -1,0 +1,30 @@
+{
+  "submissions": [
+    {
+      "board": "The Last Cure — look-dev: before → after",
+      "selected": [],
+      "reactions": {
+        "../../captures/lookdev/day.png": "dislike",
+        "../../captures/lookdev/night.png": "dislike",
+        "../../captures/lookdev/day-v2.png": "like",
+        "../../captures/lookdev/night-v2.png": "dislike"
+      },
+      "comments": {},
+      "comment": "",
+      "ts": "2026-12-10T14:05:53"
+    }
+  ],
+  "latest": {
+    "board": "The Last Cure — look-dev: before → after",
+    "selected": [],
+    "reactions": {
+      "../../captures/lookdev/day.png": "dislike",
+      "../../captures/lookdev/night.png": "dislike",
+      "../../captures/lookdev/day-v2.png": "like",
+      "../../captures/lookdev/night-v2.png": "dislike"
+    },
+    "comments": {},
+    "comment": "",
+    "ts": "2026-12-10T14:05:53"
+  }
+}
