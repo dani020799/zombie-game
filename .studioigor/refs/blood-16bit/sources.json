@@ -1,0 +1,137 @@
+{
+  "title": "Bloody 16-bit arcade",
+  "text": "Rule: blood is the brightest thing on screen and it stays. Mood: frantic, punchy, late-night arcade; hard top light, high contrast. Shape: chunky readable sprites with a 1px dark outline, square tiles. Color: saturated mid-tones, blood red is reserved for hits and gore, System blue for the UI.",
+  "palette": [
+    "#be4a2f",
+    "#d77643",
+    "#ead4aa",
+    "#e4a672",
+    "#b86f50",
+    "#733e39",
+    "#3e2731",
+    "#a22633",
+    "#e43b44",
+    "#f77622",
+    "#feae34",
+    "#fee761",
+    "#63c74d",
+    "#3e8948",
+    "#265c42",
+    "#193c3e",
+    "#124e89",
+    "#0099db",
+    "#2ce8f5",
+    "#ffffff",
+    "#c0cbdc",
+    "#8b9bb4",
+    "#5a6988",
+    "#3a4466",
+    "#262b44",
+    "#181425",
+    "#ff0044",
+    "#68386c",
+    "#b55088",
+    "#f6757a",
+    "#e8b796",
+    "#c28569"
+  ],
+  "tags": [
+    "2D",
+    "pixel 16x16",
+    "top-down",
+    "close to references"
+  ],
+  "items": [
+    {
+      "file": "steam-e496c89b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311690/ss_9d3f304b18e8cd1cf6ac4a886bec474e0b677800.1920x1080.jpg?t=1779733990",
+      "page": "https://store.steampowered.com/app/311690/",
+      "title": "Enter the Gungeon — screenshot 2",
+      "credit": "Dodge Roll",
+      "license": "© Dodge Roll — moodboard only",
+      "api": "steam",
+      "query": "Enter the Gungeon",
+      "generated": false,
+      "note": "Enter the Gungeon: glow and bloom on attacks over a dark dungeon; juice on every shot",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "e496c89b5bfdae2c5c1b8218077b8b7e98bd6a7d"
+    },
+    {
+      "file": "steam-50507cb2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252610/ss_50507cb2bab17be0512f53802aa4570123a26219.1920x1080.jpg?t=1795211899",
+      "page": "https://store.steampowered.com/app/252610/",
+      "title": "Death Road to Canada — screenshot 1",
+      "credit": "Rocketcat Games, Madgarden",
+      "license": "© Rocketcat Games, Madgarden — moodboard only",
+      "api": "steam",
+      "query": "Death Road to Canada",
+      "generated": false,
+      "note": "Death Road to Canada: a horde of chunky zombie sprites stays readable at small size",
+      "w": 1280,
+      "h": 720,
+      "sha1": "50507cb2bab17be0512f53802aa4570123a26219"
+    },
+    {
+      "file": "steam-bad1cf02.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252610/ss_bad1cf022858a17f9881007f74b987fe01ed0da4.1920x1080.jpg?t=1795211899",
+      "page": "https://store.steampowered.com/app/252610/",
+      "title": "Death Road to Canada — screenshot 2",
+      "credit": "Rocketcat Games, Madgarden",
+      "license": "© Rocketcat Games, Madgarden — moodboard only",
+      "api": "steam",
+      "query": "Death Road to Canada",
+      "generated": false,
+      "note": "Death Road to Canada: a night street with low light; the horde silhouette as a threat",
+      "w": 1280,
+      "h": 720,
+      "sha1": "bad1cf022858a17f9881007f74b987fe01ed0da4"
+    },
+    {
+      "file": "steam-254e6cc0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219150/ss_263387d83df0626c58a484baa8f78f9394074b76.1920x1080.jpg?t=1785434922",
+      "page": "https://store.steampowered.com/app/219150/",
+      "title": "Hotline Miami — screenshot 1",
+      "credit": "Dennaton Games",
+      "license": "© Dennaton Games — moodboard only",
+      "api": "steam",
+      "query": "Hotline Miami",
+      "generated": false,
+      "note": "Hotline Miami: top-down with saturated floors; blood decals stay forever and tell the story of the fight",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "254e6cc068d1f3d464e3c81a3f1c6519caeb3ff3"
+    },
+    {
+      "file": "steam-397c399d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219150/ss_bdf28f59652e53e725d96d94cdc8db97fc277cf2.1920x1080.jpg?t=1785434922",
+      "page": "https://store.steampowered.com/app/219150/",
+      "title": "Hotline Miami — screenshot 2",
+      "credit": "Dennaton Games",
+      "license": "© Dennaton Games — moodboard only",
+      "api": "steam",
+      "query": "Hotline Miami",
+      "generated": false,
+      "note": "Hotline Miami: red splatter reads instantly on bright tiles; big kill-score feedback",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "397c399d91e5a9cb01eafe0a2a873f205354350d"
+    }
+  ],
+  "pros": [
+    "reads instantly at any zoom",
+    "gore is the payoff of combat",
+    "cheapest to animate"
+  ],
+  "cons": [
+    "risks looking like many indie top-down shooters"
+  ],
+  "palette_from": "lospec:endesga-32",
+  "dropped": [
+    {
+      "file": "steam-006869a8.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311690/ss_bca0036bc452b872a7d9ee3de9e0c9548e8cd4f5.1920x1080.jpg?t=1779733990",
+      "sha1": "006869a87dd53e8e42e7ba9066b8b4ef4129940f"
+    }
+  ]
+}

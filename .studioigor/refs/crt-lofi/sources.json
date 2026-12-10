@@ -1,0 +1,114 @@
+{
+  "title": "Lo-fi CRT, 4-colour nightmare",
+  "text": "Rule: a tiny fixed palette (4–8 colours) and a CRT screen; limits make it eerie. Mood: found-footage, an old cartridge that shouldn't exist. Shape: very small sprites, dithering, scanlines. Color: a fixed Lospec palette, one colour reserved for blood.",
+  "palette": [
+    "#0d2b45",
+    "#203c56",
+    "#544e68",
+    "#8d697a",
+    "#d08159",
+    "#ffaa5e",
+    "#ffd4a3",
+    "#ffecd6"
+  ],
+  "tags": [
+    "2D",
+    "pixel 8-bit",
+    "CRT post-fx",
+    "cheapest"
+  ],
+  "items": [
+    {
+      "file": "steam-3d100889.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/913740/ss_26f4f9ee59f216ec84d3c9c901743c175ba3a9c3.1920x1080.jpg?t=1793976560",
+      "page": "https://store.steampowered.com/app/913740/",
+      "title": "WORLD OF HORROR — screenshot 1",
+      "credit": "panstasz",
+      "license": "© panstasz — moodboard only",
+      "api": "steam",
+      "query": "WORLD OF HORROR",
+      "generated": false,
+      "note": "World of Horror: 1-bit black and white, the UI as part of the horror",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "3d1008892aeb896d1c5a16b34bdb6550b658ef45"
+    },
+    {
+      "file": "steam-b05abb48.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/913740/ss_182efb540ac2dfc7775e46809635fe174786535f.1920x1080.jpg?t=1793976560",
+      "page": "https://store.steampowered.com/app/913740/",
+      "title": "WORLD OF HORROR — screenshot 2",
+      "credit": "panstasz",
+      "license": "© panstasz — moodboard only",
+      "api": "steam",
+      "query": "WORLD OF HORROR",
+      "generated": false,
+      "note": "World of Horror: panel layout and harsh dithering; text-heavy screens stay legible",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "b05abb48ef89a0691e0410ce0453617dea1d4be2"
+    },
+    {
+      "file": "steam-63911b85.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1179080/ss_d25b42b6acaa6064527a06cd791ff4625e0dbc50.1920x1080.jpg?t=1792181782",
+      "page": "https://store.steampowered.com/app/1179080/",
+      "title": "FAITH: The Unholy Trinity — screenshot 1",
+      "credit": "Airdorf Games",
+      "license": "© Airdorf Games — moodboard only",
+      "api": "steam",
+      "query": "FAITH: The Unholy Trinity",
+      "generated": false,
+      "note": "FAITH: an Atari-era 4-colour house; tiny sprites, huge dread",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "63911b8524f1ca7ef586860ee59dd7688b28b996"
+    },
+    {
+      "file": "steam-94125c9c.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1179080/ss_fe4abf9b35f156e6895f8f6173e6276a5e52323a.1920x1080.jpg?t=1792181782",
+      "page": "https://store.steampowered.com/app/1179080/",
+      "title": "FAITH: The Unholy Trinity — screenshot 2",
+      "credit": "Airdorf Games",
+      "license": "© Airdorf Games — moodboard only",
+      "api": "steam",
+      "query": "FAITH: The Unholy Trinity",
+      "generated": false,
+      "note": "FAITH: a limited palette with an ultra-red accent; rotoscoped horror animation",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "94125c9ce13127ac7438716d5a34afc8652294dc"
+    },
+    {
+      "file": "wikimedia-e9a2fbf5.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Poryzoid_scan_line_effect_example.jpg/1280px-Poryzoid_scan_line_effect_example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Poryzoid_scan_line_effect_example.jpg",
+      "title": "Poryzoid scan line effect example",
+      "credit": "ritcharnd moskow from Toshi Station, USA",
+      "license": "CC BY-SA 2.0",
+      "api": "wikimedia",
+      "query": "CRT television scanlines",
+      "generated": false,
+      "note": "scanlines and phosphor green: the CRT filter we would add as Phaser postFX",
+      "w": 1280,
+      "h": 960,
+      "sha1": "e9a2fbf578d13533e0886ad99af834abe6640530"
+    }
+  ],
+  "pros": [
+    "fastest to produce",
+    "strong identity",
+    "CRT shader is cheap in Phaser"
+  ],
+  "cons": [
+    "less detail for gore and Hebrew text",
+    "can feel like a jam game"
+  ],
+  "dropped": [
+    {
+      "file": "steam-34e5b2cd.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2475490/ss_d582f6e384652c1a05fb6e928ab6557b0abba1b3.1920x1080.jpg?t=1794832023",
+      "sha1": "34e5b2cd42ab1df5a27d0548a6c11bb3b4c050f5"
+    }
+  ],
+  "palette_from": "lospec:slso8"
+}

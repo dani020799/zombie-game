@@ -1,0 +1,7 @@
+# M02 Melee combo + heavy + blood — research (2026-12-10)
+Sources: gamejuice.pages.dev/articles/hit-stop-frame-trick (hit-stop scales with weight: light 2–4 frames, standard 5–8, >20 feels like a bug; freeze attacker AND target); gamedeveloper.com "Anatomy of an Enemy Attack in Dark Souls 3" (startup/active/recovery as commitment); freegamesprites.com game-feel 2D combat juice; studioigor mechanics.md frame guidelines (light 4–7/2–4/8–14; heavy 12–20/3–6/18–30).
+How the references do it: Hades has short light chains and a dash-cancel out of recovery; Hotline Miami kills in one hit, with blood as permanent feedback; Death Road has weapon arcs with knockback and durability.
+Numbers we take (60 fps frames): light 1–2: 5/3/10; light 3 (finisher): 7/4/16 with knockback ×2; heavy: 16/5/24, stamina 15; combo window: input buffered during recovery, chain if pressed within 18 frames; hit-stop light 3f, finisher 5f, heavy 7f, on both sides; a white flash of 2 frames on the target; knockback 40/80/120 px/s; shake only on the finisher and heavy (100 ms, amplitude 1.5 px at 2×, decay).
+Blood: a decal on the shared render texture on every hit (from the 4 frames, oriented by hit direction), plus 6–10 pixel particles; a kill is a bigger splat plus a corpse that stays.
+On Phaser: the hitbox is a rotated arc (sector) test in pure code against the enemy circles; hit-stop = pausing the scene's physics and timers for N ms via a time-scale gate.
+Risk: hit-stop on multiple hits per frame stacking → cap at the max of the hits, not the sum.

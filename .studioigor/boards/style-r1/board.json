@@ -1,0 +1,304 @@
+{
+  "title": "The Last Cure — style, round 1",
+  "subtitle": "4 retro pixel directions. Real game screenshots plus 2 generated concepts (marked).",
+  "question": "Which direction (or mix) should the game look like? Mark the images you like, add a comment, press Send.",
+  "mode": "multi",
+  "options": [
+    {
+      "id": "blood-16bit",
+      "title": "Bloody 16-bit arcade",
+      "text": "Rule: blood is the brightest thing on screen and it stays. Mood: frantic, punchy, late-night arcade; hard top light, high contrast. Shape: chunky readable sprites with a 1px dark outline, square tiles. Color: saturated mid-tones, blood red is reserved for hits and gore, System blue for the UI.",
+      "palette": [
+        "#be4a2f",
+        "#d77643",
+        "#ead4aa",
+        "#e4a672",
+        "#b86f50",
+        "#733e39",
+        "#3e2731",
+        "#a22633",
+        "#e43b44",
+        "#f77622",
+        "#feae34",
+        "#fee761",
+        "#63c74d",
+        "#3e8948",
+        "#265c42",
+        "#193c3e",
+        "#124e89",
+        "#0099db",
+        "#2ce8f5",
+        "#ffffff",
+        "#c0cbdc",
+        "#8b9bb4",
+        "#5a6988",
+        "#3a4466",
+        "#262b44",
+        "#181425",
+        "#ff0044",
+        "#68386c",
+        "#b55088",
+        "#f6757a",
+        "#e8b796",
+        "#c28569"
+      ],
+      "tags": [
+        "2D",
+        "pixel 16x16",
+        "top-down",
+        "close to references"
+      ],
+      "pros": [
+        "reads instantly at any zoom",
+        "gore is the payoff of combat",
+        "cheapest to animate"
+      ],
+      "cons": [
+        "risks looking like many indie top-down shooters"
+      ],
+      "media": [
+        {
+          "src": "../../refs/blood-16bit/steam-e496c89b.jpg",
+          "caption": "Enter the Gungeon: glow and bloom on attacks over a dark dungeon; juice on every shot",
+          "source": "https://store.steampowered.com/app/311690/",
+          "credit": "Dodge Roll",
+          "license": "© Dodge Roll — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blood-16bit/steam-50507cb2.jpg",
+          "caption": "Death Road to Canada: a horde of chunky zombie sprites stays readable at small size",
+          "source": "https://store.steampowered.com/app/252610/",
+          "credit": "Rocketcat Games, Madgarden",
+          "license": "© Rocketcat Games, Madgarden — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blood-16bit/steam-bad1cf02.jpg",
+          "caption": "Death Road to Canada: a night street with low light; the horde silhouette as a threat",
+          "source": "https://store.steampowered.com/app/252610/",
+          "credit": "Rocketcat Games, Madgarden",
+          "license": "© Rocketcat Games, Madgarden — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blood-16bit/steam-254e6cc0.jpg",
+          "caption": "Hotline Miami: top-down with saturated floors; blood decals stay forever and tell the story of the fight",
+          "source": "https://store.steampowered.com/app/219150/",
+          "credit": "Dennaton Games",
+          "license": "© Dennaton Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/blood-16bit/steam-397c399d.jpg",
+          "caption": "Hotline Miami: red splatter reads instantly on bright tiles; big kill-score feedback",
+          "source": "https://store.steampowered.com/app/219150/",
+          "credit": "Dennaton Games",
+          "license": "© Dennaton Games — moodboard only",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "night-red",
+      "title": "Black night, one red",
+      "text": "Rule: the world is almost monochrome; only blood (red) and the System (cold blue) have colour. Mood: dread, isolation, the flashlight cone is the only safe place. Shape: heavy shadows, silhouettes, a field of view that hides what's behind you. Color: blue-grey night, red accent = danger and blood, blue = the System.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "pixel",
+        "top-down",
+        "lighting",
+        "bold"
+      ],
+      "pros": [
+        "unforgettable from one frame",
+        "night really feels deadly",
+        "the System window pops"
+      ],
+      "cons": [
+        "dark on cheap screens",
+        "daytime needs its own palette",
+        "Light2D/masking work"
+      ],
+      "media": [
+        {
+          "src": "../../refs/night-red/steam-90025977.jpg",
+          "caption": "Darkwood: the field of view as a light cone, everything outside is black; red = danger",
+          "source": "https://store.steampowered.com/app/274520/",
+          "credit": "Acid Wizard Studio",
+          "license": "© Acid Wizard Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/night-red/steam-a899d8b2.jpg",
+          "caption": "Darkwood: a top-down room lit by one lamp; dread comes from what you can't see",
+          "source": "https://store.steampowered.com/app/274520/",
+          "credit": "Acid Wizard Studio",
+          "license": "© Acid Wizard Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/night-red/steam-de10f74f.jpg",
+          "caption": "Lone Survivor: a near-monochrome room, figures as dim silhouettes",
+          "source": "https://store.steampowered.com/app/1907440/",
+          "credit": "Superflat",
+          "license": "© Superflat — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/night-red/steam-a6fa5623.jpg",
+          "caption": "Lone Survivor: a pixel character in a coloured halo of light; cold teal versus warm orange",
+          "source": "https://store.steampowered.com/app/1907440/",
+          "credit": "Superflat",
+          "license": "© Superflat — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/night-red/gen-8a10810a.jpg",
+          "caption": "concept (generated): our moshav at night — the flashlight cone is the safe zone, blood and the System are the only colours",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        }
+      ]
+    },
+    {
+      "id": "sunbleached-moshav",
+      "title": "Sun-bleached moshav horror",
+      "text": "Rule: horror in broad daylight, the heat is a character. Mood: Mediterranean summer, harsh noon sun, long hard shadows at dusk; gore stands out against dusty ochre. Shape: low flat-roofed houses, citrus rows, greenhouses, water towers; long horizontals. Color: ochre, dusty green, white plaster, sky cyan; red only for blood.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "pixel",
+        "top-down",
+        "setting-driven",
+        "other medium: vintage Israeli travel posters"
+      ],
+      "pros": [
+        "unique setting nobody uses",
+        "strong day vs night contrast",
+        "fits the moshav story"
+      ],
+      "cons": [
+        "needs custom tiles (no packs look like this)",
+        "bright scenes are less scary"
+      ],
+      "media": [
+        {
+          "src": "../../refs/sunbleached-moshav/steam-e49d985f.jpg",
+          "caption": "Eastward: dense, hand-made pixel buildings full of detail; a lived-in settlement",
+          "source": "https://store.steampowered.com/app/977880/",
+          "credit": "Pixpil",
+          "license": "© Pixpil — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/sunbleached-moshav/steam-18fb4f86.jpg",
+          "caption": "a pixel forest in green and yellow light; warm daytime top-down with readable characters",
+          "source": "https://store.steampowered.com/app/977880/",
+          "credit": "Pixpil",
+          "license": "© Pixpil — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/sunbleached-moshav/wikimedia-04de4e5b.jpg",
+          "caption": "a real moshav from above: a ring road, rows of fields and greenhouses, the layout of our map",
+          "source": "https://commons.wikimedia.org/wiki/File:Moshav_Nahala_Aerial_View.jpg",
+          "credit": "Amos Meron",
+          "license": "CC BY-SA 3.0",
+          "generated": false
+        },
+        {
+          "src": "../../refs/sunbleached-moshav/wikimedia-f46d4530.jpg",
+          "caption": "a moshav from the air: low houses in rows along straight roads, long horizontals",
+          "source": "https://commons.wikimedia.org/wiki/File:112128_moshav_tamara_aerial_photograph_PikiWiki_Israel.jpg",
+          "credit": "זולטן קלוגר - לעמ",
+          "license": "Public domain",
+          "generated": false
+        },
+        {
+          "src": "../../refs/sunbleached-moshav/gen-c755ad9c.jpg",
+          "caption": "concept (generated): our moshav in this style — white plaster, ochre dust, water tower; blood pops on the light ground",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        }
+      ]
+    },
+    {
+      "id": "crt-lofi",
+      "title": "Lo-fi CRT, 4-colour nightmare",
+      "text": "Rule: a tiny fixed palette (4–8 colours) and a CRT screen; limits make it eerie. Mood: found-footage, an old cartridge that shouldn't exist. Shape: very small sprites, dithering, scanlines. Color: a fixed Lospec palette, one colour reserved for blood.",
+      "palette": [
+        "#0d2b45",
+        "#203c56",
+        "#544e68",
+        "#8d697a",
+        "#d08159",
+        "#ffaa5e",
+        "#ffd4a3",
+        "#ffecd6"
+      ],
+      "tags": [
+        "2D",
+        "pixel 8-bit",
+        "CRT post-fx",
+        "cheapest"
+      ],
+      "pros": [
+        "fastest to produce",
+        "strong identity",
+        "CRT shader is cheap in Phaser"
+      ],
+      "cons": [
+        "less detail for gore and Hebrew text",
+        "can feel like a jam game"
+      ],
+      "media": [
+        {
+          "src": "../../refs/crt-lofi/steam-3d100889.jpg",
+          "caption": "World of Horror: 1-bit black and white, the UI as part of the horror",
+          "source": "https://store.steampowered.com/app/913740/",
+          "credit": "panstasz",
+          "license": "© panstasz — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/crt-lofi/steam-b05abb48.jpg",
+          "caption": "World of Horror: panel layout and harsh dithering; text-heavy screens stay legible",
+          "source": "https://store.steampowered.com/app/913740/",
+          "credit": "panstasz",
+          "license": "© panstasz — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/crt-lofi/steam-63911b85.jpg",
+          "caption": "FAITH: an Atari-era 4-colour house; tiny sprites, huge dread",
+          "source": "https://store.steampowered.com/app/1179080/",
+          "credit": "Airdorf Games",
+          "license": "© Airdorf Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/crt-lofi/steam-94125c9c.jpg",
+          "caption": "FAITH: a limited palette with an ultra-red accent; rotoscoped horror animation",
+          "source": "https://store.steampowered.com/app/1179080/",
+          "credit": "Airdorf Games",
+          "license": "© Airdorf Games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "../../refs/crt-lofi/wikimedia-e9a2fbf5.jpg",
+          "caption": "scanlines and phosphor green: the CRT filter we would add as Phaser postFX",
+          "source": "https://commons.wikimedia.org/wiki/File:Poryzoid_scan_line_effect_example.jpg",
+          "credit": "ritcharnd moskow from Toshi Station, USA",
+          "license": "CC BY-SA 2.0",
+          "generated": false
+        }
+      ]
+    }
+  ]
+}

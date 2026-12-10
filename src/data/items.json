@@ -1,0 +1,77 @@
+{
+  "items": {
+    "bread": { "kind": "food", "stack": 5, "effects": { "hunger": 30 } },
+    "canned": { "kind": "food", "stack": 5, "effects": { "hunger": 45 } },
+    "orange": { "kind": "food", "stack": 5, "effects": { "hunger": 15, "thirst": 10 } },
+    "water": { "kind": "drink", "stack": 5, "effects": { "thirst": 40 } },
+    "bandage": { "kind": "medicine", "stack": 3, "effects": { "hp": 25 } },
+    "antibiotics": { "kind": "medicine", "stack": 3, "effects": { "infection": -40 } },
+    "ammo_pistol": { "kind": "ammo", "weapon": "pistol", "stack": 999 },
+    "ammo_shotgun": { "kind": "ammo", "weapon": "shotgun", "stack": 999 },
+    "hoe": { "kind": "melee", "stack": 1, "baseDurability": 60 },
+    "machete": { "kind": "melee", "stack": 1, "baseDurability": 60 },
+    "axe": { "kind": "melee", "stack": 1, "baseDurability": 60 }
+  },
+  "rarity": {
+    "order": ["white", "green", "blue", "purple", "gold"],
+    "weights": [60, 25, 10, 4, 1],
+    "damage": [1, 1.1, 1.2, 1.35, 1.5],
+    "durability": [60, 75, 90, 110, 150]
+  },
+  "containers": {
+    "cupboard": {
+      "rolls": [2, 3],
+      "table": [
+        ["bread", 3, 1, 2],
+        ["canned", 2, 1, 1],
+        ["water", 3, 1, 2],
+        ["bandage", 1, 1, 1]
+      ]
+    },
+    "fridge": {
+      "rolls": [2, 3],
+      "table": [
+        ["orange", 3, 1, 3],
+        ["water", 3, 1, 2],
+        ["canned", 1, 1, 1]
+      ]
+    },
+    "toolbox": {
+      "rolls": [1, 2],
+      "table": [
+        ["hoe", 2, 1, 1],
+        ["machete", 2, 1, 1],
+        ["axe", 1, 1, 1],
+        ["bandage", 1, 1, 1]
+      ]
+    },
+    "car": {
+      "rolls": [2, 3],
+      "table": [
+        ["ammo_pistol", 3, 3, 6],
+        ["ammo_shotgun", 1, 1, 2],
+        ["water", 2, 1, 1],
+        ["antibiotics", 1, 1, 1],
+        ["machete", 1, 1, 1]
+      ]
+    }
+  },
+  "survival": {
+    "ticksPerHour": 7200,
+    "hungerPerHour": 4.166666666666667,
+    "thirstPerHour": 8.333333333333334,
+    "penaltyBelow": 30,
+    "penaltySpeed": 0.9,
+    "penaltyRegen": 0.5,
+    "starveEveryTicks": 120,
+    "infectChance": 0.5,
+    "infectAmount": 12,
+    "infectionPerHour": 0.5,
+    "searchTicks": 40,
+    "searchRange": 14,
+    "searchNoise": 60,
+    "slots": 12,
+    "fistsDamage": 0.5,
+    "startWeapon": "hoe"
+  }
+}

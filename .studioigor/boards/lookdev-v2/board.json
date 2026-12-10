@@ -1,0 +1,14 @@
+{
+  "title": "The Last Cure — look-dev: before → after",
+  "subtitle": "You said v1 was 'too empty / flat'. 5 refinement rounds against the Eastward reference you liked: ground detail and shadows, 2× gameplay zoom, the fight set in a moshav yard framed by houses on both sides of the road, side-view fences. Live: http://localhost:5173/?scene=lookdev (N = day/night).",
+  "question": "Is the 'after' how the game should look? Mark what works and what doesn't, comment, press Send.",
+  "mode": "single",
+  "options": [
+    {"id": "after", "title": "After (round 05)", "text": "2× zoom, moshav street and yard, laundry line, crates, citrus row, ground detail, contact shadows.",
+     "media": [{"src": "../../captures/lookdev/day-v2.png", "caption": "after — day"}, {"src": "../../captures/lookdev/night-v2.png", "caption": "after — night"}]},
+    {"id": "before", "title": "Before (v1)", "text": "The version you marked 'not it'.",
+     "media": [{"src": "../../captures/lookdev/day.png", "caption": "before — day"}, {"src": "../../captures/lookdev/night.png", "caption": "before — night"}]},
+    {"id": "bar", "title": "The bar", "text": "The reference you liked.",
+     "media": [{"src": "../../gauntlet/lookdev/ref/eastward-town.jpg", "caption": "Eastward — dense hand-made detail"}, {"src": "../../gauntlet/lookdev/ref/deathroad-horde.jpg", "caption": "Death Road — horde readability"}]}
+  ]
+}

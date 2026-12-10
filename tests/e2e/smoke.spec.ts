@@ -77,3 +77,61 @@ test.describe('S0 smoke', () => {
     await page.screenshot({ path: 'test-results/s0-production-scene.png' });
   });
 });
+
+test.describe('combat gym', () => {
+  test('boots and exposes the QA hooks; a roll through a lunge on an i-frame tick is blocked', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/?debug=1&scene=combat_gym&seed=5');
+    await page.waitForFunction(() => window.__tlc?.ready() === true && !!window.__tlc?.gym);
+    const res = await page.evaluate(() => {
+      const g = window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+      g.pause!();
+      g.reset!(5);
+      g.placeAdam!(300, 200);
+      const id = g.spawnWalker!(330, 200) as number;
+      g.step!(1, { pressed: ['Space'], held: ['KeyD'] });
+      g.step!(3, { held: ['KeyD'] }); // roll tick 3 has run → i-frames
+      const blocked = g.forceContact!(id);
+      return { blocked, snap: g.snapshot!() as { adam: { phase: string } } };
+    });
+    expect(res.blocked).toBe('iframeBlock');
+    expect(res.snap.adam.phase).toBe('roll');
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('survival gym', () => {
+  test('inventory blocks world shortcuts and keeps its buttons (M05-05, M05-06)', async ({ page }) => {
+    await page.goto('/?debug=1&scene=survival_gym&seed=2026');
+    await page.waitForFunction(() => window.__tlc?.ready() === true && !!window.__tlc?.gym);
+    const g = () => window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+    await page.evaluate(() => {
+      const gym = window.__tlc!.gym! as unknown as Record<string, (...a: unknown[]) => unknown>;
+      gym.giveItem!('water', 2);
+      gym.openInventory!();
+    });
+    void g;
+    const before = await page.evaluate(
+      () => (window.__tlc!.gym! as unknown as { snapshot: () => { walkers: unknown[] } }).snapshot().walkers.length,
+    );
+    await page.keyboard.press('Digit5');
+    await page.keyboard.press('KeyR');
+    for (const k of ['Digit6', 'Digit7', 'Digit8']) await page.keyboard.press(k);
+    expect(
+      await page.evaluate(
+        () => (window.__tlc!.gym! as unknown as { survival: () => { needsScale: number } }).survival().needsScale,
+      ),
+    ).toBe(1);
+    const after = await page.evaluate(
+      () => (window.__tlc!.gym! as unknown as { snapshot: () => { walkers: unknown[] } }).snapshot().walkers.length,
+    );
+    expect(after).toBe(before);
+    await expect(page.getByTestId('inventory-panel')).toBeVisible();
+    const btn = page.locator('#inventory-panel button[data-slot="0"]');
+    await btn.focus();
+    const handle = await btn.elementHandle();
+    await page.waitForTimeout(300);
+    expect(await handle!.evaluate((el) => el.isConnected && document.activeElement === el)).toBe(true);
+  });
+});

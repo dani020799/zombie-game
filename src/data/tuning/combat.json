@@ -1,0 +1,160 @@
+{
+  "player": {
+    "walkSpeed": 90,
+    "accelTicks": 7,
+    "decelTicks": 5,
+    "radius": 5,
+    "hpMax": 100,
+    "staminaMax": 100,
+    "staminaRegenPerTick": 0.5,
+    "staminaRegenDelayTicks": 30,
+    "hurtTicks": 12,
+    "hurtKnockback": 90,
+    "hurtHitStop": 4
+  },
+  "roll": {
+    "ticks": 19,
+    "distance": 56,
+    "iframeStart": 3,
+    "iframeEnd": 15,
+    "cooldownTicks": 9,
+    "stamina": 20
+  },
+  "attacks": {
+    "light1": {
+      "startup": 5,
+      "active": 3,
+      "recovery": 10,
+      "damage": 10,
+      "range": 22,
+      "arcDeg": 120,
+      "knockback": 40,
+      "hitStop": 3,
+      "stamina": 0,
+      "lunge": 10
+    },
+    "light2": {
+      "startup": 5,
+      "active": 3,
+      "recovery": 10,
+      "damage": 10,
+      "range": 22,
+      "arcDeg": 120,
+      "knockback": 40,
+      "hitStop": 3,
+      "stamina": 0,
+      "lunge": 10
+    },
+    "light3": {
+      "startup": 7,
+      "active": 4,
+      "recovery": 16,
+      "damage": 14,
+      "range": 24,
+      "arcDeg": 150,
+      "knockback": 120,
+      "hitStop": 5,
+      "stamina": 0,
+      "lunge": 16
+    },
+    "heavy": {
+      "startup": 16,
+      "active": 5,
+      "recovery": 24,
+      "damage": 25,
+      "range": 26,
+      "arcDeg": 170,
+      "knockback": 160,
+      "hitStop": 7,
+      "stamina": 15,
+      "lunge": 20
+    },
+    "dodgeAttack": {
+      "startup": 4,
+      "active": 3,
+      "recovery": 12,
+      "damage": 12,
+      "range": 24,
+      "arcDeg": 120,
+      "knockback": 60,
+      "hitStop": 4,
+      "stamina": 0,
+      "lunge": 30
+    }
+  },
+  "combo": {
+    "bufferTicks": 18,
+    "rollCancelFromRecoveryTick": 4,
+    "dodgeAttackWindowTicks": 8
+  },
+  "walker": {
+    "radius": 5,
+    "hp": 30,
+    "wanderSpeed": 34,
+    "chaseSpeed": 48,
+    "noticeRadius": 110,
+    "noticePauseTicks": 18,
+    "attackRange": 18,
+    "telegraphTicks": 27,
+    "lungeTicks": 7,
+    "lungeSpeed": 120,
+    "hitRadius": 7,
+    "damage": 12,
+    "recoveryTicks": 36,
+    "staggerTicks": 15,
+    "separation": 11,
+    "knockbackDecay": 0.82
+  },
+  "guns": {
+    "drawTicks": 10,
+    "moveMultiplier": 0.75,
+    "pistol": {
+      "damage": 22,
+      "pellets": 1,
+      "spreadDeg": 3,
+      "range": 220,
+      "cooldown": 14,
+      "mag": 8,
+      "reloadTicks": 60,
+      "perShell": false,
+      "noise": 260,
+      "hitStop": 2,
+      "knockback": 40,
+      "startMag": 8,
+      "startReserve": 8
+    },
+    "shotgun": {
+      "damage": 8,
+      "pellets": 6,
+      "spreadDeg": 15,
+      "range": 110,
+      "cooldown": 40,
+      "mag": 2,
+      "reloadTicks": 45,
+      "perShell": true,
+      "noise": 380,
+      "hitStop": 4,
+      "knockback": 160,
+      "startMag": 2,
+      "startReserve": 2
+    }
+  },
+  "noise": {
+    "arriveRadius": 6,
+    "stuckTicks": 45,
+    "stuckMinMove": 0.2
+  },
+  "dash": {
+    "ticks": 10,
+    "distance": 96
+  },
+  "slam": {
+    "windup": 12,
+    "radius": 60,
+    "damage": 8,
+    "stunTicks": 60
+  },
+  "crit": {
+    "multiplier": 1.5
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "Black night, one red",
+  "text": "Rule: the world is almost monochrome; only blood (red) and the System (cold blue) have colour. Mood: dread, isolation, the flashlight cone is the only safe place. Shape: heavy shadows, silhouettes, a field of view that hides what's behind you. Color: blue-grey night, red accent = danger and blood, blue = the System.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "pixel",
+    "top-down",
+    "lighting",
+    "bold"
+  ],
+  "items": [
+    {
+      "file": "steam-90025977.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274520/67c867f75005a2786fcfab6741c17061dbef5e3f/ss_67c867f75005a2786fcfab6741c17061dbef5e3f.1920x1080.jpg?t=1796661798",
+      "page": "https://store.steampowered.com/app/274520/",
+      "title": "Darkwood — screenshot 1",
+      "credit": "Acid Wizard Studio",
+      "license": "© Acid Wizard Studio — moodboard only",
+      "api": "steam",
+      "query": "Darkwood",
+      "generated": false,
+      "note": "Darkwood: the field of view as a light cone, everything outside is black; red = danger",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "9002597729337c0cfd5ec09469435d0b206f17f6"
+    },
+    {
+      "file": "steam-a899d8b2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274520/5b6bdd5ebe2f4f0d816aa2e46c26325e88066fab/ss_5b6bdd5ebe2f4f0d816aa2e46c26325e88066fab.1920x1080.jpg?t=1796661798",
+      "page": "https://store.steampowered.com/app/274520/",
+      "title": "Darkwood — screenshot 2",
+      "credit": "Acid Wizard Studio",
+      "license": "© Acid Wizard Studio — moodboard only",
+      "api": "steam",
+      "query": "Darkwood",
+      "generated": false,
+      "note": "Darkwood: a top-down room lit by one lamp; dread comes from what you can't see",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "a899d8b266a6ed1f7fc08d98122537d798615ff3"
+    },
+    {
+      "file": "steam-de10f74f.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1907440/ss_2d4b4f6904de54a629b904c19515f77d74d32735.1920x1080.jpg?t=1792976783",
+      "page": "https://store.steampowered.com/app/1907440/",
+      "title": "Super Lone Survivor — screenshot 1",
+      "credit": "Superflat",
+      "license": "© Superflat — moodboard only",
+      "api": "steam",
+      "query": "Super Lone Survivor",
+      "generated": false,
+      "note": "Lone Survivor: a near-monochrome room, figures as dim silhouettes",
+      "w": 1920,
+      "h": 1073,
+      "sha1": "de10f74fa2078f8881b7947e8d5dc62ce31df6ef"
+    },
+    {
+      "file": "steam-a6fa5623.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1907440/ss_eac08018fddc48a8efe120f08d00699cefbf36ba.1920x1080.jpg?t=1792976783",
+      "page": "https://store.steampowered.com/app/1907440/",
+      "title": "Super Lone Survivor — screenshot 2",
+      "credit": "Superflat",
+      "license": "© Superflat — moodboard only",
+      "api": "steam",
+      "query": "Super Lone Survivor",
+      "generated": false,
+      "note": "Lone Survivor: a pixel character in a coloured halo of light; cold teal versus warm orange",
+      "w": 1456,
+      "h": 1080,
+      "sha1": "a6fa562388c6da30d63da1a354b3207e651891e7"
+    },
+    {
+      "file": "gen-8a10810a.jpg",
+      "url": "",
+      "page": "",
+      "title": "concept-night-red",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "concept (generated): our moshav at night — the flashlight cone is the safe zone, blood and the System are the only colours",
+      "w": 1376,
+      "h": 768,
+      "sha1": "8a10810a8dd42f5516b0525900915f96c9da7e76",
+      "prompt": "top-down pixel night village, flashlight cone, red blood the only colour, small blue System panel"
+    }
+  ],
+  "pros": [
+    "unforgettable from one frame",
+    "night really feels deadly",
+    "the System window pops"
+  ],
+  "cons": [
+    "dark on cheap screens",
+    "daytime needs its own palette",
+    "Light2D/masking work"
+  ],
+  "dropped": [
+    {
+      "file": "steam-e0fb31d1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274520/5b92f40bd9c44c5abdd18b1d8358c7c72eba4809/ss_5b92f40bd9c44c5abdd18b1d8358c7c72eba4809.1920x1080.jpg?t=1796661798",
+      "sha1": "e0fb31d1eba2924d2ad874559d56513ed89ced51"
+    },
+    {
+      "file": "openverse-0ea9b1bd.jpg",
+      "url": "https://live.staticflickr.com/3474/3399304327_da1448583c_b.jpg",
+      "sha1": "0ea9b1bd3cc1672016e36479699a7fc66c88dc01"
+    },
+    {
+      "file": "openverse-0ea40df6.jpg",
+      "url": "https://live.staticflickr.com/3476/3399304331_cdac4e294b_b.jpg",
+      "sha1": "0ea40df64a11051ccb208a8fbb7e2f9f578cb0a5"
+    }
+  ]
+}

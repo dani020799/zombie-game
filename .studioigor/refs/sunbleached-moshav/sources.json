@@ -1,0 +1,111 @@
+{
+  "title": "Sun-bleached moshav horror",
+  "text": "Rule: horror in broad daylight, the heat is a character. Mood: Mediterranean summer, harsh noon sun, long hard shadows at dusk; gore stands out against dusty ochre. Shape: low flat-roofed houses, citrus rows, greenhouses, water towers; long horizontals. Color: ochre, dusty green, white plaster, sky cyan; red only for blood.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "pixel",
+    "top-down",
+    "setting-driven",
+    "other medium: vintage Israeli travel posters"
+  ],
+  "items": [
+    {
+      "file": "steam-e49d985f.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_5d50545b49db3a8502666b4195d2fabd0e31a29d.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 1",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Eastward: dense, hand-made pixel buildings full of detail; a lived-in settlement",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "e49d985f26b953aea113a5e48625bfeaf59c46af"
+    },
+    {
+      "file": "steam-18fb4f86.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_b3512f7576dbdd1e35dd3fb27a04f29174efb00d.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 2",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "a pixel forest in green and yellow light; warm daytime top-down with readable characters",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "18fb4f86c02f92932e4f48f370e8fc0b2a2a72cb"
+    },
+    {
+      "file": "wikimedia-04de4e5b.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Moshav_Nahala_Aerial_View.jpg/1280px-Moshav_Nahala_Aerial_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Moshav_Nahala_Aerial_View.jpg",
+      "title": "Moshav Nahala Aerial View",
+      "credit": "Amos Meron",
+      "license": "CC BY-SA 3.0",
+      "api": "wikimedia",
+      "query": "moshav aerial view",
+      "generated": false,
+      "note": "a real moshav from above: a ring road, rows of fields and greenhouses, the layout of our map",
+      "w": 1280,
+      "h": 790,
+      "sha1": "04de4e5b5fe1c55c7214f374fbcc929d290a04b3"
+    },
+    {
+      "file": "wikimedia-f46d4530.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/112128_moshav_tamara_aerial_photograph_PikiWiki_Israel.jpg/1280px-112128_moshav_tamara_aerial_photograph_PikiWiki_Israel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:112128_moshav_tamara_aerial_photograph_PikiWiki_Israel.jpg",
+      "title": "112128 moshav tamara aerial photograph PikiWiki Israel",
+      "credit": "זולטן קלוגר - לעמ",
+      "license": "Public domain",
+      "api": "wikimedia",
+      "query": "moshav aerial view",
+      "generated": false,
+      "note": "a moshav from the air: low houses in rows along straight roads, long horizontals",
+      "w": 1280,
+      "h": 853,
+      "sha1": "f46d4530345912966fe42570803c9d421da6a040"
+    },
+    {
+      "file": "gen-c755ad9c.jpg",
+      "url": "",
+      "page": "",
+      "title": "concept-sunbleached",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "concept (generated): our moshav in this style — white plaster, ochre dust, water tower; blood pops on the light ground",
+      "w": 1376,
+      "h": 768,
+      "sha1": "c755ad9cd876dd0ff5256a9486e30957dee08d48",
+      "prompt": "top-down 16-bit moshav at harsh afternoon sun, farmer boy with pitchfork, zombies, blood on dust"
+    }
+  ],
+  "pros": [
+    "unique setting nobody uses",
+    "strong day vs night contrast",
+    "fits the moshav story"
+  ],
+  "cons": [
+    "needs custom tiles (no packs look like this)",
+    "bright scenes are less scary"
+  ],
+  "dropped": [
+    {
+      "file": "steam-49bb0fcc.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330020/ss_83a775e3ef93bde16a08d009a0ad1fb1b2a43b76.1920x1080.jpg?t=1796732790",
+      "sha1": "49bb0fcc57877b3f94d4e013985b3107fa939632"
+    },
+    {
+      "file": "steam-cf6cf001.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/330020/ss_e7bbfd5607b247a6931f521c397bcd50328d45fc.1920x1080.jpg?t=1796732790",
+      "sha1": "cf6cf00198f5dbb93d0b5533e247684cbbb57119"
+    }
+  ]
+}

@@ -4,6 +4,10 @@ import { FONT_FAMILY, FONT_SIZE, GAME_HEIGHT, GAME_WIDTH } from './core/config';
 import { readLaunchOptions, startSession } from './core/session';
 import { BootScene } from './scenes/BootScene';
 import { TestScene } from './scenes/TestScene';
+import { LookDevScene } from './scenes/LookDevScene';
+import { CombatGymScene } from './scenes/gyms/CombatGymScene';
+import { SurvivalGymScene } from './scenes/gyms/SurvivalGymScene';
+import { SystemGymScene } from './scenes/gyms/SystemGymScene';
 import { installDebugOverlay } from './debug/overlay';
 import { installDebugApi } from './debug/api';
 import { isRtl } from './i18n';
@@ -25,7 +29,7 @@ async function main(): Promise<void> {
     pixelArt: true,
     backgroundColor: '#000000',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    scene: [BootScene, TestScene],
+    scene: [BootScene, TestScene, LookDevScene, CombatGymScene, SurvivalGymScene, SystemGymScene],
   });
 
   if (options.debug) {

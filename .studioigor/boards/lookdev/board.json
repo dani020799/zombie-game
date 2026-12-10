@@ -1,0 +1,12 @@
+{
+  "title": "The Last Cure — look-dev v1",
+  "subtitle": "Rendered in the real game (Phaser), not concept art. All pixel art drawn by script in the ART_BIBLE palette. Open it live: http://localhost:5173/?scene=lookdev (press N for day/night).",
+  "question": "Is this how the game will look? Mark what works and what doesn't, add a comment, press Send.",
+  "mode": "none",
+  "options": [
+    {"id": "day", "title": "Day — dusk 17:20", "text": "Moshav houses with solar heaters, water tower, greenhouses, citrus rows, ring road with lamps. Permanent blood decals, a walker flashing white on hit. HUD: day + clock, HP / stamina / System Energy bars (RTL), System daily quest, Q E R F cooldowns.",
+     "media": [{"src": "../../captures/lookdev/n0/frame_000.png", "caption": "day, gameplay camera 640×360"}, {"src": "../../refs/blood-16bit/steam-50507cb2.jpg", "caption": "reference: horde readability"}, {"src": "../../refs/sunbleached-moshav/steam-e49d985f.jpg", "caption": "reference: dense hand-made detail"}]},
+    {"id": "night", "title": "Night — 22:40, lamp pools", "text": "Dark multiply layer with stepped warm light pools (no smooth gradients). Zombies outside the light read as silhouettes; blood stays red.",
+     "media": [{"src": "../../captures/lookdev/n1/frame_000.png", "caption": "night, lamp pools + Adam's lantern"}, {"src": "../../refs/night-red/steam-a6fa5623.jpg", "caption": "reference: a halo of warm light"}, {"src": "../../refs/blood-16bit/steam-bad1cf02.jpg", "caption": "reference: night street"}]}
+  ]
+}

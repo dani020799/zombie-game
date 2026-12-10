@@ -1,0 +1,1 @@
+[{"t": 0.2, "eval": "window.__tlc.gym.placeAdam(180,116); window.__tlc.gym.clearWalkers()"}, {"t": 0.4, "keydown": "KeyE"}, {"t": 1.4, "keyup": "KeyE"}, {"t": 1.6, "eval": "window.__tlc.gym.placeAdam(470,266)"}, {"t": 1.8, "keydown": "KeyE"}, {"t": 2.8, "keyup": "KeyE"}, {"t": 3.0, "key": "KeyI"}]

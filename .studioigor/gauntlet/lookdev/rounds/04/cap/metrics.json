@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:42263/?debug=1&scene=lookdev&night=0&capture=1&seed=1",
+  "viewport": [
+    1280,
+    720
+  ],
+  "seed": "1",
+  "duration": 1,
+  "fps_mean": 53,
+  "fps_min": 53,
+  "frames": [
+    "frame_000.png"
+  ],
+  "sheet": "sheet.png",
+  "error_count": 0,
+  "errors": [],
+  "warning_count": 0,
+  "warnings": [],
+  "game": null,
+  "fail_reasons": []
+}
