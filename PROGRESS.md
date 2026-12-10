@@ -42,7 +42,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
-| S2 | Survival + loot (+ M04 guns) | 🧪 M04 guns gym ready: user playtest + Codex QA | (see log) | pending | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
+| S2 | Survival + loot (+ M04 guns) | 🧪 M04: feel locked (PT-02); Codex QA Fail → 3 fixes, retest | (see log) | [M04.md](docs/qa/reports/M04.md) | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
 | 🎯 | Milestone 1 (S0–S4) | ⬜ | | | user playtest |
@@ -79,6 +79,9 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | M01-01 | S1 | P2 | roll cooldown blocked 8 ticks instead of 9 | fixed: the cooldown starts counting the tick after the roll in 66b3753 — ✅ closed by Codex retest |
 | M03-01 | S1 | P2 | lunge damage on the entry tick, missed on the last movement tick | fixed: damage only on ticks where the lunge moved in 66b3753 — ✅ closed by Codex retest |
 | M03-02 | S1 | P2 | separation pushed walkers through the arena wall | fixed: collision re-applied after separation in 66b3753 — ✅ closed by Codex retest |
+| M04-01 | S2 | P2 | X + LMB on one tick holstered and started a melee swing | fixed: a transition consumes the tick's attack/fire presses — retest |
+| M04-02 | S2 | P2 | an investigating walker could stay stuck on a crate forever | fixed: 45-tick stuck fallback → wander; a later shot redirects — retest |
+| M04-03 | S2 | P3 | a zero-length blocked shot damaged an overlapping walker | fixed: hit only strictly closer than the block — retest |
 | S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed in f96fbd0 — ✅ closed by Codex retest |
 
 ## Deferred items (noted for later stages)
@@ -102,3 +105,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Codex retest **Pass** at 66b3753: M02-01, M01-01, M03-01, M03-02 closed. M01–M03 done. Next: M04.
 - 2026-12-10 — The user asked for a commit at every stage so we can go back: added annotated restore tags (stage/S0-setup, stage/phase5-lookdev, stage/S1-combat) and this table.
 - 2026-12-10 — Animations deferred to polish (the user's decision). M04 guns (design D4 "Panic button") built into the combat gym: pistol + shotgun, per-weapon ammo, reload, noise → investigate/chase, edge rules agreed with Codex. 45 unit + 6 e2e tests green.
+- 2026-12-10 — PT-02: the user played the guns, "Yes, want more" → M04 locked. Codex M04 QA Fail at 8b480d6 (M04-01, -02 P2; -03 P3), all fixed with regression tests (48 unit).

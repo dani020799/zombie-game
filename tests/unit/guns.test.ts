@@ -160,3 +160,39 @@ describe('M04 guns', () => {
     expect(w.gun.reloadTick).toBe(before);
   });
 });
+
+describe('M04 QA regressions (Codex report, 8b480d6)', () => {
+  it('M04-01: X + LMB on one tick holsters and does not start a melee swing', () => {
+    const w = armed();
+    w.step(inp([KEYS.holster, KEYS.fire]));
+    expect(w.gun.mode).toBe('melee');
+    expect(count(w, 'swing')).toBe(0);
+    expect(w.player.phase).toBe('free');
+  });
+
+  it('M04-02: a walker blocked by a crate gives up investigating and wanders; a later shot redirects it', () => {
+    const w = armed([{ x: 200, y: 120, w: 16, h: 14 }]);
+    w.step(inp([KEYS.swap]));
+    for (let i = 0; i < 10; i++) w.step(inp());
+    w.placePlayer(445, 127);
+    const id = w.spawnWalker(150, 127);
+    w.step(inp([KEYS.fire], [], { x: 510, y: 127 }));
+    const wk = w.walkers.find((x) => x.id === id)!;
+    expect(wk.state).toBe('investigate');
+    for (let i = 0; i < 400; i++) w.step(inp());
+    expect(wk.state).not.toBe('investigate');
+    w.emitNoise({ x: 445, y: 127 }, 380);
+    expect(wk.state).toBe('investigate');
+  });
+
+  it('M04-03: a shot fired from inside a crate hits nothing but still uses ammo and makes noise', () => {
+    const w = armed([{ x: 200, y: 120, w: 16, h: 14 }]);
+    w.player.pos = { x: 208, y: 127 }; // debug placement inside the crate
+    const id = w.spawnWalker(208, 127);
+    w.walkers[0]!.pos = { x: 208, y: 127 };
+    w.step(inp([KEYS.fire], [], { x: 400, y: 127 }));
+    expect(w.walkers.find((x) => x.id === id)!.hp).toBe(tuning().walker.hp);
+    expect(count(w, 'noise')).toBe(1);
+    expect(w.gun.weapons.pistol.mag).toBe(7);
+  });
+});

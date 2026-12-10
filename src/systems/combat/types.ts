@@ -68,6 +68,8 @@ export interface WalkerState {
   lungeHit: boolean;
   lungeMoving: boolean; // true on ticks where the lunge moved (damage window)
   target: Vec | null; // investigate destination (latest qualifying noise)
+  lastPos: Vec | null; // investigate progress check
+  stuckTicks: number;
   attackCooldown: number;
 }
 

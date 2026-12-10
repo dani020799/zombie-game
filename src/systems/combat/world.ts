@@ -55,6 +55,8 @@ export class CombatWorld {
   private gunRng: Rng;
   /** hit-stop requested by the player's shot this tick (merged in step) */
   private shotStop = 0;
+  /** set when an X/C transition happens this tick: it consumes the tick's attack/fire presses (QA M04-01) */
+  private transitionConsumed = false;
 
   constructor(
     public tuning: Tuning,
@@ -125,6 +127,8 @@ export class CombatWorld {
       lungeHit: false,
       lungeMoving: false,
       target: null,
+      lastPos: null,
+      stuckTicks: 0,
       attackCooldown: 0,
     });
     return id;
@@ -256,8 +260,8 @@ export class CombatWorld {
 
     switch (p.phase) {
       case 'free': {
-        if (gunOut) {
-          this.freeMove(moveDir, input.aim, T.guns.moveMultiplier);
+        if (gunOut || this.transitionConsumed) {
+          this.freeMove(moveDir, input.aim, gunOut ? T.guns.moveMultiplier : 1);
         } else if (pressed.has(KEYS.heavy) && p.stamina >= T.attacks.heavy.stamina) {
           this.startAttack('heavy', input.aim);
           this.runAttackTick(input.aim);
@@ -343,6 +347,7 @@ export class CombatWorld {
     const G = this.tuning.guns;
     const p = this.player;
     const busy = g.drawTick > 0; // presses during draw/swap are discarded
+    this.transitionConsumed = false;
     // 1 · transitions: roll > X > C (first legal wins); a transition ends this tick's gun input
     if (rolled) {
       this.cancelReload('roll');
@@ -350,6 +355,7 @@ export class CombatWorld {
       this.cancelReload('holster');
       g.mode = g.mode === 'gun' ? 'melee' : 'gun';
       g.drawTick = G.drawTicks;
+      this.transitionConsumed = true;
       this.emit({ tick: this.tick, type: 'draw', mode: g.mode });
       this.tickCooldowns();
       return g.mode === 'gun';
@@ -357,6 +363,7 @@ export class CombatWorld {
       this.cancelReload('swap');
       g.weapon = g.weapon === 'pistol' ? 'shotgun' : 'pistol';
       g.drawTick = G.drawTicks;
+      this.transitionConsumed = true;
       this.emit({ tick: this.tick, type: 'weaponSwap', weapon: g.weapon });
       this.tickCooldowns();
       return true;
@@ -438,7 +445,8 @@ export class CombatWorld {
       let best: { id: number; t: number } | null = null;
       for (const w of live) {
         const t = rayCircle(origin, dir, w.pos, this.tuning.walker.radius);
-        if (t !== null && t <= maxT && (!best || t < best.t)) best = { id: w.id, t };
+        // strict: a target exactly at the blocking distance (incl. 0 inside a solid) is not hit (QA M04-03)
+        if (t !== null && t < maxT && (!best || t < best.t)) best = { id: w.id, t };
       }
       if (best) damageBy.set(best.id, (damageBy.get(best.id) ?? 0) + W.damage);
       const len = best ? best.t : maxT;
@@ -476,6 +484,8 @@ export class CombatWorld {
         if (w.state !== 'chase') this.setWalkerState(w, 'chase');
       } else {
         w.target = { ...pos };
+        w.stuckTicks = 0;
+        w.lastPos = null;
         if (w.state !== 'investigate') this.setWalkerState(w, 'investigate');
       }
     }
@@ -660,6 +670,16 @@ export class CombatWorld {
       case 'investigate': {
         const t = w.target ?? w.pos;
         const toT = sub(t, w.pos);
+        // stuck fallback (QA M04-02): no real progress for stuckTicks → give up and wander
+        const moved = w.lastPos ? dist(w.pos, w.lastPos) : 1;
+        w.lastPos = { ...w.pos };
+        w.stuckTicks = moved < this.tuning.noise.stuckMinMove ? w.stuckTicks + 1 : 0;
+        if (w.stuckTicks >= this.tuning.noise.stuckTicks) {
+          w.target = null;
+          w.stuckTicks = 0;
+          this.setWalkerState(w, 'wander');
+          break;
+        }
         if (d <= T.noticeRadius && p.phase !== 'dead') {
           this.setWalkerState(w, 'chase');
           break;

@@ -140,6 +140,8 @@
     }
   },
   "noise": {
-    "arriveRadius": 6
+    "arriveRadius": 6,
+    "stuckTicks": 45,
+    "stuckMinMove": 0.2
   }
 }
