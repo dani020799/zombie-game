@@ -117,6 +117,12 @@ test.describe('survival gym', () => {
     );
     await page.keyboard.press('Digit5');
     await page.keyboard.press('KeyR');
+    for (const k of ['Digit6', 'Digit7', 'Digit8']) await page.keyboard.press(k);
+    expect(
+      await page.evaluate(
+        () => (window.__tlc!.gym! as unknown as { survival: () => { needsScale: number } }).survival().needsScale,
+      ),
+    ).toBe(1);
     const after = await page.evaluate(
       () => (window.__tlc!.gym! as unknown as { snapshot: () => { walkers: unknown[] } }).snapshot().walkers.length,
     );

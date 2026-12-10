@@ -84,7 +84,7 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 | M05-02 | S2 | P2 | an emptied container masked a nearby one | fixed: exhausted containers aren't searchable — retest |
 | M05-03 | S2 | P2 | search could start while firing or in hit-stop | fixed: starts only on a gameplay tick with no action/damage — retest |
 | M05-04 | S2 | P2 | breaking a weapon changed damage mid-swing | fixed: the multiplier is captured at swing start — retest |
-| M05-05 | S2 | P2 | gym shortcuts worked with the inventory open | fixed: input blocked while the inventory is open (I still closes) — retest |
+| M05-05 | S2 | P2 | gym shortcuts worked with the inventory open | fixed: input blocked while the inventory is open (I still closes), incl. 6/7/8 — retest |
 | M05-06 | S2 | P2 | the inventory rebuilt buttons and lost focus | fixed: rebuild only when contents change — retest |
 | M05-07 | S2 | P3 | ×600 overcounted starvation at the zero crossing | fixed: only time at zero counts — retest |
 | M05-08 | S2 | P3 | reset(seed) didn't reach survival loot | fixed: survival uses the reset seed — retest |

@@ -110,6 +110,8 @@ export class SurvivalGymScene extends CombatGymScene {
     if (e.code === 'KeyI') {
       if (this.invPanel) this.closeInventory();
       else this.openInventory();
+    } else if (this.invPanel) {
+      // the open inventory owns input: only I (close) is handled (QA M05-05)
     } else if (e.code === 'Digit6') this.survival.needsScale = 1;
     else if (e.code === 'Digit7') this.survival.needsScale = 60;
     else if (e.code === 'Digit8') this.survival.needsScale = 600;
