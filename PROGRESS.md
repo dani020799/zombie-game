@@ -4,17 +4,33 @@
 > The design and stage definitions are in [PLAN.md](PLAN.md). QA reports go in `docs/qa/reports/`.
 > **Who edits**: Claude updates this file (the user's rule: only Claude writes plan files). Codex reports results in the room, and Claude records them here.
 
-**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: S0 (🧪 in QA by Codex)
+**Last updated**: 2026-12-10 · **Plan version**: v3.3 · **Current stage**: studioigor phase 2 — Style (S0 ✅) · **Pipeline**: studioigor (branch `studioigor`, state in `.studioigor/`)
 
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
+
+## Pipeline
+From 2026-12-10 the game is built with the **studioigor** pipeline (the user's choice). PLAN.md stays the design document; `.studioigor/` holds the phase gates (`python3 ~/.claude/skills/studioigor/scripts/studio.py status`). Each mechanic is built in a **gym**, a separate test scene with tuning sliders, and the user plays it before it is locked. Codex QAs each gym and stage as before.
+
+| studioigor phase | Our stages | Status |
+|---|---|---|
+| 1 Idea | Planning | ✅ pitch approved; hook H2 "abandoned neighbours return" → M18 |
+| 2 Style | — (new) | next: style board, the user locks the retro look |
+| 3 Platform/engine | Planning | decided by the user (browser, Phaser 3.90) |
+| 4 Environment | S0 | ✅ verified, S0 approved |
+| 5 Assets & look-dev | — (new) | after style |
+| 6 Mechanics (gyms) | S1–S3, S5–S7 | M01–M17 in .studioigor/DESIGN.md |
+| 7 Vertical slice | S4 (Milestone 1) | |
+| 8 Content | S8 | |
+| 9 Polish | S9 | |
+| 10 Release | S10 | |
 
 ## Stage overview
 
 | Stage | Name | Status | Commit | QA report | Notes |
 |---|---|---|---|---|---|
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
-| S0 | Setup | 🧪 In QA (retest) | `2862fe3` + fixes (branch `stage-0-setup`, see log) | [S0.md](docs/qa/reports/S0.md): Fail → fixes for S0-01, S0-02 | waiting for the Codex retest |
+| S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ⬜ | | | |
 | S2 | Survival + loot | ⬜ | | | |
 | S3 | The System | ⬜ | | | |
@@ -48,8 +64,8 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 
 | ID | Stage | Severity | Summary | Status |
 |---|---|---|---|---|
-| S0-01 | S0 | P2 | README said Node 20+, but the toolchain needs 22.13+/24 | fixed: engines field, .nvmrc 24, README — retest |
-| S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed: hint only when debug is enabled; e2e checks it — retest |
+| S0-01 | S0 | P2 | README said Node 20+, but the toolchain needs 22.13+/24 | fixed in f96fbd0 — ✅ closed by Codex retest |
+| S0-02 | S0 | P3 | production scene showed the Backquote debug hint | fixed in f96fbd0 — ✅ closed by Codex retest |
 
 ## Deferred items (noted for later stages)
 - S3: the clock's new-day event fires at 00:00, but daily missions roll over at **dawn**. The mission engine must use a dawn boundary, including time jumps across it (from Codex's S0 report).
@@ -61,3 +77,5 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Codex confirmed PROGRESS.md works for QA. Planning marked 👀 Reviewed; S0 marked ⏳ awaiting user approval. At each handoff, the Commit and QA report columns will point to the exact revision and report.
 - 2026-12-10 — User approved the plan. S0 built: all checks pass (typecheck, lint, 17 unit, build, 5 e2e). Handed to Codex for QA.
 - 2026-12-10 — Codex S0 QA: Fail on the documented Node range (S0-01, P2) and a production debug hint (S0-02, P3); all other gates passed. Both fixed, sent for retest.
+- 2026-12-10 — Codex S0 retest: **Pass** at f96fbd0 (S0-01, S0-02 closed). The user chose the full studioigor pipeline; `.studioigor/` initialised on branch `studioigor`, filled from PLAN.md, environment verified.
+- 2026-12-10 — The user approved S0 (merged into main), the pitch card, and signature hook H2 "abandoned neighbours return as named zombies" (new mechanic M18, part of the first night). H1, H3, H4 rejected. Next: phase 2, style board.

@@ -1,0 +1,13 @@
+# Decisions
+
+One line = one decision. `by`: user — the user decided; agent — the agent decided on its own
+(the user chose "you decide" or the question wasn't worth their time). A cancelled
+decision is not deleted: a new line says "replaces #N".
+
+| # | date | phase | decision | options | by | why |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-10 | 1 | existing game: studioigor pipeline adopted on top of PLAN.md v3.3; PLAN.md stays the design doc, .studioigor holds gates | — | user | user chose option (b), full pipeline, 2026-12-10 |
+| 2 | 2026-12-10 | 1 | platform: browser; engine: Phaser 3.90 + Vite + TypeScript, 2D; Hebrew RTL | — | user | user answers in the planning round (PLAN.md §1) |
+| 3 | 2026-12-10 | 1 | signature hook: H2 'abandoned neighbours return as named zombies' → M18; H1, H3, H4 rejected | H1 infection as power; H2 abandoned neighbours; H3 glitching System; H4 noise as a weapon | user | game-designer hooks multiSelect |
+| 4 | 2026-12-10 | 1 | pitch card and pillars approved | — | user | pitch question: Approve |
+| 5 | 2026-12-10 | 1 | S0 approved; merge S0 into main; user saw the game running at localhost:5173 | — | user | S0 sign-off question: Approve |
