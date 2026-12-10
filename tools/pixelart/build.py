@@ -328,6 +328,40 @@ def lamp_post() -> Image.Image:
     return c.img
 
 
+def laundry_line() -> Image.Image:
+    c = Canvas(48, 28)
+    for x in (2, 45):
+        c.rect(x, 4, 2, 23, "u")
+        c.vline(x, 4, 23, "U")
+    for x in range(3, 46):
+        c.px(x, 6 + (1 if 10 < x < 38 else 0), "M")
+    # clothes: shirt, towel, trousers
+    c.rect(9, 8, 8, 7, "b")
+    c.rect(7, 8, 2, 3, "b")
+    c.rect(17, 8, 2, 3, "b")
+    c.hline(9, 14, 8, "B")
+    c.rect(22, 8, 7, 9, "w")
+    c.hline(22, 12, 7, "y")
+    c.rect(33, 8, 7, 4, "p")
+    c.rect(33, 12, 3, 7, "p")
+    c.rect(37, 12, 3, 7, "p")
+    c.outline_alpha()
+    return c.img
+
+
+def fence_side() -> Image.Image:
+    """Fence running toward the camera (3/4): a post at the top, a rail run down to the next post."""
+    c = Canvas(16, 16)
+    c.rect(7, 0, 2, 4, "u")
+    c.vline(7, 0, 4, "U")
+    c.rect(7, 10, 2, 6, "u")
+    c.vline(7, 10, 6, "U")
+    c.vline(6, 2, 12, "M")
+    c.vline(9, 4, 10, "M")
+    c.outline_alpha()
+    return c.img
+
+
 def fence() -> Image.Image:
     c = Canvas(16, 16)
     for x in (1, 13):
@@ -439,6 +473,106 @@ def blood(seed: int) -> Image.Image:
     return c.img
 
 
+
+# --- Ground detail (16x16 overlays) -----------------------------------------
+def detail_frames() -> list[Image.Image]:
+    frames: list[Image.Image] = []
+    # 0-2 dry grass tufts
+    for seed in range(3):
+        rnd = random.Random(200 + seed)
+        c = Canvas(16, 16)
+        bx = rnd.randint(4, 10)
+        for k in range(rnd.randint(5, 8)):
+            x = bx + rnd.randint(-3, 3)
+            h = rnd.randint(2, 5)
+            for j in range(h):
+                c.px(x + (j // 3) * rnd.choice((-1, 1)), 13 - j, "d" if j == h - 1 else "O")
+        c.hline(bx - 3, 14, 7, "D")
+        frames.append(c.img)
+    # 3-4 green weeds
+    for seed in range(2):
+        rnd = random.Random(300 + seed)
+        c = Canvas(16, 16)
+        cx = rnd.randint(5, 10)
+        for k in range(6):
+            x, y = cx + rnd.randint(-3, 3), 9 + rnd.randint(0, 4)
+            c.px(x, y, "f")
+            c.px(x, y - 1, "v")
+        c.px(cx, 14, "F")
+        c.px(cx + 1, 14, "F")
+        frames.append(c.img)
+    # 5-6 stones
+    for seed in range(2):
+        rnd = random.Random(400 + seed)
+        c = Canvas(16, 16)
+        for k in range(rnd.randint(2, 4)):
+            x, y = rnd.randint(3, 11), rnd.randint(6, 12)
+            c.rect(x, y, 2, 2, "Q")
+            c.px(x, y, "q")
+            c.hline(x, y + 2, 2, "D")
+        frames.append(c.img)
+    # 7-8 cracks in dry earth
+    for seed in range(2):
+        rnd = random.Random(500 + seed)
+        c = Canvas(16, 16)
+        x, y = rnd.randint(2, 6), rnd.randint(3, 12)
+        for k in range(11):
+            c.px(x, y, "D")
+            x += 1
+            y += rnd.choice((-1, 0, 0, 1))
+            if rnd.random() < 0.25:
+                c.px(x, y + 1, "D")
+        frames.append(c.img)
+    # 9 tyre ruts (tileable horizontally)
+    c = Canvas(16, 16)
+    for y in (4, 11):
+        c.hline(0, y, 16, "O")
+        c.hline(0, y + 1, 16, "D")
+        for x in range(0, 16, 4):
+            c.px(x, y, "D")
+    frames.append(c.img)
+    # 10 paving slab tile
+    c = Canvas(16, 16)
+    c.rect(0, 0, 16, 16, "q")
+    c.hline(0, 7, 16, "Q")
+    c.hline(0, 15, 16, "Q")
+    c.vline(7, 0, 7, "Q")
+    c.vline(15, 8, 8, "Q")
+    c.vline(3, 8, 7, "Q")
+    c.px(10, 3, "W")
+    c.px(12, 11, "S")
+    frames.append(c.img)
+    # 11 road kerb (top edge of the road)
+    c = Canvas(16, 16)
+    c.rect(0, 12, 16, 4, "W")
+    c.hline(0, 12, 16, "w")
+    c.hline(0, 15, 16, "S")
+    for x in range(0, 16, 8):
+        c.vline(x, 12, 4, "S")
+    frames.append(c.img)
+    # 12 litter: a can and paper
+    c = Canvas(16, 16)
+    c.rect(5, 9, 2, 3, "m")
+    c.px(5, 9, "i")
+    c.rect(9, 11, 3, 2, "w")
+    c.px(11, 11, "W")
+    frames.append(c.img)
+    # 13 dry bush
+    rnd = random.Random(600)
+    c = Canvas(16, 16)
+    c.disc(8, 10, 5, "G")
+    c.disc(7, 9, 3.5, "g")
+    for _ in range(6):
+        c.px(rnd.randint(4, 12), rnd.randint(6, 13), "O")
+    c.outline_alpha()
+    frames.append(c.img)
+    return frames
+
+
+def details() -> None:
+    strip(detail_frames()).save(os.path.join(OUT, "detail.png"))
+
+
 def decals() -> None:
     strip([blood(s) for s in range(4)]).save(os.path.join(OUT, "blood.png"))
 
@@ -450,6 +584,8 @@ def props() -> None:
     citrus_tree().save(os.path.join(OUT, "citrus_tree.png"))
     lamp_post().save(os.path.join(OUT, "lamp_post.png"))
     fence().save(os.path.join(OUT, "fence.png"))
+    fence_side().save(os.path.join(OUT, "fence_side.png"))
+    laundry_line().save(os.path.join(OUT, "laundry_line.png"))
     crate().save(os.path.join(OUT, "crate.png"))
     gas_tank().save(os.path.join(OUT, "gas_tank.png"))
 
@@ -460,6 +596,7 @@ def main() -> int:
     props()
     tiles()
     decals()
+    details()
     print("sprites written to", os.path.normpath(OUT))
     return 0
 

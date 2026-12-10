@@ -8,8 +8,19 @@ const SHEETS: [string, number, number][] = [
   ['house', 64, 48],
   ['ground', 16, 16],
   ['blood', 24, 24],
+  ['detail', 16, 16],
 ];
-const IMAGES = ['water_tower', 'greenhouse', 'citrus_tree', 'lamp_post', 'fence', 'crate', 'gas_tank'];
+const IMAGES = [
+  'water_tower',
+  'greenhouse',
+  'citrus_tree',
+  'lamp_post',
+  'fence',
+  'crate',
+  'gas_tank',
+  'laundry_line',
+  'fence_side',
+];
 
 /** Boot: loads shared assets, then starts the requested scene (?scene=lookdev) or the S0 test scene. */
 export class BootScene extends Phaser.Scene {

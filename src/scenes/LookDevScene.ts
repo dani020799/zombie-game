@@ -28,6 +28,8 @@ export class LookDevScene extends Phaser.Scene {
     this.buildNight();
     this.buildHud();
 
+    // Gauntlet lookdev 02: gameplay framing is 2× (320×180 world view), centred on the action.
+    this.cameras.main.setZoom(2).centerOn(330, 212);
     this.vignette = this.cameras.main.postFX.addVignette(0.5, 0.5, 0.88, 0.35);
     // HUD on its own camera: unaffected by world post-FX and camera shake.
     this.cameras.main.ignore([...this.hudObjects]);
@@ -61,43 +63,90 @@ export class LookDevScene extends Phaser.Scene {
           .setDepth(-1000);
       }
     }
+    this.buildGroundDetail(cols, rows);
+  }
+
+  /** Gauntlet lookdev 01: fill the ground with paving, kerbs, ruts, tufts, weeds, stones, cracks, litter. */
+  private buildGroundDetail(cols: number, rows: number): void {
+    const rng = session().rng.fork('lookdev-detail');
+    const put = (frame: number, x: number, y: number, depth = -900) =>
+      this.add.image(x, y, 'detail', frame).setOrigin(0).setDepth(depth);
+    for (let x = 0; x < 32; x++) put(10, x * 16, 9 * 16); // paving in front of the houses
+    for (let x = 0; x < cols; x++) {
+      put(11, x * 16, 9 * 16, -890); // kerb above the road
+      put(11, x * 16, 12 * 16 - 12, -890).setFlipY(true); // kerb below the road
+    }
+    for (let x = 13; x < 40; x++) put(9, x * 16, 14 * 16); // tyre ruts of a dirt track
+    const occupied = (tx: number, ty: number) => (ty >= 8 && ty <= 12) || (ty >= 15 && tx <= 11) || ty === 14;
+    for (let i = 0; i < 150; i++) {
+      const tx = rng.int(0, cols - 1);
+      const ty = rng.int(0, rows - 1);
+      if (occupied(tx, ty)) continue;
+      const roll = rng.next();
+      const frame =
+        roll < 0.35
+          ? rng.int(0, 2)
+          : roll < 0.5
+            ? rng.int(3, 4)
+            : roll < 0.68
+              ? rng.int(5, 6)
+              : roll < 0.85
+                ? rng.int(7, 8)
+                : roll < 0.93
+                  ? 13
+                  : 12;
+      put(frame, tx * 16 + rng.int(-4, 4), ty * 16 + rng.int(-4, 4), frame === 13 ? ty * 16 + 14 : -900);
+    }
+  }
+
+  /** Soft contact shadow under a grounded object (ART_BIBLE outline colour, low alpha). */
+  private shadow(x: number, y: number, w: number): void {
+    this.add.ellipse(x, y - 1, Math.round(w), Math.max(4, Math.round(w / 4)), 0x140812, 0.32).setDepth(-400);
   }
 
   /** y-sorted prop: origin at bottom-centre, depth = y. */
   private prop(key: string, x: number, y: number, frame?: number): Phaser.GameObjects.Image {
-    return this.add.image(x, y, key, frame).setOrigin(0.5, 1).setDepth(y);
+    const img = this.add.image(x, y, key, frame).setOrigin(0.5, 1).setDepth(y);
+    if (key !== 'fence' && key !== 'fence_side') this.shadow(x, y, img.width * 0.9);
+    return img;
   }
 
+  /** Gauntlet lookdev 03: a moshav street — houses and yards on both sides of the road frame the fight. */
   private buildProps(): void {
-    this.prop('house', 48, 150, 0);
-    this.prop('house', 124, 150, 1);
-    this.prop('house', 210, 150, 2);
-    this.prop('water_tower', 300, 140);
-    this.prop('greenhouse', 400, 150);
-    this.prop('greenhouse', 470, 150);
+    // north side of the road
+    this.prop('house', 205, 150, 0);
+    this.prop('house', 280, 150, 1);
+    this.prop('water_tower', 345, 146);
+    this.prop('house', 410, 150, 2);
+    this.prop('greenhouse', 490, 150);
+    this.prop('gas_tank', 244, 148);
+    this.prop('crate', 318, 150);
     for (let x = 8; x < GAME_WIDTH; x += 16) {
-      if (x > 250 && x < 290) continue; // gate gap
+      if (x > 236 && x < 258) continue; // gate gap
       this.prop('fence', x, 158);
     }
+    // south side: a yard between two houses
+    this.prop('house', 200, 318, 1);
+    this.prop('house', 470, 318, 0);
+    for (let x = 240; x < 430; x += 16) this.prop('fence', x, 300);
+    for (let y = 212; y < 300; y += 16) {
+      this.prop('fence_side', 236, y);
+      this.prop('fence_side', 436, y);
+    }
+    this.prop('laundry_line', 280, 236);
+    this.prop('crate', 420, 228);
+    this.prop('crate', 412, 244);
+    this.prop('gas_tank', 250, 290);
     for (const [x, y] of [
-      [20, 262],
-      [48, 262],
-      [76, 262],
-      [104, 262],
-      [132, 262],
-      [20, 300],
-      [48, 300],
-      [76, 300],
-      [104, 300],
-      [132, 300],
-      [160, 300],
+      [300, 296],
+      [324, 296],
+      [348, 296],
+      [372, 296],
+      [396, 296],
     ] as const) {
       this.prop('citrus_tree', x, y);
     }
-    this.prop('crate', 160, 152);
-    this.prop('crate', 172, 150);
-    this.prop('gas_tank', 88, 148);
-    for (const x of [90, 330, 560]) this.prop('lamp_post', x, 196);
+    for (const x of [180, 330, 480]) this.prop('lamp_post', x, 196);
   }
 
   /** Permanent blood: stamped into one render texture under the actors (ART_BIBLE signature technique). */
@@ -122,6 +171,7 @@ export class LookDevScene extends Phaser.Scene {
 
   private buildActors(): void {
     const adam = this.add.sprite(330, 248, 'adam_idle', 0).setOrigin(0.5, 1).setDepth(248);
+    this.shadow(330, 248, 12);
     this.anims.create({
       key: 'adam-idle',
       frames: this.anims.generateFrameNumbers('adam_idle', { start: 0, end: 1 }),
@@ -144,6 +194,7 @@ export class LookDevScene extends Phaser.Scene {
       [560, 250, 250],
     ] as const) {
       const w = this.add.sprite(x, y, 'walker', 0).setOrigin(0.5, 1).setDepth(y);
+      this.shadow(x, y, 12);
       this.time.delayedCall(delay, () => w.play('walker-shamble'));
       this.tweens.add({ targets: w, x: x - 6, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }

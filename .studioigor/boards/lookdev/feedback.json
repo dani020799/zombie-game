@@ -1,0 +1,34 @@
+{
+  "submissions": [
+    {
+      "board": "The Last Cure — look-dev v1",
+      "selected": [],
+      "reactions": {
+        "../../captures/lookdev/n0/frame_000.png": "dislike",
+        "../../refs/sunbleached-moshav/steam-e49d985f.jpg": "like",
+        "../../refs/blood-16bit/steam-50507cb2.jpg": "like",
+        "../../captures/lookdev/n1/frame_000.png": "dislike",
+        "../../refs/blood-16bit/steam-bad1cf02.jpg": "like",
+        "../../refs/night-red/steam-a6fa5623.jpg": "dislike"
+      },
+      "comments": {},
+      "comment": "",
+      "ts": "2026-12-10T14:01:50"
+    }
+  ],
+  "latest": {
+    "board": "The Last Cure — look-dev v1",
+    "selected": [],
+    "reactions": {
+      "../../captures/lookdev/n0/frame_000.png": "dislike",
+      "../../refs/sunbleached-moshav/steam-e49d985f.jpg": "like",
+      "../../refs/blood-16bit/steam-50507cb2.jpg": "like",
+      "../../captures/lookdev/n1/frame_000.png": "dislike",
+      "../../refs/blood-16bit/steam-bad1cf02.jpg": "like",
+      "../../refs/night-red/steam-a6fa5623.jpg": "dislike"
+    },
+    "comments": {},
+    "comment": "",
+    "ts": "2026-12-10T14:01:50"
+  }
+}
