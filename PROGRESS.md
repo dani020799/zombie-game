@@ -42,7 +42,7 @@ From 2026-12-10 the game is built with the **studioigor** pipeline (the user's c
 | — | Planning | ✅ | — | — | Plan v3.3 approved by the user 2026-12-10 |
 | S0 | Setup | ✅ | `f96fbd0` | [S0.md](docs/qa/reports/S0.md): **Pass** on retest | QA passed 2026-12-10 |
 | S1 | Core combat | ✅ Feel locked by the user (PT-01); Codex QA **Pass** at 66b3753 | `66b3753` (tag `stage/S1-combat`) | [M01-M03.md](docs/qa/reports/M01-M03.md): Fail at c4db723 → **Pass** at 66b3753 | `?scene=combat_gym`; M01–M03 on design D1 "Flow combo" |
-| S2 | Survival + loot | ⬜ | | | |
+| S2 | Survival + loot (+ M04 guns) | 🧪 M04 guns gym ready: user playtest + Codex QA | (see log) | pending | `?scene=combat_gym`, X draws the gun; design D4 "Panic button" |
 | S3 | The System | ⬜ | | | |
 | S4 | Prologue + first night | ⬜ | | | |
 | 🎯 | Milestone 1 (S0–S4) | ⬜ | | | user playtest |
@@ -101,3 +101,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — Codex combat QA at c4db723: Fail with 4 findings (M02-01 P1, M01-01, M03-01, M03-02 P2), report docs/qa/reports/M01-M03.md. All fixed with regression tests (34 unit); feel numbers unchanged.
 - 2026-12-10 — Codex retest **Pass** at 66b3753: M02-01, M01-01, M03-01, M03-02 closed. M01–M03 done. Next: M04.
 - 2026-12-10 — The user asked for a commit at every stage so we can go back: added annotated restore tags (stage/S0-setup, stage/phase5-lookdev, stage/S1-combat) and this table.
+- 2026-12-10 — Animations deferred to polish (the user's decision). M04 guns (design D4 "Panic button") built into the combat gym: pistol + shotgun, per-weapon ammo, reload, noise → investigate/chase, edge rules agreed with Codex. 45 unit + 6 e2e tests green.

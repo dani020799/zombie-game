@@ -1,10 +1,14 @@
 import { Rng } from '../../core/rng';
+import { rayCircle, rayRectExit, rayRect } from './ray';
 import {
   dist,
   norm,
   sub,
   type AttackKind,
   type CombatEvent,
+  type GunState,
+  type HitKind,
+  type WeaponKind,
   type PlayerState,
   type Rect,
   type TickInput,
@@ -23,6 +27,11 @@ export const KEYS = {
   roll: 'Space',
   light: 'Mouse0',
   heavy: 'Mouse2',
+  /** gun mode: Mouse0 fires, Mouse2 reloads */
+  fire: 'Mouse0',
+  reload: 'Mouse2',
+  holster: 'KeyX',
+  swap: 'KeyC',
 } as const;
 
 /**
@@ -40,8 +49,12 @@ export class CombatWorld {
   events: CombatEvent[] = [];
   /** Total events ever emitted (the events array is trimmed; consumers track this). */
   eventCount = 0;
+  gun: GunState;
   private nextId = 1;
   private rng: Rng;
+  private gunRng: Rng;
+  /** hit-stop requested by the player's shot this tick (merged in step) */
+  private shotStop = 0;
 
   constructor(
     public tuning: Tuning,
@@ -50,7 +63,24 @@ export class CombatWorld {
     seed: number,
   ) {
     this.rng = new Rng(seed);
+    this.gunRng = this.rng.fork('guns');
     this.player = this.makePlayer({ x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 });
+    const G = tuning.guns;
+    this.gun = {
+      mode: 'melee',
+      weapon: 'pistol',
+      drawTick: 0,
+      reloadTick: -1,
+      weapons: {
+        pistol: { mag: G.pistol.startMag, reserve: G.pistol.startReserve, cooldown: 0 },
+        shotgun: { mag: G.shotgun.startMag, reserve: G.shotgun.startReserve, cooldown: 0 },
+      },
+    };
+  }
+
+  setAmmo(weapon: WeaponKind, mag: number, reserve: number): void {
+    this.gun.weapons[weapon].mag = mag;
+    this.gun.weapons[weapon].reserve = reserve;
   }
 
   private makePlayer(pos: Vec): PlayerState {
@@ -94,6 +124,7 @@ export class CombatWorld {
       wanderTicks: 0,
       lungeHit: false,
       lungeMoving: false,
+      target: null,
       attackCooldown: 0,
     });
     return id;
@@ -119,8 +150,9 @@ export class CombatWorld {
     }
     this.simTick++;
     let stop = 0;
+    this.shotStop = 0;
     this.updatePlayer(input);
-    stop = Math.max(stop, this.resolvePlayerHits());
+    stop = Math.max(stop, this.shotStop, this.resolvePlayerHits());
     for (const w of this.walkers) this.updateWalker(w);
     stop = Math.max(stop, this.resolveWalkerHits());
     this.separate();
@@ -218,11 +250,15 @@ export class CombatWorld {
     this.bufferPresses(input);
     if (p.buffer && this.simTick - p.buffer.tick > T.combo.bufferTicks) p.buffer = null;
 
-    if (pressed.has(KEYS.roll)) this.tryRoll(moveDir, input.aim);
+    // M04 tick order: 1 transitions (roll > X > C), 2 timers, 3 reload press, 4 fire
+    const rolled = pressed.has(KEYS.roll) && this.tryRoll(moveDir, input.aim);
+    const gunOut = this.updateGunBeforeMove(pressed, rolled, input.aim);
 
     switch (p.phase) {
       case 'free': {
-        if (pressed.has(KEYS.heavy) && p.stamina >= T.attacks.heavy.stamina) {
+        if (gunOut) {
+          this.freeMove(moveDir, input.aim, T.guns.moveMultiplier);
+        } else if (pressed.has(KEYS.heavy) && p.stamina >= T.attacks.heavy.stamina) {
           this.startAttack('heavy', input.aim);
           this.runAttackTick(input.aim);
         } else if (pressed.has(KEYS.light)) {
@@ -231,14 +267,7 @@ export class CombatWorld {
           this.startAttack(dodge ? 'dodgeAttack' : 'light1', input.aim);
           this.runAttackTick(input.aim);
         } else {
-          const target = { x: moveDir.x * T.player.walkSpeed, y: moveDir.y * T.player.walkSpeed };
-          const moving = moveDir.x !== 0 || moveDir.y !== 0;
-          const stepV = T.player.walkSpeed / (moving ? T.player.accelTicks : T.player.decelTicks);
-          p.vel = approach(p.vel, target, stepV);
-          if (moving) p.facing = moveDir;
-          const aimDir = norm(sub(input.aim, p.pos));
-          if (aimDir.x !== 0 || aimDir.y !== 0) p.facing = aimDir;
-          this.movePlayer(p.vel);
+          this.freeMove(moveDir, input.aim, 1);
         }
         break;
       }
@@ -283,6 +312,175 @@ export class CombatWorld {
     }
   }
 
+  private freeMove(moveDir: Vec, aim: Vec, mul: number): void {
+    const p = this.player;
+    const T = this.tuning;
+    const speed = T.player.walkSpeed * mul;
+    const target = { x: moveDir.x * speed, y: moveDir.y * speed };
+    const moving = moveDir.x !== 0 || moveDir.y !== 0;
+    const stepV = speed / (moving ? T.player.accelTicks : T.player.decelTicks);
+    p.vel = approach(p.vel, target, stepV);
+    if (moving) p.facing = moveDir;
+    const aimDir = norm(sub(aim, p.pos));
+    if (aimDir.x !== 0 || aimDir.y !== 0) p.facing = aimDir;
+    this.movePlayer(p.vel);
+  }
+
+  // --- M04 guns -------------------------------------------------------------------
+
+  private cancelReload(reason: 'roll' | 'holster' | 'swap' | 'fire'): void {
+    if (this.gun.reloadTick < 0) return;
+    this.gun.reloadTick = -1;
+    this.emit({ tick: this.tick, type: 'reloadCancel', weapon: this.gun.weapon, reason });
+  }
+
+  /**
+   * Gun steps 1–4 of the agreed tick order. Returns true when the gun is out (melee input is then ignored).
+   * Runs only on gameplay ticks (never during hit-stop).
+   */
+  private updateGunBeforeMove(pressed: ReadonlySet<string>, rolled: boolean, aim: Vec): boolean {
+    const g = this.gun;
+    const G = this.tuning.guns;
+    const p = this.player;
+    const busy = g.drawTick > 0; // presses during draw/swap are discarded
+    // 1 · transitions: roll > X > C (first legal wins); a transition ends this tick's gun input
+    if (rolled) {
+      this.cancelReload('roll');
+    } else if (!busy && pressed.has(KEYS.holster) && (p.phase === 'free' || p.phase === 'roll')) {
+      this.cancelReload('holster');
+      g.mode = g.mode === 'gun' ? 'melee' : 'gun';
+      g.drawTick = G.drawTicks;
+      this.emit({ tick: this.tick, type: 'draw', mode: g.mode });
+      this.tickCooldowns();
+      return g.mode === 'gun';
+    } else if (!busy && g.mode === 'gun' && pressed.has(KEYS.swap) && (p.phase === 'free' || p.phase === 'roll')) {
+      this.cancelReload('swap');
+      g.weapon = g.weapon === 'pistol' ? 'shotgun' : 'pistol';
+      g.drawTick = G.drawTicks;
+      this.emit({ tick: this.tick, type: 'weaponSwap', weapon: g.weapon });
+      this.tickCooldowns();
+      return true;
+    }
+    // 2 · timers
+    if (g.drawTick > 0) g.drawTick--;
+    this.tickCooldowns();
+    if (g.reloadTick >= 0) {
+      g.reloadTick++;
+      const W = G[g.weapon];
+      const ammo = g.weapons[g.weapon];
+      if (g.reloadTick >= W.reloadTicks) {
+        const n = W.perShell ? Math.min(1, ammo.reserve) : Math.min(W.mag - ammo.mag, ammo.reserve);
+        ammo.mag += n;
+        ammo.reserve -= n;
+        this.emit({ tick: this.tick, type: 'reloadDone', weapon: g.weapon, loaded: n });
+        g.reloadTick = W.perShell && ammo.mag < W.mag && ammo.reserve > 0 ? 0 : -1;
+      }
+    }
+    if (g.mode !== 'gun') return false;
+    // presses made while the draw/swap timer was running are discarded; ready on the tick it reaches 0
+    if (g.drawTick > 0) return true;
+    if (p.phase !== 'free') return true;
+    const W = G[g.weapon];
+    const ammo = g.weapons[g.weapon];
+    // 3 · reload press
+    if (pressed.has(KEYS.reload) && g.reloadTick < 0 && ammo.mag < W.mag && ammo.reserve > 0) {
+      g.reloadTick = 0;
+      this.emit({ tick: this.tick, type: 'reloadStart', weapon: g.weapon });
+    }
+    // 4 · fire
+    if (pressed.has(KEYS.fire) && ammo.cooldown === 0) {
+      if (ammo.mag > 0 && (g.reloadTick < 0 || W.perShell)) {
+        this.cancelReload('fire');
+        this.fire(aim);
+      } else if (ammo.mag === 0 && ammo.reserve > 0 && g.reloadTick < 0) {
+        g.reloadTick = 0; // empty click auto-starts a reload: no ammo, no noise
+        this.emit({ tick: this.tick, type: 'reloadStart', weapon: g.weapon });
+      } else if (ammo.mag === 0 && ammo.reserve === 0) {
+        this.emit({ tick: this.tick, type: 'dryFire', weapon: g.weapon });
+      }
+    }
+    return true;
+  }
+
+  private tickCooldowns(): void {
+    for (const k of ['pistol', 'shotgun'] as const) {
+      const a = this.gun.weapons[k];
+      if (a.cooldown > 0) a.cooldown--;
+    }
+  }
+
+  private fire(aim: Vec): void {
+    const g = this.gun;
+    const W = this.tuning.guns[g.weapon];
+    const p = this.player;
+    const ammo = g.weapons[g.weapon];
+    ammo.mag--;
+    ammo.cooldown = W.cooldown;
+    let base = norm(sub(aim, p.pos));
+    if (base.x === 0 && base.y === 0) base = p.facing;
+    p.facing = base;
+    const baseAng = Math.atan2(base.y, base.x);
+    const origin = { ...p.pos };
+    const live = this.walkers.filter((w) => w.state !== 'dead');
+    const damageBy = new Map<number, number>();
+    const ends: Vec[] = [];
+    for (let i = 0; i < W.pellets; i++) {
+      const ang =
+        W.pellets === 1
+          ? baseAng + (this.gunRng.next() * 2 - 1) * W.spreadDeg * (Math.PI / 180)
+          : baseAng + (-W.spreadDeg + (2 * W.spreadDeg * i) / (W.pellets - 1)) * (Math.PI / 180);
+      const dir = { x: Math.cos(ang), y: Math.sin(ang) };
+      let maxT = Math.min(W.range, rayRectExit(origin, dir, this.bounds));
+      for (const o of this.obstacles) {
+        const t = rayRect(origin, dir, o);
+        if (t !== null && t < maxT) maxT = t;
+      }
+      let best: { id: number; t: number } | null = null;
+      for (const w of live) {
+        const t = rayCircle(origin, dir, w.pos, this.tuning.walker.radius);
+        if (t !== null && t <= maxT && (!best || t < best.t)) best = { id: w.id, t };
+      }
+      if (best) damageBy.set(best.id, (damageBy.get(best.id) ?? 0) + W.damage);
+      const len = best ? best.t : maxT;
+      ends.push({ x: origin.x + dir.x * len, y: origin.y + dir.y * len });
+    }
+    // combined damage, one knockback and one hit/kill event per walker (pre-shot state)
+    for (const [id, dmg] of damageBy) {
+      const w = this.walkers.find((x) => x.id === id)!;
+      const dir = norm(sub(w.pos, origin));
+      w.hp -= dmg;
+      w.kb = { x: dir.x * W.knockback, y: dir.y * W.knockback };
+      const kind: HitKind = g.weapon;
+      this.emit({ tick: this.tick, type: 'hit', walker: id, kind, damage: dmg, dir, pos: { ...w.pos } });
+      if (w.hp <= 0) {
+        this.setWalkerState(w, 'dead');
+        this.emit({ tick: this.tick, type: 'kill', walker: id, pos: { ...w.pos }, dir });
+      } else {
+        this.setWalkerState(w, 'stagger');
+      }
+    }
+    if (damageBy.size > 0) this.shotStop = Math.max(this.shotStop, W.hitStop);
+    this.emit({ tick: this.tick, type: 'shot', weapon: g.weapon, hits: [...damageBy.keys()], from: origin, ends });
+    this.emitNoise(origin, W.noise);
+  }
+
+  /** One noise event per accepted shot; audible at dist <= radius (inclusive). */
+  emitNoise(pos: Vec, radius: number): void {
+    this.emit({ tick: this.tick, type: 'noise', pos: { ...pos }, radius });
+    const notice = this.tuning.walker.noticeRadius;
+    for (const w of this.walkers) {
+      if (w.state !== 'wander' && w.state !== 'notice' && w.state !== 'chase' && w.state !== 'investigate') continue;
+      if (dist(w.pos, pos) > radius) continue;
+      if (dist(w.pos, this.player.pos) <= notice) {
+        w.target = null;
+        if (w.state !== 'chase') this.setWalkerState(w, 'chase');
+      } else {
+        w.target = { ...pos };
+        if (w.state !== 'investigate') this.setWalkerState(w, 'investigate');
+      }
+    }
+  }
+
   /** Execute one tick of the current attack (lunge during startup+active), then advance. */
   private runAttackTick(aim: Vec): void {
     const p = this.player;
@@ -298,6 +496,7 @@ export class CombatWorld {
   /** Store attack presses made during a swing or roll; `tick` is on the gameplay clock (simTick). */
   private bufferPresses(input: TickInput): void {
     const p = this.player;
+    if (this.gun.mode !== 'melee') return; // no gun input buffer (M04)
     if (p.phase !== 'attack' && p.phase !== 'roll') return;
     if (input.pressed.has(KEYS.light)) p.buffer = { kind: 'light', tick: this.simTick };
     if (input.pressed.has(KEYS.heavy)) p.buffer = { kind: 'heavy', tick: this.simTick };
@@ -458,6 +657,22 @@ export class CombatWorld {
         v = scale(w.heading, T.wanderSpeed);
         if (d <= T.noticeRadius && p.phase !== 'dead') this.setWalkerState(w, 'notice');
         break;
+      case 'investigate': {
+        const t = w.target ?? w.pos;
+        const toT = sub(t, w.pos);
+        if (d <= T.noticeRadius && p.phase !== 'dead') {
+          this.setWalkerState(w, 'chase');
+          break;
+        }
+        if (Math.hypot(toT.x, toT.y) <= this.tuning.noise.arriveRadius) {
+          w.target = null;
+          this.setWalkerState(w, 'wander');
+          break;
+        }
+        w.heading = norm(toT);
+        v = scale(w.heading, T.chaseSpeed);
+        break;
+      }
       case 'notice':
         if (w.stateTick >= T.noticePauseTicks - 1) this.setWalkerState(w, 'chase');
         break;
@@ -607,12 +822,23 @@ export class CombatWorld {
         rollCooldown: p.rollCooldown,
       },
       buffer: p.buffer ? { ...p.buffer } : null,
+      gun: {
+        mode: this.gun.mode,
+        weapon: this.gun.weapon,
+        drawTick: this.gun.drawTick,
+        reloadTick: this.gun.reloadTick,
+        weapons: {
+          pistol: { ...this.gun.weapons.pistol },
+          shotgun: { ...this.gun.weapons.shotgun },
+        },
+      },
       walkers: this.walkers.map((w) => ({
         id: w.id,
         pos: { ...w.pos },
         state: w.state,
         stateTick: w.stateTick,
         hp: w.hp,
+        target: w.target ? { ...w.target } : null,
       })),
     };
   }

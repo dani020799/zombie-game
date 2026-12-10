@@ -12,7 +12,14 @@
     "hurtKnockback": 90,
     "hurtHitStop": 4
   },
-  "roll": { "ticks": 19, "distance": 56, "iframeStart": 3, "iframeEnd": 15, "cooldownTicks": 9, "stamina": 20 },
+  "roll": {
+    "ticks": 19,
+    "distance": 56,
+    "iframeStart": 3,
+    "iframeEnd": 15,
+    "cooldownTicks": 9,
+    "stamina": 20
+  },
   "attacks": {
     "light1": {
       "startup": 5,
@@ -75,7 +82,11 @@
       "lunge": 30
     }
   },
-  "combo": { "bufferTicks": 18, "rollCancelFromRecoveryTick": 4, "dodgeAttackWindowTicks": 8 },
+  "combo": {
+    "bufferTicks": 18,
+    "rollCancelFromRecoveryTick": 4,
+    "dodgeAttackWindowTicks": 8
+  },
   "walker": {
     "radius": 5,
     "hp": 30,
@@ -93,5 +104,42 @@
     "staggerTicks": 15,
     "separation": 11,
     "knockbackDecay": 0.82
+  },
+  "guns": {
+    "drawTicks": 10,
+    "moveMultiplier": 0.75,
+    "pistol": {
+      "damage": 22,
+      "pellets": 1,
+      "spreadDeg": 3,
+      "range": 220,
+      "cooldown": 14,
+      "mag": 8,
+      "reloadTicks": 60,
+      "perShell": false,
+      "noise": 260,
+      "hitStop": 2,
+      "knockback": 40,
+      "startMag": 8,
+      "startReserve": 8
+    },
+    "shotgun": {
+      "damage": 8,
+      "pellets": 6,
+      "spreadDeg": 15,
+      "range": 110,
+      "cooldown": 40,
+      "mag": 2,
+      "reloadTicks": 45,
+      "perShell": true,
+      "noise": 380,
+      "hitStop": 4,
+      "knockback": 160,
+      "startMag": 2,
+      "startReserve": 2
+    }
+  },
+  "noise": {
+    "arriveRadius": 6
   }
 }

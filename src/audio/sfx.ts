@@ -68,4 +68,15 @@ export const sfx = {
   hurt: () => burst(300, 0.18, 0.45, 'sawtooth', 120),
   groan: () => burst(110, 0.35, 0.12, 'sawtooth', 80),
   denied: () => burst(180, 0.06, 0.15, 'square'),
+  pistol: () => {
+    burst(1800, 0.12, 0.7, 'noise', 300);
+    burst(140, 0.12, 0.5, 'square', 50);
+  },
+  shotgun: () => {
+    burst(900, 0.3, 0.9, 'noise', 120);
+    burst(80, 0.3, 0.6, 'sawtooth', 35);
+  },
+  reload: () => burst(2400, 0.05, 0.2, 'square', 1800),
+  dryFire: () => burst(3000, 0.03, 0.2, 'square'),
+  draw: () => burst(1200, 0.06, 0.15, 'noise', 2400),
 };

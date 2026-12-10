@@ -38,6 +38,17 @@ export class CombatGymScene extends Phaser.Scene {
   private adamShadow!: Phaser.GameObjects.Ellipse;
   private walkerSprites = new Map<number, { sprite: Phaser.GameObjects.Sprite; shadow: Phaser.GameObjects.Ellipse }>();
   private slash!: Phaser.GameObjects.Graphics;
+  private gunGfx!: Phaser.GameObjects.Graphics;
+  private fxGfx!: Phaser.GameObjects.Graphics;
+  /** short-lived visual effects: tracers, muzzle flashes, noise rings (real-time ms) */
+  private fx: {
+    kind: 'tracer' | 'flash' | 'ring';
+    a: { x: number; y: number };
+    b?: { x: number; y: number };
+    r?: number;
+    t0: number;
+    dur: number;
+  }[] = [];
   private debugGfx!: Phaser.GameObjects.Graphics;
   private blood!: Phaser.GameObjects.RenderTexture;
   private hud!: {
@@ -45,6 +56,7 @@ export class CombatGymScene extends Phaser.Scene {
     st: Phaser.GameObjects.Rectangle;
     info: Phaser.GameObjects.Text;
     kills: Phaser.GameObjects.Text;
+    ammo: Phaser.GameObjects.Text;
   };
   private uiObjects = new Set<Phaser.GameObjects.GameObject>();
   private worldCam!: Phaser.Cameras.Scene2D.Camera;
@@ -63,6 +75,8 @@ export class CombatGymScene extends Phaser.Scene {
     this.buildArena();
     this.blood = this.add.renderTexture(0, 0, GAME_WIDTH, GAME_HEIGHT).setOrigin(0).setDepth(-500);
     this.slash = this.add.graphics().setDepth(5000);
+    this.gunGfx = this.add.graphics().setDepth(4990);
+    this.fxGfx = this.add.graphics().setDepth(5100);
     this.debugGfx = this.add.graphics().setDepth(6000);
     this.adamShadow = this.add.ellipse(0, 0, 12, 4, 0x140812, 0.32).setDepth(-400);
     this.adam = this.add.sprite(0, 0, 'adam_idle', 0).setOrigin(0.5, 1);
@@ -168,6 +182,11 @@ export class CombatGymScene extends Phaser.Scene {
     const hp = bar(30, 0xc0182c);
     const st = bar(40, 0xd9bb85);
     const kills = makeText(this, right, 52, '', { color: '#e8e8e8' }).setStroke('#140812', 3).setDepth(10_000);
+    const ammo = this.add
+      .text(GAME_WIDTH - 10, 70, '', { fontFamily: 'Unifont', fontSize: '16px', color: '#ffd54f', align: 'right' })
+      .setOrigin(1, 0)
+      .setStroke('#140812', 3)
+      .setDepth(10_000);
     const info = this.add
       .text(10, GAME_HEIGHT - 50, '', { fontFamily: 'Unifont', fontSize: '16px', color: '#e8e8e8', lineSpacing: 2 })
       .setStroke('#140812', 3)
@@ -177,7 +196,7 @@ export class CombatGymScene extends Phaser.Scene {
       .setStroke('#140812', 3)
       .setDepth(10_000)
       .setVisible(false);
-    this.hud = { hp, st, info, kills };
+    this.hud = { hp, st, info, kills, ammo };
     for (const o of this.children.list) if (!before.has(o)) this.uiObjects.add(o);
   }
 
@@ -338,7 +357,49 @@ export class CombatGymScene extends Phaser.Scene {
         this.stampBlood(this.world.player.pos.x, this.world.player.pos.y, 0.5);
         break;
       case 'stateChange':
-        if (e.to === 'notice') sfx.groan();
+        if (e.to === 'notice' || e.to === 'investigate') sfx.groan();
+        break;
+      case 'shot': {
+        if (e.weapon === 'shotgun') {
+          sfx.shotgun();
+          this.worldCam.shake(140, 0.006);
+        } else sfx.pistol();
+        for (const end of e.ends) this.fx.push({ kind: 'tracer', a: { ...e.from }, b: { ...end }, t0: now, dur: 60 });
+        const d0 = e.ends[Math.floor(e.ends.length / 2)]!;
+        const dir = { x: d0.x - e.from.x, y: d0.y - e.from.y };
+        const l = Math.hypot(dir.x, dir.y) || 1;
+        this.fx.push({
+          kind: 'flash',
+          a: { x: e.from.x + (dir.x / l) * 9, y: e.from.y - 8 + (dir.y / l) * 9 },
+          t0: now,
+          dur: 50,
+        });
+        // brass casing stays on the ground
+        const casing = new Phaser.GameObjects.Rectangle(
+          this,
+          e.from.x + (Math.random() - 0.5) * 10,
+          e.from.y + 2,
+          2,
+          1,
+          0xe08a2c,
+        );
+        this.blood.draw(casing);
+        casing.destroy();
+        break;
+      }
+      case 'noise':
+        this.fx.push({ kind: 'ring', a: { ...e.pos }, r: e.radius, t0: now, dur: 700 });
+        break;
+      case 'reloadStart':
+      case 'reloadDone':
+        sfx.reload();
+        break;
+      case 'dryFire':
+        sfx.dryFire();
+        break;
+      case 'draw':
+      case 'weaponSwap':
+        sfx.draw();
         break;
       default:
         break;
@@ -423,6 +484,43 @@ export class CombatGymScene extends Phaser.Scene {
       this.slash.strokePath();
     }
 
+    // gun in hand (gun mode) and effects
+    this.gunGfx.clear();
+    const g = w.gun;
+    if (g.mode === 'gun') {
+      const ang = Math.atan2(this.aim.y - (p.pos.y - 8), this.aim.x - p.pos.x);
+      const len = g.weapon === 'shotgun' ? 10 : 7;
+      const cx = p.pos.x;
+      const cy = p.pos.y - 8;
+      this.gunGfx.lineStyle(g.weapon === 'shotgun' ? 3 : 2, g.drawTick > 0 ? 0x5e666b : 0x140812, 1);
+      this.gunGfx.lineBetween(cx, cy, cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+      // aim dot at range
+      const W = this.tuning.guns[g.weapon];
+      const ad = Math.min(W.range, Math.hypot(this.aim.x - cx, this.aim.y - cy));
+      this.gunGfx
+        .fillStyle(0xc0182c, 0.8)
+        .fillRect(Math.round(cx + Math.cos(ang) * ad) - 1, Math.round(cy + Math.sin(ang) * ad) - 1, 2, 2);
+      if (g.reloadTick >= 0) {
+        const k = g.reloadTick / W.reloadTicks;
+        this.gunGfx.lineStyle(2, 0xffd54f, 1).beginPath();
+        this.gunGfx.arc(p.pos.x, p.pos.y - 28, 5, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2);
+        this.gunGfx.strokePath();
+      }
+    }
+    this.fxGfx.clear();
+    this.fx = this.fx.filter((f) => now - f.t0 < f.dur);
+    for (const f of this.fx) {
+      const k = (now - f.t0) / f.dur;
+      if (f.kind === 'tracer' && f.b) {
+        this.fxGfx.lineStyle(1, 0xfff3c4, 1 - k).lineBetween(f.a.x, f.a.y - 8, f.b.x, f.b.y - 8);
+      } else if (f.kind === 'flash') {
+        this.fxGfx.fillStyle(0xfff3c4, 1).fillCircle(f.a.x, f.a.y, 4 * (1 - k) + 1);
+        this.fxGfx.fillStyle(0xf2a541, 1).fillCircle(f.a.x, f.a.y, 2);
+      } else if (f.kind === 'ring' && f.r) {
+        this.fxGfx.lineStyle(1, 0xf2a541, 0.5 * (1 - k)).strokeCircle(f.a.x, f.a.y, f.r * Math.min(1, k * 1.6));
+      }
+    }
+
     // walkers
     const live = new Set<number>();
     for (const wk of w.walkers) {
@@ -471,8 +569,18 @@ export class CombatGymScene extends Phaser.Scene {
     this.hud.kills.setText(
       t('gym.combat.kills', { n: this.kills, alive: w.walkers.filter((x) => x.state !== 'dead').length }),
     );
+    const ga = g.weapons[g.weapon];
+    this.hud.ammo.setText(
+      g.mode === 'gun'
+        ? `${g.weapon.toUpperCase()} ${ga.mag}/${ga.reserve}${g.reloadTick >= 0 ? '  RELOADING' : ''}${g.drawTick > 0 ? '  ...' : ''}\n` +
+            `other: ${g.weapon === 'pistol' ? 'SHOTGUN' : 'PISTOL'} ${g.weapons[g.weapon === 'pistol' ? 'shotgun' : 'pistol'].mag}/${g.weapons[g.weapon === 'pistol' ? 'shotgun' : 'pistol'].reserve}`
+        : `MELEE  (X: gun  P ${g.weapons.pistol.mag}/${g.weapons.pistol.reserve}  S ${g.weapons.shotgun.mag}/${g.weapons.shotgun.reserve})`,
+    );
     this.hud.info.setText(
-      'WASD move  LMB light  RMB heavy  SPACE roll\nR restart  3/4/5 spawn 1/3/8  Tab tune  O overlay  T slow-mo' +
+      (g.mode === 'gun'
+        ? 'WASD move  LMB fire  RMB reload  C swap  X holster  SPACE roll'
+        : 'WASD move  LMB light  RMB heavy  X draw gun  SPACE roll') +
+        '\nR restart  3/4/5 spawn 1/3/8  Tab tune  O overlay  T slow-mo' +
         (this.slowmo ? '  [SLOW ×0.25]' : '') +
         (p.phase === 'dead' ? '  — DEAD: press R' : ''),
     );
@@ -552,6 +660,7 @@ export class CombatGymScene extends Phaser.Scene {
       snapshot: () => this.world.snapshot(),
       events: (sinceTick = 0) => this.world.events.filter((e) => e.tick >= sinceTick).map((e) => ({ ...e })),
       tuning: () => structuredClone(this.tuning),
+      setAmmo: (weapon: 'pistol' | 'shotgun', mag: number, reserve: number) => this.world.setAmmo(weapon, mag, reserve),
     };
   }
 }

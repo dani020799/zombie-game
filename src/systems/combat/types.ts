@@ -2,6 +2,22 @@ import type tuningJson from '../../data/tuning/combat.json';
 
 export type Tuning = typeof tuningJson;
 export type AttackKind = 'light1' | 'light2' | 'light3' | 'heavy' | 'dodgeAttack';
+export type WeaponKind = 'pistol' | 'shotgun';
+export type HitKind = AttackKind | WeaponKind;
+
+export interface WeaponAmmo {
+  mag: number;
+  reserve: number;
+  cooldown: number;
+}
+
+export interface GunState {
+  mode: 'melee' | 'gun';
+  weapon: WeaponKind;
+  drawTick: number; // >0 while drawing/swapping
+  reloadTick: number; // -1 = not reloading; else progress ticks of the current reload (or current shell)
+  weapons: Record<WeaponKind, WeaponAmmo>;
+}
 
 export interface Vec {
   x: number;
@@ -36,7 +52,8 @@ export interface PlayerState {
   hitIds: Set<number>;
 }
 
-export type WalkerStateName = 'wander' | 'notice' | 'chase' | 'telegraph' | 'lunge' | 'recover' | 'stagger' | 'dead';
+export type WalkerStateName =
+  'wander' | 'notice' | 'investigate' | 'chase' | 'telegraph' | 'lunge' | 'recover' | 'stagger' | 'dead';
 
 export interface WalkerState {
   id: number;
@@ -50,6 +67,7 @@ export interface WalkerState {
   wanderTicks: number;
   lungeHit: boolean;
   lungeMoving: boolean; // true on ticks where the lunge moved (damage window)
+  target: Vec | null; // investigate destination (latest qualifying noise)
   attackCooldown: number;
 }
 
@@ -62,7 +80,7 @@ export interface Rect {
 
 export type CombatEvent =
   | { tick: number; type: 'swing'; kind: AttackKind }
-  | { tick: number; type: 'hit'; walker: number; kind: AttackKind; damage: number; dir: Vec; pos: Vec }
+  | { tick: number; type: 'hit'; walker: number; kind: HitKind; damage: number; dir: Vec; pos: Vec }
   | { tick: number; type: 'kill'; walker: number; pos: Vec; dir: Vec }
   | { tick: number; type: 'damage'; walker: number; damage: number; hp: number; dir: Vec }
   | { tick: number; type: 'iframeBlock'; walker: number }
@@ -70,7 +88,15 @@ export type CombatEvent =
   | { tick: number; type: 'rollDenied'; reason: 'cooldown' | 'stamina' | 'busy' }
   | { tick: number; type: 'comboAdvance'; from: AttackKind; to: AttackKind }
   | { tick: number; type: 'stateChange'; walker: number; from: WalkerStateName; to: WalkerStateName }
-  | { tick: number; type: 'playerDead' };
+  | { tick: number; type: 'playerDead' }
+  | { tick: number; type: 'shot'; weapon: WeaponKind; hits: number[]; from: Vec; ends: Vec[] }
+  | { tick: number; type: 'noise'; pos: Vec; radius: number }
+  | { tick: number; type: 'reloadStart'; weapon: WeaponKind }
+  | { tick: number; type: 'reloadDone'; weapon: WeaponKind; loaded: number }
+  | { tick: number; type: 'reloadCancel'; weapon: WeaponKind; reason: 'roll' | 'holster' | 'swap' | 'fire' }
+  | { tick: number; type: 'dryFire'; weapon: WeaponKind }
+  | { tick: number; type: 'weaponSwap'; weapon: WeaponKind }
+  | { tick: number; type: 'draw'; mode: 'melee' | 'gun' };
 
 export const len = (v: Vec) => Math.hypot(v.x, v.y);
 export const norm = (v: Vec): Vec => {

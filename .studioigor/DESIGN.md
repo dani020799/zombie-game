@@ -10,7 +10,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
-| M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | spec | combat_gym (guns) | S2 |
+| M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | gym | combat_gym (guns) | S2 |
 | M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | idea | gym/loot | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
@@ -97,6 +97,7 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 - parameters: src/data/tuning/combat.json → guns, noise.
 - feel: muzzle flash 2 ticks, a 1-tick tracer, a recoil kick of 2 px, a casing decal; hit-stop 2 on a pistol hit, 4 on a shotgun hit; camera shake on the shotgun.
 - acceptance: the pistol kills a walker in 2 hits; 1 shotgun blast at ≤40 px kills; a shot draws walkers from outside their notice range; the user: "is it fun?" yes.
+- edge rules (agreed with QA): tick order 1 transitions (roll > X > C, cancel reload) → 2 timers (draw, both cooldowns, reload; completion transfers rounds) → 3 reload press → 4 fire; a cancel on the completion tick wins; the first ready tick accepts a shot; per-weapon mag/reserve/cooldown, cooldowns count while holstered; presses during draw/swap discarded; rays from the collision centre, stopped by range/obstacles/walls; a blocked shot still uses ammo and makes noise; shotgun pellets on the pre-shot state, damage summed, one knockback and one hit event per walker; noise audible at dist ≤ radius, the target is the latest shot, investigate → chase when Adam is within notice; dryFire/reload clicks make no noise.
 - research: research/mech-M04.md
 
 ## Changelog
