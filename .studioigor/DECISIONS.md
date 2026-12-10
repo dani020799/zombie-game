@@ -19,3 +19,4 @@ decision is not deleted: a new line says "replaces #N".
 | 11 | 2026-12-10 | 6 | core combat design: D1 'Flow combo' (3-hit chain + heavy, roll-cancel, dodge-attack); D2 rejected, D3 deferred as a twist | — | user | combat design question |
 | 12 | 2026-12-10 | 6 | M01-M03 locked: combat feel approved in PT-01 | — | user | playtest: Yes, want more |
 | 13 | 2026-12-10 | 6 | combat animation pass (Adam walk/roll/swings/heavy/hurt/death; walker walk/wind-up/lunge/stagger/death; dust, blood spray) deferred to phase 9 polish; go straight to M04 guns | now before M04 (Claude + Codex recommended); at polish | user | user: 'lets do animations at the polish stage now go straight to guns' |
+| 14 | 2026-12-10 | 6 | guns design: D4 'Panic button' (strong, very scarce, loud; noise pulls walkers); D5 rejected, D6 deferred as a twist | — | user | M04 design question |

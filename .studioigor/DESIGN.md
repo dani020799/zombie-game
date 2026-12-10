@@ -10,7 +10,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M01 | movement + dodge-roll (i-frames) | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M02 | melee: 3-hit combo + heavy attack, blood | mvp | Fast and lethal combat | locked | combat_gym | S1 |
 | M03 | Walker AI: wander/chase/attack with telegraph | mvp | Fast and lethal combat | locked | combat_gym | S1 |
-| M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | idea | gym/guns | S2 |
+| M04 | firearms + ammo + noise that attracts | mvp | Fast and lethal combat | spec | combat_gym (guns) | S2 |
 | M05 | survival needs + loot + inventory + rarity | mvp | Preparation decides the night | idea | gym/loot | S2 |
 | M06 | System: XP, levels, stats, 4 abilities + cooldowns + Energy | mvp | Earned strength | idea | gym/system | S3 |
 | M07 | mandatory daily mission + escalating consequences | mvp | Earned strength | idea | gym/system | S3 |
@@ -37,6 +37,9 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 | D1 | Combat design A "Flow combo": 3-hit light chain + heavy, roll cancels recovery, dodge-attack | fast, fluid, readable | M | 6 | approved → M01–M03 |
 | D2 | Combat design B "Commit & punish": stamina swings, perfect-dodge slow-mo | tense, deliberate | M | 6 | rejected (user chose D1) — keep perfect-dodge as a possible twist |
 | D3 | Combat design C "Blood momentum": clean hits build a speed meter and a finisher | a snowballing frenzy | M | 6 | deferred — candidate twist after the playtest |
+| D4 | Guns design A "Panic button": strong but very scarce guns; every shot pulls walkers from far away | the tension of "I fired... now they're all coming" | M | 6 | approved → M04 |
+| D5 | Guns design B "Loud & tactical": thrown bottles, aim steadying | crowd control | M | 6 | rejected (user chose D4) |
+| D6 | Guns design C "Gun-melee hybrid": a point-blank execution at the end of the combo | brutal style | M | 6 | deferred — candidate twist |
 | H4 | Noise as a weapon: visible sound waves, lure hordes with bottles and car alarms | smart play instead of fighting everything | M | 1 | rejected (user, 2026-12-10) |
 
 ## Content
@@ -85,6 +88,16 @@ acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
 - parameters: combat.json → walker.
 - acceptance: a lateral roll during the telegraph always avoids the lunge; 8 walkers don't stack into one blob; the user: "is it fun?" yes.
 - research: research/mech-M03.md
+
+### M04 — Firearms + ammo + noise (design D4 "Panic button")
+- hypothesis: if a gun saves you in a panic but every shot calls the neighbourhood, the player saves bullets and shoots only when cornered; visible as the user switching back to melee after shooting and reacting to the incoming walkers.
+- pillar: Fast and lethal combat + Preparation decides the night · controls: X draw/holster the gun (10-tick draw), C swap pistol↔shotgun, in gun mode LMB fire, RMB reload (auto-reload on an empty click), Space roll (cancels a reload).
+- rules (60 Hz ticks): pistol: hitscan, first walker hit, 22 dmg, cooldown 14, mag 8, reload 60, spread ±3° (seeded), range 220, noise 260. Shotgun: 6 pellets ±15°, 8 dmg each, range 110, cooldown 40, mag 2, reload 45 per shell (interruptible by firing when ≥1 shell is loaded, or by rolling), knockback 160, noise 380. Move speed ×0.75 in gun mode. No firing during a roll or a melee attack, and no gun input buffer.
+- noise: each shot emits {pos, radius}; walkers in wander/notice/chase/investigate within the radius → chase if Adam is within their notice radius, otherwise investigate (walk to the noise point at chase speed; on arrival → wander). Walkers in telegraph/lunge/recover/stagger/dead ignore it. Shown as an expanding ring plus walkers turning.
+- parameters: src/data/tuning/combat.json → guns, noise.
+- feel: muzzle flash 2 ticks, a 1-tick tracer, a recoil kick of 2 px, a casing decal; hit-stop 2 on a pistol hit, 4 on a shotgun hit; camera shake on the shotgun.
+- acceptance: the pistol kills a walker in 2 hits; 1 shotgun blast at ≤40 px kills; a shot draws walkers from outside their notice range; the user: "is it fun?" yes.
+- research: research/mech-M04.md
 
 ## Changelog
 | date | what | why |
