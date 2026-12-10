@@ -9,6 +9,16 @@
 ## Status legend
 `⬜ Not started` · `👀 Reviewed (by Codex, not yet approved by user)` · `⏳ Awaiting user approval` · `🔨 In progress` · `🧪 In QA (Codex)` · `🔧 Fixing` · `✅ Approved by user` · `⛔ Blocked`
 
+## Restore points (git tags)
+Every finished stage gets a commit and an annotated tag, so we can always go back.
+| tag | what | how to go back |
+|---|---|---|
+| `stage/S0-setup` | S0 project setup (approved, QA pass) | `git switch -c restore-S0 stage/S0-setup` |
+| `stage/phase5-lookdev` (+ `lookdev-v1`) | style locked + look-dev approved | `git switch -c restore-lookdev stage/phase5-lookdev` |
+| `stage/S1-combat` (+ `mech/M01..M03`) | combat gym: feel approved, QA pass | `git switch -c restore-S1 stage/S1-combat` |
+
+List all: `git tag -n`. Going back creates a new branch from the tag; nothing is deleted.
+
 ## Pipeline
 From 2026-12-10 the game is built with the **studioigor** pipeline (the user's choice). PLAN.md stays the design document; `.studioigor/` holds the phase gates (`python3 ~/.claude/skills/studioigor/scripts/studio.py status`). Each mechanic is built in a **gym**, a separate test scene with tuning sliders, and the user plays it before it is locked. Codex QAs each gym and stage as before.
 
@@ -89,3 +99,4 @@ Movement, camera, tilemap, collisions, dodge-roll with i-frames, 3-hit melee com
 - 2026-12-10 — PT-01: the user played the combat gym, "Yes, want more". M01–M03 locked (tags mech/M01..M03). Codex QA in progress.
 - 2026-12-10 — Codex combat QA at c4db723: Fail with 4 findings (M02-01 P1, M01-01, M03-01, M03-02 P2), report docs/qa/reports/M01-M03.md. All fixed with regression tests (34 unit); feel numbers unchanged.
 - 2026-12-10 — Codex retest **Pass** at 66b3753: M02-01, M01-01, M03-01, M03-02 closed. M01–M03 done. Next: M04.
+- 2026-12-10 — The user asked for a commit at every stage so we can go back: added annotated restore tags (stage/S0-setup, stage/phase5-lookdev, stage/S1-combat) and this table.
